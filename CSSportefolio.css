@@ -29,6 +29,17 @@ body {
     gap: 1.5rem;
 }
 
+header {
+    border-width: 1cm;
+    position: sticky;
+    border-color: #A9C6D9;
+    top: 0;
+    z-index: 1000;
+    
+
+    display: grid;
+}
+
 .navbar {
   background-color: #ffffff;
   padding: 15px 0;
@@ -235,6 +246,13 @@ a:hover { text-decoration: underline; }
     text-align: center;
 }
 .footer-box h2 { color: var(--white); margin-bottom: 0; }
+footer{
+    background-color: #f0e6cf;
+    position: sticky;
+    text-align: right;
+    padding: 15px 0;
+    
+}
 
 @media (max-width: 768px) {
     h1 { font-size: 3rem; }

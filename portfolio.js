@@ -1,4 +1,4 @@
-/* Portfolio interactions: theme, language, navigation, scroll effects, micro-interactions */
+
 (() => {
     const root = document.documentElement;
     const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -6,9 +6,6 @@
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    /* =========================================================
-       Translations (English is the text written in the HTML)
-       ========================================================= */
     const DE = {
         "nav.about": "Über mich",
         "nav.stats": "Statistiken",
@@ -112,10 +109,6 @@
             setTimeout(() => { applyLang(btn.dataset.lang); root.classList.remove("i18n-fade"); }, 250);
         });
     });
-
-    /* =========================================================
-       Dark mode (cream white + black)
-       ========================================================= */
     const themeBtn = $(".theme-toggle");
     function updateThemeLabel() {
         themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? UI[lang].light : UI[lang].dark);
@@ -126,9 +119,6 @@
         updateThemeLabel();
     });
 
-    /* =========================================================
-       Mobile menu
-       ========================================================= */
     const menuBtn = $(".menu-toggle");
     const navLinks = $(".nav-links");
     const closeMenu = () => { navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); };
@@ -139,10 +129,6 @@
     navLinks.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
-    /* =========================================================
-       Skills strip: logos travel left one at a time as you scroll.
-       The logo in the centre grows, then shrinks as it leaves.
-       ========================================================= */
     const skillsSection = $(".skills");
     const track = $(".skills-track");
     const stage = $(".skills-stage");
@@ -168,15 +154,15 @@
         const travel = rect.height - sticky.offsetHeight;
         const stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
         const p = Math.min(Math.max((stickyTop - rect.top) / travel, 0), 1);
-        const pos = p * (skills.length - 1);                      // fractional index at the centre
+        const pos = p * (skills.length - 1);                     
         const step = size + gap;
         const x = stage.clientWidth / 2 - size / 2 - pos * step;
         track.style.transform = `translate3d(${x}px, 0, 0)`;
 
         skills.forEach((el, i) => {
-            const d = Math.abs(i - pos);                           // distance from the centre, in logos
-            const near = Math.max(0, 1 - d);                       // 1 at the centre, 0 one slot away
-            const eased = near * near * (3 - 2 * near);           // smoothstep
+            const d = Math.abs(i - pos);                           
+            const near = Math.max(0, 1 - d);                       
+            const eased = near * near * (3 - 2 * near);           
             el.style.setProperty("--s", (0.55 + eased * 0.95).toFixed(3));
             el.style.setProperty("--o", Math.max(0.5, 1 - d * 0.25).toFixed(3));
             el.style.setProperty("--lift", eased.toFixed(3));
@@ -195,24 +181,18 @@
     }
 
     if (reducedMotion) {
-        root.classList.add("static-skills");                     // plain scrollable row instead
+        root.classList.add("static-skills");                     
     } else {
         measureSkills();
         addEventListener("resize", () => { measureSkills(); updateSkills(true); });
     }
 
-    /* =========================================================
-       Hero: the photo grows out of the card while scrolling down
-       ========================================================= */
     const hero = $(".hero");
     function updateText() {
         if (reducedMotion) return;
         hero.style.setProperty("--hp", Math.min(scrollY / (hero.offsetHeight * 0.9), 1).toFixed(3));
     }
 
-    /* =========================================================
-       Scroll: header state, progress bar, skills strip
-       ========================================================= */
     const header = $(".header");
     const progress = $(".progress");
     let ticking = false;
@@ -228,7 +208,6 @@
         if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
     }, { passive: true });
 
-    /* Active nav link for the section in view */
     const links = $$(".nav-links a");
     const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -238,7 +217,7 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     links.forEach((a) => { const s = $(a.hash); if (s) sectionObserver.observe(s); });
 
-    /* Reveal sections on scroll + start counters and language bar */
+
     const revealObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
@@ -266,9 +245,7 @@
         requestAnimationFrame(step);
     }
 
-    /* =========================================================
-       Hero name: letters rise in one by one
-       ========================================================= */
+
     if (!reducedMotion) {
         let i = 0;
         const splitNode = (node) => {
@@ -291,11 +268,9 @@
         $$(".split").forEach((el) => { el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim()); splitNode(el); });
     }
 
-    /* =========================================================
-       Pointer interactions (mouse only)
-       ========================================================= */
+  
     if (finePointer && !reducedMotion) {
-        /* Magnetic buttons */
+     
         $$(".magnetic").forEach((el) => {
             el.addEventListener("pointermove", (e) => {
                 const r = el.getBoundingClientRect();
@@ -304,7 +279,7 @@
             el.addEventListener("pointerleave", () => { el.style.transform = ""; });
         });
 
-        /* 3D tilt on project cards */
+       
         $$(".tilt").forEach((card) => {
             card.addEventListener("pointermove", (e) => {
                 const r = card.getBoundingClientRect();
@@ -315,7 +290,7 @@
             card.addEventListener("pointerleave", () => { card.style.transform = ""; });
         });
 
-        /* Spotlight glow following the pointer */
+        
         $$(".spotlight").forEach((card) => {
             card.addEventListener("pointermove", (e) => {
                 const r = card.getBoundingClientRect();
@@ -323,8 +298,6 @@
                 card.style.setProperty("--my", `${e.clientY - r.top}px`);
             });
         });
-
-        /* Photo parallax */
         const hero = $(".hero");
         const photo = $("[data-parallax]");
         hero.addEventListener("pointermove", (e) => {
@@ -336,7 +309,6 @@
         hero.addEventListener("pointerleave", () => { photo.style.transform = ""; });
     }
 
-    /* Click ripple on buttons (all devices) */
     $$(".ripple").forEach((btn) => {
         btn.addEventListener("pointerdown", (e) => {
             const r = btn.getBoundingClientRect();
@@ -349,7 +321,6 @@
         });
     });
 
-    /* Email: copy the address as well as opening the mail app */
     const toast = $(".toast");
     let toastTimer;
     $$("[data-copy]").forEach((el) => {
@@ -363,12 +334,12 @@
         });
     });
 
-    /* Footer year */
+  
     const year = $("[data-year]");
     if (year) year.textContent = new Date().getFullYear();
 
-    /* Keep the project count in sync with GitHub (silently keeps the measured value on failure) */
-    const TEAM_PROJECTS = 2; // Betze-Takt and Yamo Drive live in teammates' accounts
+   
+    const TEAM_PROJECTS = 2; 
     fetch("https://api.github.com/users/yvanted17-byte")
         .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then((user) => {
@@ -380,7 +351,6 @@
         })
         .catch(() => {});
 
-    /* Start */
     applyLang(lang);
     onScroll();
 })();

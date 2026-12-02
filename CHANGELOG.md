@@ -1,0 +1,128 @@
+# Changelog
+
+## 2 December 2026 — Portfolio redesign
+
+The portfolio keeps its original look (cream background, soft blue accent, big uppercase headings, rounded cards). It was rebuilt with a dark mode, two languages, real statistics, new sections and modern interactions.
+
+### Files
+
+| File | Change |
+|---|---|
+| `HTMLportefolio.html` | Rewritten: cleaner structure, new sections, translation keys |
+| `CSSportefolio.css` | Rewritten: light/dark themes, new layouts, animations, mobile layout |
+| `portfolio.js` | **New**: all interactions (theme, language, scroll effects, counters…) |
+| `Documents/yvan.png` | **New**: profile photo with the background removed |
+| `Documents/img1.png` | Removed: replaced by `yvan.png` |
+| `Documents/1.png`, `1.2.png`, `1.3.png`, `1.4.png` | Removed: social icons are now inline SVG |
+| `Documents/React Icon - Colored - zonalogo.com.svg` | Removed: unused (the PNG version is used) |
+
+---
+
+### 1. Clean-up
+- Fixed the broken `<link>` tag that was opening the page header instead of `<head>`, and added the `viewport` meta tag so the page scales on phones.
+- Removed inline `style="…"` attributes; all styling now lives in the CSS.
+- Removed invalid CSS (`background-clip: var(#1A2A3A)`, `border-width: 1cm`, duplicated rules).
+- Removed the old hand-written stats ("Daily Evolution 47%", "LinkedIn Connections 13", "GitHub Repositories 3"…) and replaced them with statistics measured from your repositories (see section 5).
+- Merged the "Featured Highlight" box into About Me (your slogan is kept as a quote).
+- Removed the "YT." logo from the navigation bar.
+- Gave every image a real `alt` text (before: `alt="1"`, `alt="img1"`).
+
+### 2. Themes: light and dark mode
+- **Light mode**: the original cream `#f0e6cf` + dark blue text + soft blue accent.
+- **Dark mode**: black `#0b0b0b` + cream white `#f3ead6`.
+- Toggle button (moon / sun) in the navigation bar, with an animated icon.
+- The choice is remembered (`localStorage`). On a first visit the page follows the device setting.
+- The theme is applied before the page is drawn, so there is no white flash.
+- Logos sit on cream tiles so dark logos (Rust, GitHub) stay visible in dark mode.
+
+### 3. Two languages: English and German
+- EN / DE switch in the navigation bar with a sliding indicator.
+- Every text on the page is translated; the text fades out and back in when switching.
+- The choice is remembered. On a first visit the page uses the browser language.
+- How it works: each translatable element has a `data-i18n="key"` attribute. English is the text written in the HTML; the German texts are in the `DE` object at the top of `portfolio.js`. **To change a German text, edit it there.**
+
+### 4. Profile photo
+- The background of the photo was removed locally with the open-source tool `rembg` (the photo was never uploaded anywhere).
+- The cut-out photo stands on a slowly morphing shape in the accent colour and moves slightly with the mouse.
+
+### 5. Statistics ("GitHub in Numbers")
+Measured on 2 December 2026 from github.com/yvanted17-byte and the two team repositories.
+
+| Stat | Value | Source |
+|---|---|---|
+| Commits | 79 | Python 25 + Frontend-dev-Justcode 22 + Professional-Portefolio 8 + Betze-Takt 18 + Yamo Drive 6 |
+| Projects on GitHub | 5 | 3 own public repos + 2 team repos. Updated live from the GitHub API when the page loads |
+| Lines added at the hackathon | 3.8k | Your commits in Betze-Takt (3,804 lines added) |
+| Hackathon | 1 | 42-Hackathon Kaiserslautern |
+
+**Language bar**: all 5 projects, measured by code size like GitHub does: Java 37.2%, TypeScript 34.5%, HTML 8.3%, Python 7.1%, PLpgSQL 4.7%, CSS 4.4%, JavaScript 2.8%, Other 1.0%. A note under the bar says that team repositories are included.
+- Own repos use their current files (including the new `portfolio.js`) or GitHub's numbers.
+- Betze-Takt uses GitHub's numbers.
+- Yamo Drive is private: GitHub's percentages from your screenshot × its size measured from the local copy (≈1.28 MB).
+
+> These numbers are fixed in the HTML (except the live project count). Update them when your repositories grow.
+
+The numbers count up when the section scrolls into view, and the language bar fills up.
+
+### 6. Sections
+- **Hero**: name, role, two buttons ("See my work", "Get in touch") and the photo.
+- **About Me** and **Experience**: the experience is now a timeline (Hackathon → JustCode → RPTU).
+- **GitHub in Numbers**: see above.
+- **Projects**: five cards, two per row.
+  - **Yamo Drive** (new): team project, private repository, so no link. The description and languages are the ones you provided.
+  - **Betze-Takt**: links to the team repository.
+  - **Python**, **Frontend-dev-Justcode**, **Professional Portfolio** (last card, full width).
+- **Hackathon** (new): Betze-Takt at the 42-Hackathon Kaiserslautern, Track 3, 28 Nov 2026. It covers the problem (~11,000 fans, ~32 min wait), the result (32 → 20 min simulated) and what you did.
+- **Technical Skills**: see section 7.
+- **Contact**: LinkedIn, GitHub, Discord and e-mail, with icons that follow the theme.
+
+### 7. Skills: scroll-driven logo strip
+- The 20 logos are in one horizontal strip that stays on screen while you scroll.
+- Scrolling down moves the strip **to the left, one logo at a time**.
+- The logo in the centre **grows** to full size, then **shrinks** and fades as it leaves.
+- Below the strip: the name of the current logo, its type (Language / Framework / Tool, translated) and its position ("07 / 20"), plus a progress bar.
+- The logo size adapts to the screen (phones included).
+- The Git logo (`clipart2181371.png`) is now labelled "Git".
+- The section has only its title: the hint sentence ("Keep scrolling: the logos pass by one at a time.") was removed on request.
+
+### 8. Interactions
+| Interaction | Where |
+|---|---|
+| Sections fade and slide in on scroll | Whole page |
+| Letters of your name rise in one by one | Hero |
+| Scroll progress bar | Top of the page |
+| Navigation link of the visible section is highlighted | Navigation |
+| Header gets a border and blur after scrolling | Navigation |
+| Buttons and social icons are pulled toward the mouse | Buttons, contact |
+| Click ripple | Buttons |
+| 3D tilt toward the mouse | Project cards |
+| Light spot that follows the mouse | About, Experience, project cards |
+| Photo moves slightly with the mouse | Hero |
+| Photo pops up from the bottom on load, then **grows out of the card while scrolling down**; the hero text drifts up and fades | Hero |
+| Tooltips | Social icons |
+| E-mail icon also copies the address, with a short message | Contact |
+| Counters count up, language bar fills | Statistics |
+| Mobile menu (☰ / ✕), closes with Esc or a link | Phones |
+
+- The custom cursor ring that was added at first was **removed** on request; the normal cursor is used.
+- A sideways text band, word-by-word headings, scroll-lit paragraphs and pop-in tags were tried and **removed** on request. Below the hero, the text is static; whole cards still fade in as they appear.
+- Mouse-only effects are switched off on touch screens.
+- If the visitor's system asks for reduced motion, animations are switched off and the logo strip becomes a simple scrollable row.
+- Without JavaScript the page still shows all content.
+
+### 9. Spacing and readability
+- More space everywhere: between sections, inside cards, between paragraphs, tags, timeline entries, statistics and project cards. Line height raised to 1.75 and paragraphs are capped at a comfortable reading width.
+- Pale elements made visible: the language-bar segments and dots never go below 35% opacity, the faded logos in the skills strip stay at 50% or more, and the small grey labels on the blue statistics card are darker.
+- The Technical Skills box is now sized to its content (about 490px instead of the full screen height), centred on screen while the logos pass, with a shorter scroll distance.
+
+### 10. Responsive layout
+- Phones: one column, photo above the text, navigation in a drop-down menu, smaller logo tiles.
+- Tablets: statistics in two columns, hackathon section stacked.
+- Checked in the browser at 1280×800 and 375×812 (phone).
+
+### Not done / to check
+- Nothing has been committed or pushed yet.
+- The German texts are a translation; have them proofread.
+- "What I did" in the hackathon section was written from your commit messages and the Betze-Takt README.
+- The photo is 316×414 px; a higher-resolution original would look sharper on large screens.
+- The Inter font is loaded from Google Fonts; without internet the page falls back to the system font.

@@ -1,184 +1,290 @@
 <!DOCTYPE html>
-<html lang="en">
-<link>
+<html lang="en" class="no-js">
+<head>
     <meta charset="UTF-8">
-    <meta name="Professional-Portefolio" content="A resume of the Yvan's experiences and the growth of his carrier">
-    <title>Yvan Tedongmo - DevOps Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfolio of Yvan Tedongmo Nguimdo: computer science student at RPTU Kaiserslautern, aspiring DevOps engineer.">
+    <title>Yvan Tedongmo · DevOps Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSSportefolio.css">
-
+    <!-- Apply saved theme before first paint to avoid a flash -->
+    <script>
+        (function () {
+            var d = document.documentElement;
+            var t = localStorage.getItem("theme");
+            if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            d.dataset.theme = t;
+            d.classList.remove("no-js");
+        })();
+    </script>
+    <script src="portfolio.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="header">
+        <nav class="navbar container">
             <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+                <li><a href="#about" data-i18n="nav.about">About</a></li>
+                <li><a href="#stats" data-i18n="nav.stats">Stats</a></li>
+                <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+                <li><a href="#hackathon" data-i18n="nav.hackathon">Hackathon</a></li>
+                <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
+            <div class="nav-tools">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" data-lang="de" aria-pressed="false">DE</button>
+                    <span class="lang-pill" aria-hidden="true"></span>
+                </div>
+                <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+                </button>
+                <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+            </div>
         </nav>
     </header>
-    
-<div id="home" class="container">
-    <section class="hero">
-        <div class="hero-text">
-            <div class="subtitle">Aspiring DevOps</div>
-            <h1>TEDONGMO<br>NGUIMDO<br>YVAN</h1>
-            <div class="role">Building clean code & intuitive digital experiences</div>
-            <div id="contact" class="social-links">
-                <a href="https://www.linkedin.com/in/yvan-nguimdo-875704421/"><img src="Documents/1.png" alt="1"></a>
-                <a href="https://github.com/yvanted17-byte"><img src="Documents/1.2.png" alt="1.2"></a>
-                <a href="https://discordapp.com/users/1515072339149066261"><img src="Documents/1.3.png" alt="1.3"></a>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=yvantedongmo@gmail.com"><img src="Documents/1.4.png" alt="1.4"></a>
-            </div>
-        </div>
-        <div class="hero-image">
-            
-            <img src="Documents/img1.png" alt="img1">
-        </div>
-    </section>
-    <section id="about" class="grid-2">
-        <div class="card">
-            <h2>About Me</h2>
-            <h3 style="color:#A9C6D9; margin-bottom:0.5rem;">RPTU Kaiserslautern</h3>
-            <p>I’m a motivated learner who wants to improve his development skills. Every day I work step by step to reach my goal. This portfolio shows my daily evolution, coded based on my research and competences I learned.</p>
-            <p>I'm a student at the RPTU Kaiserslautern and an active member of JustCode. I'm interested in internships and open for work, as I want to learn how to work in a professional atmosphere to prepare for a better career.</p>
-            <p><strong>Education:</strong> Bachelor, Expected 2028</p>
-            <div class="tags">
-                <span class="tag">Problem Solving</span>
-                <span class="tag">Clean Architecture</span>
-                <span class="tag">Teamwork</span>
-            </div>
-        </div>
 
-        <div id="projects" class="card">
-            <h2>Projects</h2>
-            <div id="project" class="project-list">
-                <div class="project-item">
-                    <h3>Professional Portfolio</h3>
-                    <p><strong>Tech Stack:</strong> HTML, CSS, JavaScript</p>
-                    <p>Developed a personal portfolio website to showcase my skills and projects.</p>
-                    <a href="https://github.com/yvanted17-byte/Professional-Portefolio">View on GitHub &rarr;</a>
-                </div>
-                <div class="project-item">
-                    <h3>Frontend-dev-Justcode</h3>
-                    <p><strong>Tech Stack:</strong> Frontend Web App Development</p>
-                    <p>Learned front-end development and applied it to build a professional portfolio interface.</p>
-                    <a href="https://github.com/yvanted17-byte/Frontend-dev-Justcode">View Project &rarr;</a>
-                </div>
-                <div class="project-item">
-                    <h3>Python Development</h3>
-                    <p><strong>Tech Stack:</strong> Python, Automation</p>
-                    <p>Scripting and development projects focusing on backend logic and automation.</p>
-                    <a href="https://github.com/yvanted17-byte/Python">View on GitHub &rarr;</a>
+    <main id="home" class="container">
+
+        <!-- HERO -->
+        <section class="hero card reveal">
+            <div class="hero-text">
+                <p class="eyebrow" data-i18n="hero.eyebrow">Aspiring DevOps Engineer</p>
+                <h1 class="split">Tedongmo<br>Nguimdo<br><span class="accent">Yvan</span></h1>
+                <p class="role" data-i18n="hero.role">Building clean code &amp; intuitive digital experiences</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary magnetic ripple" data-i18n="hero.work">See my work</a>
+                    <a href="#contact" class="btn btn-ghost magnetic ripple" data-i18n="hero.contact">Get in touch</a>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="hero-image" data-parallax>
+                <div class="hero-blob" aria-hidden="true"></div>
+                <img src="Documents/yvan.png" alt="Portrait of Yvan Tedongmo" width="316" height="414">
+            </div>
+        </section>
 
-    <section id="skills" class="grid-2">
-        <div class="card card-blue">
-            <h2>Social & Coding Stats</h2>
+        <!-- ABOUT + EXPERIENCE -->
+        <section id="about" class="grid-2">
+            <article class="card reveal spotlight">
+                <h2 data-i18n="about.title">About Me</h2>
+                <h3 class="accent" data-i18n="about.school">RPTU Kaiserslautern · B.Sc. Computer Science · 2028</h3>
+                <p data-i18n="about.p1">I'm a motivated learner who improves step by step, every day. This portfolio is part of that journey: everything here was coded from my own research and the skills I picked up along the way.</p>
+                <p data-i18n="about.p2">I'm an active member of JustCode Kaiserslautern and I'm open to internships and working student roles, to learn how professional teams build and ship software.</p>
+                <blockquote data-i18n="about.quote">"Step by step, I evolve."</blockquote>
+                <div class="tags">
+                    <span class="tag" data-i18n="tag.problem">Problem Solving</span>
+                    <span class="tag" data-i18n="tag.clean">Clean Architecture</span>
+                    <span class="tag" data-i18n="tag.team">Teamwork</span>
+                    <span class="tag" data-i18n="tag.open">Open to Internships</span>
+                </div>
+            </article>
+
+            <article class="card reveal spotlight">
+                <h2 data-i18n="exp.title">Experience</h2>
+                <ol class="timeline">
+                    <li>
+                        <span class="when" data-i18n="exp.1.when">Nov 2026</span>
+                        <h3 data-i18n="exp.1.role">Hackathon participant</h3>
+                        <p data-i18n="exp.1.text"><strong>42-Hackathon Kaiserslautern</strong> · Betze-Takt, built in a team of two.</p>
+                    </li>
+                    <li>
+                        <span class="when" data-i18n="exp.2.when">2026 – Present</span>
+                        <h3 data-i18n="exp.2.role">Active Member</h3>
+                        <p data-i18n="exp.2.text"><strong>JustCode Kaiserslautern</strong> · coding projects and frontend workshops.</p>
+                    </li>
+                    <li>
+                        <span class="when">2025 – 2028</span>
+                        <h3 data-i18n="exp.3.role">Computer Science Student</h3>
+                        <p data-i18n="exp.3.text"><strong>RPTU Kaiserslautern</strong> · clean architecture, problem solving, CS foundations.</p>
+                    </li>
+                </ol>
+            </article>
+        </section>
+
+        <!-- STATS: measured from github.com/yvanted17-byte and the Betze-Takt team repo (Dec 2026) -->
+        <section id="stats" class="card card-accent reveal">
+            <div class="section-head">
+                <h2 data-i18n="stats.title">GitHub in Numbers</h2>
+                <p class="muted" data-i18n="stats.sub">Measured from my repositories and team projects · Dec 2026</p>
+            </div>
             <div class="stats-grid">
-                <div class="stat-item">
-                    <h4>GitHub Repositories</h4>
-                    <p>3</p>
+                <div class="stat">
+                    <span class="stat-num" data-count="79">79</span>
+                    <span class="stat-label" data-i18n="stats.commits">Commits</span>
                 </div>
-                <div class="stat-item">
-                    <h4>LinkedIn Connections</h4>
-                    <p>13</p>
+                <div class="stat">
+                    <span class="stat-num" data-count="5" data-live="projects">5</span>
+                    <span class="stat-label" data-i18n="stats.projects">Projects on GitHub</span>
                 </div>
-                <div class="stat-item">
-                    <h4>Projects Completed</h4>
-                    <p>2</p>
+                <div class="stat">
+                    <span class="stat-num" data-count="3.8" data-decimals="1" data-suffix="k">3.8k</span>
+                    <span class="stat-label" data-i18n="stats.lines">Lines added at the hackathon</span>
                 </div>
-                <div class="stat-item">
-                    <h4>Daily Evolution</h4>
-                    <p>47%</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>Technical Skills</h2>
-            <p>Languages</p>
-            <div class="tags">
-                <span class="tag"><img src="Documents/Python Icon - Colored - 1024x1024 - zonalogo.com.png"></span>
-                <span class="tag"><img src="Documents/Java Icon - Colored - 758x1024 - zonalogo.com.png"></span>
-                <span class="tag"><img src="Documents/JavaScript-Logo-PNG-Symbol-for-Web-Development-Transparent.png"></span>
-                <span class="tag"><img src="Documents/HTML5-Logo-PNG-Symbol-for-Web-Development-Transparent.png"></span>
-                <span class="tag"><img src="Documents/Rust Icon - Black - 1024x1024 - zonalogo.com.png"></span>
-                <span class="tag"><img src="Documents/CSS-Logo-PNG-Symbol-for-Web-Development-Transparent.png"></span>
-                <span class="tag"><img src="Documents/PHP-Logo-symbol-of-the-scripting-language-web-development-transparent-PNG-image.png"></span>
-                <span class="tag"><img src="Documents/typescript-original.png"></span>
-                <span class="tag"><img src="Documents/c-plusplus.png"></span>
-                <span class="tag"><img src="Documents/c.png"></span>
-            </div>
-            <p style="margin-top:1rem;">Frameworks & Tools</p>
-            <div class="tags">
-                <span class="tag"><img src="Documents/React Icon - Colored - 1147x1024 - zonalogo.com.png"></span>
-                <span class="tag"><img src="Documents/GitHub-Full-Logo-with-Text-81456.png"></span>
-                <span class="tag"><img src="Documents/Spring Icon - Colored - 1031x1024 - zonalogo.com.png"></span>
-                <span class="tag"><img src="Documents/MySQL-Logo-Database-Software-Icon-653.png"></span>
-                <span class="tag"><img src="Documents/clipart2181371.png"></span>
-                <span class="tag"><img src="Documents/Django Logo - Colored - 2926x1024 - zonalogo.com.png"></span>
-                <span class="tag"><img src="Documents/IntelliJ IDEA Icon - Colored - 1024x1024 - zonalogo.com.png"></span>
-                <span class="tag"><img src="Documents/Node.js Icon - Colored - 909x1024 - zonalogo.com.png"></span>
-                <span class="tag"><img src="Documents/Visual Studio Code Logo - Colored - 512x512 - zonalogo.com.png"></span>
-                <span class="tag"><img src="Documents/numpy-original.png"></span>
-            </div>
-        </div>
-    </section>
-
-    <section class="grid-2">
-        <div class="card">
-            <h2>Experience & Involvement</h2>
-            <div class="project-item">
-                <h3>Active Member</h3>
-                <p><strong>JustCode</strong> | 2026 - Present</p>
-                <p>Collaborating on coding projects and participating in workshops to enhance practical development skills.</p>
-            </div>
-            <div class="project-item">
-                <h3>Computer Science Student</h3>
-                <p><strong>RPTU Kaiserslautern</strong> | 2025- 2028</p>
-                <p>Focusing on clean architecture, problem-solving, and foundational computer science principles.</p>
-            </div>
-        </div>
-
-        <div class="featured">
-            <h3>Featured Highlight</h3>
-            <h2 style="font-size:2rem;">Daily Evolution</h2>
-            <p>My journey is defined by consistent progress. I am determined and convinced I can attain my goal, and for that, I'll give it my all. My slogan has always been: <strong>"Step by step, I evolve."</strong></p>
-            <div class="stats-grid" style="margin-top:1rem;">
-                <div class="stat-item">
-                    <h4>Status</h4>
-                    <p>Open to Internships</p>
-                </div>
-                <div class="stat-item">
-                    <h4>Focus</h4>
-                    <p>DevOps</p>
+                <div class="stat">
+                    <span class="stat-num" data-count="1">1</span>
+                    <span class="stat-label" data-i18n="stats.hack">Hackathon</span>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="lang">
+                <div class="lang-bar" role="img" aria-label="Java 37.2%, TypeScript 34.5%, HTML 8.3%, Python 7.1%, PLpgSQL 4.7%, CSS 4.4%, JavaScript 2.8%, Other 1.0%">
+                    <span style="--w: 37.2%; --o: 1"></span><span style="--w: 34.5%; --o: 0.85"></span><span style="--w: 8.3%; --o: 0.72"></span><span style="--w: 7.1%; --o: 0.62"></span><span style="--w: 4.7%; --o: 0.54"></span><span style="--w: 4.4%; --o: 0.47"></span><span style="--w: 2.8%; --o: 0.41"></span><span style="--w: 1.0%; --o: 0.35"></span>
+                </div>
+                <ul class="lang-legend">
+                    <li><i style="--o: 1"></i>Java 37.2%</li>
+                    <li><i style="--o: 0.85"></i>TypeScript 34.5%</li>
+                    <li><i style="--o: 0.72"></i>HTML 8.3%</li>
+                    <li><i style="--o: 0.62"></i>Python 7.1%</li>
+                    <li><i style="--o: 0.54"></i>PLpgSQL 4.7%</li>
+                    <li><i style="--o: 0.47"></i>CSS 4.4%</li>
+                    <li><i style="--o: 0.41"></i>JavaScript 2.8%</li>
+                    <li><i style="--o: 0.35"></i><span data-i18n="stats.other">Other</span> 1.0%</li>
+                </ul>
+                <p class="lang-note" data-i18n="stats.langnote">Languages across all 5 projects, team repositories included (Yamo Drive, Betze-Takt).</p>
+            </div>
+        </section>
 
-    <section class="footer-grid">
-        <div class="footer-box">
-            <h2>Certifications</h2>
-            <p style="color:white; margin-top:0.5rem;">Currently pursuing AWS & DevOps fundamentals.</p>
-        </div>
-        <div class="footer-box">
-            <h2>References</h2>
-            <p style="color:white; margin-top:0.5rem;">"Yvan is a dedicated student with a strong work ethic."</p>
-            <p style="font-size:0.8rem; color:rgba(255,255,255,0.8);">-JustCode head</p>
-        </div>
-    </section>
+        <!-- PROJECTS -->
+        <section id="projects">
+            <div class="section-head reveal">
+                <h2 data-i18n="proj.title">Projects</h2>
+                <p class="muted" data-i18n="proj.sub">Repositories I built or contributed to.</p>
+            </div>
+            <div class="project-grid">
+                <article class="project card reveal tilt spotlight">
+                    <span class="project-meta" data-i18n="proj.0.meta">Team · 6 commits · Private repo</span>
+                    <h3>Yamo Drive</h3>
+                    <p data-i18n="proj.0.text">A vehicle rental platform for a rental agency in Cameroon, bringing fleet management, customer bookings, payments and rental operations into one system. Customers use a responsive website and Android/iOS apps; agency staff use an administration dashboard.</p>
+                    <div class="tags"><span class="tag">Java 45.3%</span><span class="tag">TypeScript 42%</span><span class="tag">PLpgSQL 5.7%</span><span class="tag">CSS 3.6%</span><span class="tag">JavaScript 1.9%</span><span class="tag">PowerShell 1.2%</span></div>
+                    <span class="arrow arrow-lock" aria-hidden="true">🔒</span>
+                </article>
+                <a class="project card reveal tilt spotlight" href="https://github.com/Itachiyann24/betze-takt" target="_blank" rel="noopener">
+                    <span class="project-meta" data-i18n="proj.1.meta">Team · 18 commits · Hackathon</span>
+                    <h3>Betze-Takt</h3>
+                    <p data-i18n="proj.1.text">Spreads out shuttle departures after matches at the Betze stadium: priority slots for fans with a train or reduced mobility, plus a live dashboard for police and city.</p>
+                    <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Chart.js</span></div>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="project card reveal tilt spotlight" href="https://github.com/yvanted17-byte/Python" target="_blank" rel="noopener">
+                    <span class="project-meta" data-i18n="proj.2.meta">Solo · 25 commits</span>
+                    <h3>Python</h3>
+                    <p data-i18n="proj.2.text">Learning Python from zero: scripting exercises focused on logic and automation.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="project card reveal tilt spotlight" href="https://github.com/yvanted17-byte/Frontend-dev-Justcode" target="_blank" rel="noopener">
+                    <span class="project-meta" data-i18n="proj.3.meta">JustCode · 22 commits</span>
+                    <h3>Frontend-dev-Justcode</h3>
+                    <p data-i18n="proj.3.text">Exercise-driven frontend training by JustCode Kaiserslautern: layouts, components and responsive pages.</p>
+                    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="project card reveal tilt spotlight" href="https://github.com/yvanted17-byte/Professional-Portefolio" target="_blank" rel="noopener">
+                    <span class="project-meta" data-i18n="proj.4.meta">Solo · this site</span>
+                    <h3 data-i18n="proj.4.name">Professional Portfolio</h3>
+                    <p data-i18n="proj.4.text">The page you're on: light and dark themes, English and German, scroll animations and stats measured from my GitHub.</p>
+                    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
 
-</div>
-<footer>
-    <p>&copy; 2026 <span>JustCode Kl</span> — Portfolio</p>
-</footer>
+        <!-- HACKATHON -->
+        <section id="hackathon" class="hackathon card reveal">
+            <div class="hack-intro">
+                <p class="eyebrow" data-i18n="hack.eyebrow">42-Hackathon Kaiserslautern · Track 3 · 28 Nov 2026</p>
+                <h2>Betze-Takt</h2>
+                <p class="lead" data-i18n="hack.lead">After a match at the Betze, ~11,000 fans leave at the same time and wait around 32 minutes for a shuttle. We built an app that spreads departures out.</p>
+                <p data-i18n="hack.text">Same shuttles, a third less waiting, and priority fans leave first. With a shuttle-only lane, the simulated wait drops to about 7 minutes.</p>
+                <a href="https://github.com/Itachiyann24/betze-takt" class="btn btn-primary magnetic ripple" target="_blank" rel="noopener" data-i18n="hack.btn">View the repo</a>
+            </div>
+            <div class="hack-side">
+                <div class="hack-metric">
+                    <span class="big">32 → 20</span>
+                    <span data-i18n="hack.metric">minutes average wait (simulated)</span>
+                </div>
+                <h3 data-i18n="hack.did">What I did</h3>
+                <ul class="checklist">
+                    <li data-i18n="hack.l1">Built the fan page (DE/EN) and the police dashboard</li>
+                    <li data-i18n="hack.l2">Linked fan tickets live to the dashboard figures</li>
+                    <li data-i18n="hack.l3">Added the QR code flow and admin login</li>
+                    <li data-i18n="hack.l4">Walked the jury through the fan side of the live demo</li>
+                </ul>
+                <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Chart.js</span><span class="tag">ngrok</span></div>
+            </div>
+        </section>
 
+        <!-- SKILLS: logos travel left one at a time as the page scrolls -->
+        <section id="skills" class="skills">
+            <div class="skills-sticky card">
+                <div class="section-head">
+                    <h2 data-i18n="skills.title">Technical Skills</h2>
+                </div>
+                <div class="skills-stage">
+                    <ul class="skills-track">
+                        <li class="skill" data-name="Python" data-kind="lang"><img src="Documents/Python Icon - Colored - 1024x1024 - zonalogo.com.png" alt="Python"></li>
+                        <li class="skill" data-name="Java" data-kind="lang"><img src="Documents/Java Icon - Colored - 758x1024 - zonalogo.com.png" alt="Java"></li>
+                        <li class="skill" data-name="JavaScript" data-kind="lang"><img src="Documents/JavaScript-Logo-PNG-Symbol-for-Web-Development-Transparent.png" alt="JavaScript"></li>
+                        <li class="skill" data-name="TypeScript" data-kind="lang"><img src="Documents/typescript-original.png" alt="TypeScript"></li>
+                        <li class="skill" data-name="HTML5" data-kind="lang"><img src="Documents/HTML5-Logo-PNG-Symbol-for-Web-Development-Transparent.png" alt="HTML5"></li>
+                        <li class="skill" data-name="CSS3" data-kind="lang"><img src="Documents/CSS-Logo-PNG-Symbol-for-Web-Development-Transparent.png" alt="CSS3"></li>
+                        <li class="skill" data-name="PHP" data-kind="lang"><img src="Documents/PHP-Logo-symbol-of-the-scripting-language-web-development-transparent-PNG-image.png" alt="PHP"></li>
+                        <li class="skill" data-name="Rust" data-kind="lang"><img src="Documents/Rust Icon - Black - 1024x1024 - zonalogo.com.png" alt="Rust"></li>
+                        <li class="skill" data-name="C++" data-kind="lang"><img src="Documents/c-plusplus.png" alt="C++"></li>
+                        <li class="skill" data-name="C" data-kind="lang"><img src="Documents/c.png" alt="C"></li>
+                        <li class="skill" data-name="React" data-kind="framework"><img src="Documents/React Icon - Colored - 1147x1024 - zonalogo.com.png" alt="React"></li>
+                        <li class="skill" data-name="Node.js" data-kind="framework"><img src="Documents/Node.js Icon - Colored - 909x1024 - zonalogo.com.png" alt="Node.js"></li>
+                        <li class="skill" data-name="Spring" data-kind="framework"><img src="Documents/Spring Icon - Colored - 1031x1024 - zonalogo.com.png" alt="Spring"></li>
+                        <li class="skill" data-name="Django" data-kind="framework"><img src="Documents/Django Logo - Colored - 2926x1024 - zonalogo.com.png" alt="Django"></li>
+                        <li class="skill" data-name="NumPy" data-kind="framework"><img src="Documents/numpy-original.png" alt="NumPy"></li>
+                        <li class="skill" data-name="MySQL" data-kind="tool"><img src="Documents/MySQL-Logo-Database-Software-Icon-653.png" alt="MySQL"></li>
+                        <li class="skill" data-name="Git" data-kind="tool"><img src="Documents/clipart2181371.png" alt="Git"></li>
+                        <li class="skill" data-name="GitHub" data-kind="tool"><img src="Documents/GitHub-Full-Logo-with-Text-81456.png" alt="GitHub"></li>
+                        <li class="skill" data-name="IntelliJ IDEA" data-kind="tool"><img src="Documents/IntelliJ IDEA Icon - Colored - 1024x1024 - zonalogo.com.png" alt="IntelliJ IDEA"></li>
+                        <li class="skill" data-name="VS Code" data-kind="tool"><img src="Documents/Visual Studio Code Logo - Colored - 512x512 - zonalogo.com.png" alt="VS Code"></li>
+                    </ul>
+                </div>
+                <div class="skills-caption" aria-live="polite">
+                    <span class="skill-kind"></span>
+                    <span class="skill-name"></span>
+                    <span class="skill-count"></span>
+                </div>
+                <div class="skills-bar" aria-hidden="true"><span></span></div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact card card-accent reveal">
+            <div>
+                <h2 data-i18n="contact.title">Let's work together</h2>
+                <p data-i18n="contact.text">Looking for an intern who learns fast? I'm one message away. Currently studying AWS &amp; DevOps fundamentals.</p>
+            </div>
+            <div class="socials">
+                <a class="social magnetic" href="https://www.linkedin.com/in/yvan-nguimdo-875704421/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
+                </a>
+                <a class="social magnetic" href="https://github.com/yvanted17-byte" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+                </a>
+                <a class="social magnetic" href="https://discordapp.com/users/1515072339149066261" target="_blank" rel="noopener" aria-label="Discord" data-tip="Discord">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.4-5.2-.8-9.6-3.4-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>
+                </a>
+                <a class="social magnetic" href="mailto:yvantedongmo@gmail.com" aria-label="Email" data-tip="Email" data-copy="yvantedongmo@gmail.com">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5zm2.3-.5L12 11l7.7-6zM20 6.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 6.9V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5z"/></svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer container">
+        <p>&copy; <span data-year>2026</span> Yvan Tedongmo · JustCode KL</p>
+        <a href="#home" class="to-top" data-i18n="footer.top">Back to top ↑</a>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

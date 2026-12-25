@@ -5,6 +5,11 @@
     const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reducedMotion) root.classList.add("calm");
+
+    const clamp = (v, min = 0, max = 1) => Math.min(Math.max(v, min), max);
+    const mix = (a, b, t) => a + (b - a) * t;
+    const smooth = (t) => t * t * (3 - 2 * t);
 
     const DE = {
         "nav.about": "Über mich",

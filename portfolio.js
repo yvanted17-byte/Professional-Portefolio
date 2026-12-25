@@ -14,6 +14,7 @@
 
     const DE = {
         "nav.about": "Über mich",
+        "nav.cv": "Lebenslauf",
         "nav.projects": "Projekte",
         "nav.hackathon": "Hackathon",
         "nav.stats": "Statistiken",
@@ -22,7 +23,7 @@
         "swing.answer": "Frag Yvan",
         "swing.lead": "Informatikstudent an der RPTU Kaiserslautern auf der Suche nach einer Werkstudentenstelle.",
         "hero.work": "Meine Arbeit",
-        "hero.contact": "Kontakt",
+        "hero.cv": "Mein Lebenslauf",
         "about.side": "<strong>B.Sc. Informatik</strong><br>RPTU Kaiserslautern<br>Voraussichtlicher Abschluss 2028",
         "about.title": "Über mich",
         "about.p1": "Ich bin ein motivierter Lerner und verbessere mich Schritt für Schritt, jeden Tag. Dieses Portfolio ist Teil dieses Weges: Alles hier habe ich auf Basis eigener Recherche und der Fähigkeiten programmiert, die ich mir unterwegs angeeignet habe.",
@@ -35,7 +36,7 @@
         "about.open": "Offen für",
         "about.open.v": "Werkstudentenstellen und Praktika",
         "about.photo": "<strong>Yvan Tedongmo Nguimdo</strong><br>Kaiserslautern",
-        "exp.side": "Was ich neben dem Studium mache, und das Studium selbst",
+        "exp.side": "Alle Daten und Details stehen in <a href=\"#cv\">meinem Lebenslauf</a>.",
         "exp.title": "Erfahrung",
         "exp.1.when": "November 2026",
         "exp.1.role": "Hackathon-Teilnehmer",
@@ -46,6 +47,12 @@
         "exp.3.when": "2025 bis 2028",
         "exp.3.role": "Informatikstudent",
         "exp.3.text": "RPTU Kaiserslautern: saubere Architektur, Problemlösung, Grundlagen der Informatik.",
+        "cv.side": "<strong>PDF</strong><br>2 Seiten, A4<br>Stand Dezember 2026",
+        "cv.title": "Mein Lebenslauf",
+        "cv.text": "Mein Studium, meine Projekte und meine Skills auf zwei Seiten, auf Deutsch oder auf Englisch.",
+        "cv.main": "Lebenslauf herunterladen",
+        "cv.other": "Englische Version",
+        "cv.note": "Für Bewerbungssoftware gibt es eine <a href=\"cv/Lebenslauf_Yvan_Tedongmo_Nguimdo_einspaltig.pdf\" download>einfache Version mit einer Spalte</a>.",
         "data.type": "Art",
         "data.commits": "Meine Commits",
         "data.tech": "Gebaut mit",
@@ -124,9 +131,18 @@
         $(".menu-toggle").setAttribute("aria-label", UI[next].menu);
         dn.setAttribute("aria-label", UI[next].night);
         tag.setAttribute("aria-label", UI[next].pause);
+        showCv();
         showQuestion();
         measureSwing();
         updateSkills(true);
+    };
+
+    /* The CV in the language of the page comes first, the second button has the other language */
+    const CV = { en: "cv/CV_Yvan_Tedongmo_Nguimdo.pdf", de: "cv/Lebenslauf_Yvan_Tedongmo_Nguimdo.pdf" };
+    const showCv = () => {
+        $(".cv-main").href = $(".cv-pages").href = CV[lang];
+        $(".cv-other").href = CV[lang === "en" ? "de" : "en"];
+        $$(".cv-pages img").forEach((img, i) => { img.src = `cv/preview-${lang}-${2 - i}.jpg`; });   // page 2 lies behind page 1
     };
 
     $$(".lang-switch button").forEach((btn) => {

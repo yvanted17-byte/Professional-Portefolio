@@ -39,6 +39,7 @@
             <a class="brand" href="#home">Yvan <span>Tedongmo</span></a>
             <ul class="nav-links">
                 <li><a href="#about" data-i18n="nav.about">About</a></li>
+                <li><a href="#cv" data-i18n="nav.cv">CV</a></li>
                 <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
                 <li><a href="#hackathon" data-i18n="nav.hackathon">Hackathon</a></li>
                 <li><a href="#stats" data-i18n="nav.stats">Stats</a></li>
@@ -86,7 +87,7 @@
                 <p data-i18n="swing.lead">Computer science student at RPTU Kaiserslautern, looking for a working student job.</p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn btn-primary magnetic ripple" data-i18n="hero.work">See my work</a>
-                    <a href="#contact" class="btn magnetic ripple" data-i18n="hero.contact">Get in touch</a>
+                    <a href="#cv" class="btn magnetic ripple" data-i18n="hero.cv">My CV</a>
                 </div>
             </div>
         </div>
@@ -119,7 +120,7 @@
 
         <!-- EXPERIENCE -->
         <section class="swatch">
-            <p class="side" data-i18n="exp.side">What I do next to my studies, and the studies themselves</p>
+            <p class="side" data-i18n="exp.side">All dates and details are in <a href="#cv">my CV</a>.</p>
             <div class="main">
                 <h2 data-i18n="exp.title">Experience</h2>
                 <ol class="timeline">
@@ -139,6 +140,26 @@
                         <p data-i18n="exp.3.text">RPTU Kaiserslautern: clean architecture, problem solving, CS foundations.</p>
                     </li>
                 </ol>
+            </div>
+        </section>
+
+        <!-- CV: portfolio.js shows the version in the language of the page first -->
+        <section id="cv" class="swatch is-yellow">
+            <p class="side" data-i18n="cv.side"><strong>PDF</strong><br>2 pages, A4<br>Updated December 2026</p>
+            <div class="main cv">
+                <div>
+                    <h2 data-i18n="cv.title">My CV</h2>
+                    <p class="lead" data-i18n="cv.text">My studies, projects and skills on two pages, in English or in German.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary magnetic ripple cv-main" href="cv/CV_Yvan_Tedongmo_Nguimdo.pdf" download data-i18n="cv.main">Download CV</a>
+                        <a class="btn magnetic ripple cv-other" href="cv/Lebenslauf_Yvan_Tedongmo_Nguimdo.pdf" download data-i18n="cv.other">German version</a>
+                    </div>
+                    <p class="note" data-i18n="cv.note">For application software there is a <a href="cv/CV_Yvan_Tedongmo_Nguimdo_one_column.pdf" download>simple version with one column</a>.</p>
+                </div>
+                <a class="cv-pages" href="cv/CV_Yvan_Tedongmo_Nguimdo.pdf" target="_blank" rel="noopener" aria-label="Open the CV">
+                    <img src="cv/preview-en-2.jpg" alt="" width="800" height="1131" loading="lazy" decoding="async">
+                    <img src="cv/preview-en-1.jpg" alt="" width="800" height="1131" loading="lazy" decoding="async">
+                </a>
             </div>
         </section>
 

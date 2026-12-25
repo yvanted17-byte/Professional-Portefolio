@@ -607,8 +607,9 @@ a.project:hover .arrow { background: var(--choco); color: var(--butter); transfo
     .stat { padding: 1.25rem 1rem; }
     .stat-label { font-size: 0.72rem; letter-spacing: 0.03em; hyphens: auto; }
     .brand span { display: none; }
-    .nav-tools { gap: 0.5rem; }
     .brand strong { font-size: 1.3rem; }
+    .nav-tools { gap: 0.4rem; }
+    .navbar { gap: 0.6rem; }
     .lang-switch button, .lang-pill { width: 36px; }
     [lang="de"] .lang-pill { transform: translateX(36px); }
     .daynight { width: 88px; }

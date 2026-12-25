@@ -110,6 +110,9 @@ ul, ol { list-style: none; }
     display: grid; place-items: center; background: #17100c; color: #fff4ea;
 }
 .intro-count { position: absolute; font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.intro-grid { --tile: 23vw; --gap: 1.8vw; position: absolute; display: flex; gap: var(--gap); }
+.intro-col { display: flex; flex-direction: column; gap: var(--gap); transform: translateY(calc(55vh + 50%)); }
+.intro-col img { width: var(--tile); max-width: none; aspect-ratio: 16 / 10; object-fit: cover; }
 
 /* ===== Header ===== */
 .header {
@@ -563,6 +566,7 @@ a.project:hover .arrow { background: #1a2a3a; color: #fffaf0; transform: rotate(
     .swing-line span { font-size: min(11.6vw, 15.5vh); }
     .swing-tag { left: -37px; width: 74px; height: 74px; border-radius: 23px; font-size: 1.4rem; }
     .swing-foot p { font-size: 0.95rem; }
+    .intro-grid { --tile: 56vw; --gap: 3vw; }
 }
 
 /* very low windows: let the first page scroll normally */

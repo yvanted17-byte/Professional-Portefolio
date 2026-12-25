@@ -510,7 +510,7 @@
         })
         .catch(() => {});
 
-    /* Opening: a counter runs while the project pictures load */
+    /* Opening: a counter, then the project pictures rise */
     const intro = $(".intro");
     let opened = false;
 
@@ -524,9 +524,25 @@
     }
 
     function playIntro() {
-        const count = $(".intro-count");
+        const grid = $(".intro-grid"), count = $(".intro-count");
         const pictures = $$(".shot img").map((img) => img.src);
         const resize = (src, w, h) => src.replace("w=1200&h=750", `w=${w}&h=${h}`);
+        const small = innerWidth < 560;
+        const cols = small ? 3 : 5;
+        const rows = 2 * Math.ceil(innerHeight / (innerWidth * (small ? 0.76 : 0.324)) + 0.2) + 1;
+        const midCol = (cols - 1) / 2, midRow = (rows - 1) / 2;
+        for (let c = 0; c < cols; c++) {
+            const col = document.createElement("div");
+            col.className = "intro-col";
+            for (let r = 0; r < rows; r++) {
+                const img = new Image();
+                img.alt = "";
+                const pick = ((c - midCol) * 3 + (r - midRow) * 2 + 10 * pictures.length) % pictures.length;
+                img.src = resize(pictures[pick], 640, 400);
+                col.append(img);
+            }
+            grid.append(col);
+        }
 
         let loaded = 0;
         pictures.forEach((src) => {
@@ -540,9 +556,18 @@
             if (opened) return;
             const part = clamp(Math.min((now - start) / 900, loaded / pictures.length));
             count.textContent = Math.round(part * 100) + "%";
-            if (part >= 1) return openPage();
+            if (part >= 1 || (now - start > 3500 && loaded > 3)) return rise();
             if (now - start > 4000) return openPage();                  // very slow internet: don't let people wait
             requestAnimationFrame(load);
+        };
+        const rise = () => {
+            const move = (el, frames, options) => el.animate(frames, { fill: "both", ...options });
+            move(count, [{ transform: "none", opacity: 1 }, { transform: "translateY(-22vh)", opacity: 0 }], { duration: 550, easing: "ease-in" });
+            [...grid.children].forEach((col, c) => {
+                move(col, [{ transform: "translateY(calc(55vh + 50%))" }, { transform: "translateY(0)" }],
+                    { duration: 1350, delay: 100 + Math.abs(c - midCol) * 110, easing: "cubic-bezier(0.16, 0.9, 0.24, 1)" });
+            });
+            setTimeout(openPage, 1500);
         };
         requestAnimationFrame(load);
     }

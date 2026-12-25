@@ -534,10 +534,14 @@ a.project:hover .arrow { background: #1a2a3a; color: #fffaf0; transform: rotate(
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), border-color 0.4s; }
 .reveal.in { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
-.no-js .skills, .static-skills .skills { height: auto; }
-.no-js .skills-sticky, .static-skills .skills-sticky { position: static; height: auto; }
-.no-js .skills-stage, .static-skills .skills-stage { overflow-x: auto; padding-block: 1rem; mask-image: none; -webkit-mask-image: none; }
-.no-js .skill, .static-skills .skill { --s: 1; --o: 1; }
+/* skills without movement: a plain grid with names */
+.no-js .skills, .calm .skills { height: auto; }
+.no-js .skills-sticky, .calm .skills-sticky { position: static; height: auto; }
+.no-js .skills-track, .calm .skills-track { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 1.5rem 1rem; padding-block: 2rem 0.5rem; }
+.no-js .skills-stage, .calm .skills-stage { display: block; height: auto; mask-image: none; -webkit-mask-image: none; }
+.no-js .skill, .calm .skill { position: relative; left: auto; top: auto; --s: 1; --o: 1; margin: 0 auto 1.4rem; width: 64px; height: 64px; padding: 13px; }
+.no-js .skill::after, .calm .skill::after { content: attr(data-name); position: absolute; top: calc(100% + 0.4rem); font-size: 0.78rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.no-js .skills-caption, .calm .skills-caption, .no-js .skills-bar, .calm .skills-bar { display: none; }
 
 /* ===== Responsive ===== */
 @media (max-width: 1040px) {

@@ -372,9 +372,7 @@
         }
     }
 
-    if (reducedMotion) {
-        root.classList.add("static-skills");                     
-    } else {
+    if (!reducedMotion) {
         measureSkills();
         addEventListener("resize", () => { measureSkills(); updateSkills(true); });
     }

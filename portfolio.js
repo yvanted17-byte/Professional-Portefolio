@@ -513,15 +513,15 @@
     if (year) year.textContent = new Date().getFullYear();
 
    
-    const TEAM_PROJECTS = 2; 
-    fetch("https://api.github.com/users/yvanted17-byte")
+    const TEAM_PROJECTS = 2;                                           // Yamo Drive and Betze-Takt
+    fetch("https://api.github.com/users/yvanted17-byte/repos?per_page=100")
         .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((user) => {
+        .then((repos) => {
             const el = $('[data-live="projects"]');
-            if (el && Number.isFinite(user.public_repos)) {
-                el.dataset.count = user.public_repos + TEAM_PROJECTS;
-                if (el.dataset.done) el.textContent = el.dataset.count;
-            }
+            const own = repos.filter((repo) => !repo.fork && repo.size > 0).length;   // an empty repository is not a project yet
+            if (!el || !own) return;
+            el.dataset.count = own + TEAM_PROJECTS;
+            if (el.dataset.done) el.textContent = el.dataset.count;
         })
         .catch(() => {});
 

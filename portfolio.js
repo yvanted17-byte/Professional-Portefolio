@@ -517,6 +517,7 @@
     function openPage() {
         if (opened) return;
         opened = true;
+        sessionStorage.setItem("opened", "1");
         root.classList.replace("is-loading", "is-opening");
         setTimeout(() => { intro.remove(); root.classList.remove("is-opening"); }, 950);
         pend.open = true;

@@ -217,7 +217,7 @@
     const askEl = $(".swing-ask span");
     const answerEl = $(".swing-answer span");
     const OMEGA = 2 * Math.PI / 5.2;                                   // there and back in 5.2 seconds
-    const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, swapped: false, held: false, paused: false, open: true, frame: 0, last: 0 };
+    const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, swapped: false, held: false, paused: false, open: !root.classList.contains("is-loading"), frame: 0, last: 0 };
 
     function showQuestion() { askEl.textContent = QUESTIONS[lang][pend.question % QUESTIONS[lang].length]; }
 
@@ -510,8 +510,47 @@
         })
         .catch(() => {});
 
+    /* Opening: a counter runs while the project pictures load */
+    const intro = $(".intro");
+    let opened = false;
+
+    function openPage() {
+        if (opened) return;
+        opened = true;
+        root.classList.remove("is-loading");
+        intro.remove();
+        pend.open = true;
+        startSwing();
+    }
+
+    function playIntro() {
+        const count = $(".intro-count");
+        const pictures = $$(".shot img").map((img) => img.src);
+        const resize = (src, w, h) => src.replace("w=1200&h=750", `w=${w}&h=${h}`);
+
+        let loaded = 0;
+        pictures.forEach((src) => {
+            const img = new Image();
+            img.src = resize(src, 640, 400);
+            img.decode().then(() => { loaded++; }, () => {});
+        });
+
+        const start = performance.now();
+        const load = (now) => {
+            if (opened) return;
+            const part = clamp(Math.min((now - start) / 900, loaded / pictures.length));
+            count.textContent = Math.round(part * 100) + "%";
+            if (part >= 1) return openPage();
+            if (now - start > 4000) return openPage();                  // very slow internet: don't let people wait
+            requestAnimationFrame(load);
+        };
+        requestAnimationFrame(load);
+    }
+
     applyLang(lang);
     pend.angle = -pend.max;                                           // starts on the left, with the question in full view
     drawSwing();
+    if (root.classList.contains("is-loading")) playIntro();
+    else intro.remove();
     onScroll();
 })();

@@ -103,6 +103,14 @@ ul, ol { list-style: none; }
     transform-origin: left; transform: scaleX(var(--p, 0));
 }
 
+/* ===== Opening ===== */
+.intro { display: none; }
+.is-loading .intro {
+    position: fixed; inset: 0; z-index: 2000; overflow: hidden;
+    display: grid; place-items: center; background: #17100c; color: #fff4ea;
+}
+.intro-count { position: absolute; font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
 /* ===== Header ===== */
 .header {
     --ink: var(--text);

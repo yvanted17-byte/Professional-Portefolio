@@ -18,11 +18,19 @@
             if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
             d.dataset.theme = t;
             d.classList.remove("no-js");
+            /* The opening does not play for people who asked for less motion */
+            var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (!calm && !location.hash) d.classList.add("is-loading");
         })();
     </script>
-    <script src="portfolio.js" defer></script>
+    <script src="portfolio.js" defer onerror="document.documentElement.classList.remove('is-loading')"></script>
 </head>
 <body id="home">
+    <!-- OPENING: a counter while the pictures load -->
+    <div class="intro" aria-hidden="true">
+        <span class="intro-count">0%</span>
+    </div>
+
     <div class="progress" aria-hidden="true"></div>
 
     <header class="header on-swing">

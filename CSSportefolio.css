@@ -1,10 +1,5 @@
 /* ===== Theme tokens ===== */
 /* Registered as colours, so the browser can fade them: day turns into night in one movement */
-@property --swing-bg { syntax: "<color>"; inherits: true; initial-value: #e9693c; }
-@property --swing-ink { syntax: "<color>"; inherits: true; initial-value: #2b170e; }
-@property --swing-pop { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
-@property --swing-tag { syntax: "<color>"; inherits: true; initial-value: #1f100a; }
-@property --swing-tag-ink { syntax: "<color>"; inherits: true; initial-value: #f07a4c; }
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #feefb8; }
 @property --surface { syntax: "<color>"; inherits: true; initial-value: #fffaea; }
 @property --text { syntax: "<color>"; inherits: true; initial-value: #432f2e; }
@@ -12,6 +7,13 @@
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #c4dae8; }
 @property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #432f2e; }
 @property --on-accent { syntax: "<color>"; inherits: true; initial-value: #432f2e; }
+@property --swing-top { syntax: "<color>"; inherits: true; initial-value: #c4dae8; }
+@property --swing-bg { syntax: "<color>"; inherits: true; initial-value: #c4dae8; }
+@property --swing-ink { syntax: "<color>"; inherits: true; initial-value: #432f2e; }
+@property --swing-ask { syntax: "<color>"; inherits: true; initial-value: #432f2e; }
+@property --swing-pop { syntax: "<color>"; inherits: true; initial-value: #feefb8; }
+@property --swing-tag { syntax: "<color>"; inherits: true; initial-value: #432f2e; }
+@property --swing-tag-ink { syntax: "<color>"; inherits: true; initial-value: #feefb8; }
 
 :root {
     /* The palette of the page: Blue, Butter and Chocopie */
@@ -32,26 +34,23 @@
     --shadow: 0 10px 30px rgba(67, 47, 46, 0.1);
     --radius: 24px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --swing-bg: #e9693c;        /* first page: orange, black and white */
-    --swing-ink: #2b170e;
-    --swing-pop: #ffffff;
-    --swing-tag: #1f100a;
-    --swing-tag-ink: #f07a4c;
+    --swing-top: var(--blue);   /* first page: a blue sky */
+    --swing-bg: var(--blue);
+    --swing-ink: var(--choco);
+    --swing-ask: var(--choco);
+    --swing-pop: var(--butter);
+    --swing-tag: var(--choco);
+    --swing-tag-ink: var(--butter);
     --mood: 0.9s cubic-bezier(0.4, 0, 0.2, 1);
     transition: --bg var(--mood), --surface var(--mood), --text var(--mood), --muted var(--mood),
         --accent var(--mood), --accent-ink var(--mood), --on-accent var(--mood),
-        --swing-bg var(--mood), --swing-ink var(--mood), --swing-pop var(--mood),
-        --swing-tag var(--mood), --swing-tag-ink var(--mood);
+        --swing-top var(--mood), --swing-bg var(--mood), --swing-ink var(--mood),
+        --swing-ask var(--mood), --swing-pop var(--mood), --swing-tag var(--mood), --swing-tag-ink var(--mood);
     color-scheme: light;
 }
 
 /* Dark mode: the same palette at night */
 [data-theme="dark"] {
-    --swing-bg: #1d100a;        /* the same first page at night */
-    --swing-ink: #e9693c;
-    --swing-pop: #fff4ea;
-    --swing-tag: #e9693c;
-    --swing-tag-ink: #1d100a;
     --bg: #1c1211;
     --surface: #2e1f1e;
     --text: var(--butter);
@@ -63,6 +62,13 @@
     --line: rgba(254, 239, 184, 0.14);
     --chip: #fffaea;            /* logos stay readable on a light chip */
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --swing-top: #150d0c;       /* the same sky at night, a little lighter near the ground */
+    --swing-bg: var(--choco);
+    --swing-ink: var(--butter);
+    --swing-ask: var(--blue);
+    --swing-pop: var(--butter);
+    --swing-tag: var(--butter);
+    --swing-tag-ink: var(--choco);
     color-scheme: dark;
 }
 
@@ -169,7 +175,7 @@ ul, ol { list-style: none; }
     background: var(--text); transition: transform 0.45s var(--ease);
 }
 [lang="de"] .lang-pill { transform: translateX(42px); }
-.on-swing .lang-switch { background: color-mix(in srgb, var(--swing-pop) 20%, transparent); border-color: transparent; }
+.on-swing .lang-switch { background: rgba(255, 255, 255, 0.24); border-color: transparent; }
 .on-swing .lang-switch button { color: var(--ink); }
 .on-swing .lang-switch button[aria-pressed="true"] { color: var(--swing-bg); }
 .on-swing .lang-pill { background: var(--ink); }
@@ -195,7 +201,7 @@ ul, ol { list-style: none; }
     place-items: center;
     transition: transform 0.3s var(--ease);
 }
-.on-swing .menu-toggle { background: color-mix(in srgb, var(--swing-pop) 20%, transparent); border-color: transparent; color: var(--ink); }
+.on-swing .menu-toggle { background: rgba(255, 255, 255, 0.24); border-color: transparent; color: var(--ink); }
 
 .menu-toggle { display: none; gap: 5px; align-content: center; }
 .menu-toggle span { width: 18px; height: 2px; background: currentColor; transition: transform 0.3s var(--ease); }
@@ -287,7 +293,7 @@ ul, ol { list-style: none; }
 .swing {
     position: sticky; top: 0; z-index: 0; overflow: hidden;
     height: 100vh; height: 100svh; margin-top: -73px;
-    background: radial-gradient(110% 85% at 50% 38%, color-mix(in srgb, var(--swing-bg) 90%, #ffc6a0), var(--swing-bg) 70%);
+    background: linear-gradient(var(--swing-top), var(--swing-bg) 85%);
     color: var(--swing-ink);
 }
 /* Two headlines lie on top of each other. The cord is the border: question on its right, answer on its left */
@@ -299,7 +305,7 @@ ul, ol { list-style: none; }
     display: block; max-width: 9.2em; font-weight: 900; font-size: clamp(2.9rem, min(7.2vw, 15.5vh), 7rem);
     line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase; text-wrap: balance;
 }
-.swing-ask { clip-path: polygon(var(--x0, 0px) 0, 100% 0, 100% 100%, var(--x1, 0px) 100%); }
+.swing-ask { color: var(--swing-ask); clip-path: polygon(var(--x0, 0px) 0, 100% 0, 100% 100%, var(--x1, 0px) 100%); }
 .swing-answer { color: var(--swing-pop); clip-path: polygon(0 0, var(--x0, 0px) 0, var(--x1, 0px) 100%, 0 100%); }
 
 .swing-arm { position: absolute; left: 50%; top: var(--pivot, -60vh); width: 0; height: var(--cord, 120vh); transform-origin: 0 0; will-change: transform; }
@@ -308,7 +314,7 @@ ul, ol { list-style: none; }
     position: absolute; left: -44px; top: calc(100% + 8px); width: 88px; height: 88px; border: 0; border-radius: 27px;
     background: linear-gradient(165deg, color-mix(in srgb, var(--swing-tag) 84%, #fff), var(--swing-tag) 42%);
     color: var(--swing-tag-ink); font: 900 1.65rem/1 "Inter", sans-serif; letter-spacing: -0.04em;
-    box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.28), inset 0 -8px 14px rgba(0, 0, 0, 0.28), 0 30px 44px -14px rgba(60, 18, 2, 0.6);
+    box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.28), inset 0 -8px 14px rgba(0, 0, 0, 0.28), 0 30px 44px -14px rgba(28, 18, 17, 0.7);
     cursor: grab; touch-action: none; user-select: none;
 }
 .swing-tag::before {

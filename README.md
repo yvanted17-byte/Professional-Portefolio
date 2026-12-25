@@ -48,3 +48,25 @@ Then open `HTMLportefolio.html` in your browser. The photos and the font need in
 |---|---|
 | Day / night switch | [Reel by @uimunna](https://www.instagram.com/reel/DhSgG0INYA_/) |
 | Scroll morph of the skills | [Reel by @99grind.fr](https://www.instagram.com/reel/DghVWZLsHm8/) |
+| Zoom on the projects and blurry opening | [Reel by @alexanderteghunian](https://www.instagram.com/reel/Dg78oGnB877/) |
+| Pendulum on the first page and hanging photo | ["Pendulum" template by Folitox, reel by @folitox_ai](https://www.instagram.com/reel/Dgeiw9sBQUX/) |
+
+### Photos
+
+All project photos come from [Unsplash](https://unsplash.com) and are free to use under the [Unsplash License](https://unsplash.com/license).
+
+| Project | Photo | Photographer |
+|---|---|---|
+| Yamo Drive | [Car at sunset](https://unsplash.com/photos/Kbman1BhUlQ) | [Thom Milkovic](https://unsplash.com/@thommilkovic) |
+| Betze-Takt | [Football under a floodlight](https://unsplash.com/photos/8-s5QuUBtyM) | [Abigail Keenan](https://unsplash.com/@akeenster) |
+| hand-signs | [Hand in red light](https://unsplash.com/photos/m0fwBMvFkGY) | [Liana S](https://unsplash.com/@cherstve_pechivo) |
+| Rust-days | [Red crab on a blue rock](https://unsplash.com/photos/mBt_KuZjOOY) | [Annie Spratt](https://unsplash.com/@anniespratt) |
+| Python | [Green tree python](https://unsplash.com/photos/oJlt2XBWuWs) | [David Clode](https://unsplash.com/@davidclode) |
+| Frontend-dev-Justcode | [Laptop with code](https://unsplash.com/photos/3JTi3cg1s0Y) | [Nat](https://unsplash.com/@nattgw) |
+| Professional Portfolio | [Curved wall](https://unsplash.com/photos/XOKf87SCuHQ) | [Parrish Freeman](https://unsplash.com/@parrish) |
+
+### Font, logos and data
+
+- **Font:** [Inter](https://rsms.me/inter/) by Rasmus Andersson, loaded from [Google Fonts](https://fonts.google.com/specimen/Inter)
+- **Logos:** the files with `zonalogo.com` in their name come from [zonalogo.com](https://zonalogo.com). All logos belong to their owners.
+- **Number of projects:** [GitHub REST API](https://docs.github.com/en/rest)

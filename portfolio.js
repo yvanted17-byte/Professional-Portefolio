@@ -115,16 +115,27 @@
         });
     });
 
-    /* Day / night switch: the sun pulls in its rays and turns into an eclipse */
+    /* Day / night switch: the sun pulls in its rays, turns into an eclipse and comes out as a moon */
     const dn = $(".daynight");
-    const [rays, disc, ring, flare] = ["rays", "disc", "ring", "flare"].map((name) => $(".dn-" + name, dn));
+    const [rays, disc, ring, flare, moon] = ["rays", "disc", "ring", "flare", "moon"].map((name) => $(".dn-" + name, dn));
     let dnPos = root.dataset.theme === "dark" ? 1 : 0;
     let dnGoal = dnPos;
     let dnFrame = 0;
 
+    // A moon is a disc with a second disc cut out of it; d says how far the second one has moved to the top right
+    const moonPath = (R, r, d) => {
+        const u = Math.SQRT1_2;
+        const circle = (x, y, q) => `M${x - q} ${y}a${q} ${q} 0 1 0 ${2 * q} 0a${q} ${q} 0 1 0 ${-2 * q} 0z`;
+        if (d <= R - r) return circle(0, 0, R) + circle(d * u, -d * u, r);
+        const a = (R * R - r * r + d * d) / (2 * d);
+        const h = Math.sqrt(Math.max(R * R - a * a, 0));
+        return `M${(a + h) * u} ${(h - a) * u}A${R} ${R} 0 ${a > 0 ? 1 : 0} 1 ${(a - h) * u} ${(-a - h) * u}A${r} ${r} 0 ${a > d ? 1 : 0} 0 ${(a + h) * u} ${(h - a) * u}z`;
+    };
+
     function drawSwitch(p) {                                          // 0 = day, 0.5 = eclipse, 1 = night
         const dusk = smooth(clamp(p / 0.42));
         const eclipse = smooth(clamp(1 - Math.abs(p - 0.5) / 0.18));
+        const rise = smooth(clamp((p - 0.54) / 0.46));
         dn.style.setProperty("--p", p.toFixed(4));
         dn.style.setProperty("--k", Math.sin(Math.PI * p).toFixed(4));
 
@@ -138,12 +149,16 @@
 
         disc.setAttribute("r", mix(6.9, 11, dusk));
         disc.style.fill = `color-mix(in srgb, #0d0806 ${dusk * 100}%, #2e1d14)`;
+        disc.style.opacity = 1 - clamp((p - 0.57) / 0.2);
 
         ring.setAttribute("r", 11.4);
         ring.style.opacity = eclipse;
         flare.setAttribute("cx", 11.4 * Math.cos((p - 0.5) * 5 - 0.8));
         flare.setAttribute("cy", 11.4 * Math.sin((p - 0.5) * 5 - 0.8));
         flare.style.opacity = eclipse;
+
+        moon.setAttribute("d", moonPath(11.4, mix(11, 9.6, rise), mix(0.2, 6.4, rise)));
+        moon.style.opacity = clamp((p - 0.57) / 0.12);
     }
 
     function setTheme(name) {

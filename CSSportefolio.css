@@ -121,7 +121,7 @@ ul, ol { list-style: none; }
 .intro { display: none; }
 .is-loading .intro, .is-opening .intro {
     position: fixed; inset: 0; z-index: 2000; overflow: hidden;
-    display: grid; place-items: center; background: #17100c; color: #fff4ea;
+    display: grid; place-items: center; background: #1c1211; color: var(--butter);
 }
 .is-opening .intro { pointer-events: none; animation: intro-out 0.9s ease forwards; }
 @keyframes intro-out { to { opacity: 0; filter: blur(30px); } }
@@ -252,12 +252,12 @@ ul, ol { list-style: none; }
 .dn-rays { fill: none; stroke-width: 2.1; stroke-linecap: round; }
 .dn-ring { fill: none; stroke: #ffd9a0; stroke-width: 1.3; filter: drop-shadow(0 0 2px #ffb65c) drop-shadow(0 0 5px rgba(255, 170, 80, 0.8)); }
 .dn-flare { fill: #fffaf0; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #ffce8a); }
-.dn-moon { fill: #fff8ee; filter: drop-shadow(0 0 4px rgba(255, 244, 226, 0.45)); }
+.dn-moon { fill: var(--butter); filter: drop-shadow(0 0 4px rgba(254, 239, 184, 0.5)); }
 
 /* small outlines on the free side show where the switch can go */
 .dn-hint { position: absolute; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.dn-hint-sun { left: 18px; stroke: #fff4ea; opacity: calc((var(--p) - 0.72) * 2.4); }
-.dn-hint-moon { right: 18px; stroke: #46342a; opacity: calc((0.28 - var(--p)) * 3); }
+.dn-hint-sun { left: 18px; stroke: var(--butter); opacity: calc((var(--p) - 0.72) * 2.4); }
+.dn-hint-moon { right: 18px; stroke: var(--choco); opacity: calc((0.28 - var(--p)) * 3); }
 .daynight:active .dn-knob { --knob: 51px; }
 
 /* ===== Cards ===== */

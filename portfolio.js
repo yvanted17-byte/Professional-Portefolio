@@ -153,11 +153,11 @@
             const c = Math.cos(i * Math.PI / 4), s = Math.sin(i * Math.PI / 4);
             return `M${c * from} ${s * from}L${c * to} ${s * to}`;
         }).join(""));
-        rays.style.stroke = `color-mix(in srgb, #ffdca8 ${dusk * 100}%, #2e1d14)`;
+        rays.style.stroke = `color-mix(in srgb, #ffdca8 ${dusk * 100}%, #432f2e)`;
         rays.style.opacity = clamp((0.96 - dusk) * 6);
 
         disc.setAttribute("r", mix(6.9, 11, dusk));
-        disc.style.fill = `color-mix(in srgb, #0d0806 ${dusk * 100}%, #2e1d14)`;
+        disc.style.fill = `color-mix(in srgb, #0d0806 ${dusk * 100}%, #432f2e)`;
         disc.style.opacity = 1 - clamp((p - 0.57) / 0.2);
 
         ring.setAttribute("r", 11.4);

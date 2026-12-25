@@ -18,8 +18,8 @@
         "nav.hackathon": "Hackathon",
         "nav.skills": "Skills",
         "nav.contact": "Kontakt",
-        "hero.eyebrow": "Angehender DevOps-Engineer",
-        "hero.role": "Sauberer Code &amp; intuitive digitale Erlebnisse",
+        "swing.title": "Yvan Tedongmo Nguimdo, Informatikstudent auf der Suche nach einer Werkstudentenstelle",
+        "swing.lead": "Informatikstudent an der RPTU Kaiserslautern auf der Suche nach einer Werkstudentenstelle.",
         "hero.work": "Meine Arbeit ansehen",
         "hero.contact": "Kontakt aufnehmen",
         "about.title": "Über mich",
@@ -255,11 +255,6 @@
         addEventListener("resize", () => { measureSkills(); updateSkills(true); });
     }
 
-    const hero = $(".hero");
-    function updateText() {
-        if (reducedMotion) return;
-        hero.style.setProperty("--hp", Math.min(scrollY / (hero.offsetHeight * 0.9), 1).toFixed(3));
-    }
 
     const header = $(".header");
     const progress = $(".progress");
@@ -269,7 +264,6 @@
         progress.style.setProperty("--p", max > 0 ? scrollY / max : 0);
         header.classList.toggle("scrolled", scrollY > 10);
         updateSkills();
-        updateText();
         ticking = false;
     };
     addEventListener("scroll", () => {
@@ -314,29 +308,6 @@
     }
 
 
-    if (!reducedMotion) {
-        let i = 0;
-        const splitNode = (node) => {
-            [...node.childNodes].forEach((child) => {
-                if (child.nodeType === Node.TEXT_NODE) {
-                    const frag = document.createDocumentFragment();
-                    [...child.textContent].forEach((c) => {
-                        const span = document.createElement("span");
-                        span.className = "ch";
-                        span.style.setProperty("--i", i++);
-                        span.textContent = c;
-                        frag.appendChild(span);
-                    });
-                    child.replaceWith(frag);
-                } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== "BR") {
-                    splitNode(child);
-                }
-            });
-        };
-        $$(".split").forEach((el) => { el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim()); splitNode(el); });
-    }
-
-  
     if (finePointer && !reducedMotion) {
      
         $$(".magnetic").forEach((el) => {
@@ -366,15 +337,6 @@
                 card.style.setProperty("--my", `${e.clientY - r.top}px`);
             });
         });
-        const hero = $(".hero");
-        const photo = $("[data-parallax]");
-        hero.addEventListener("pointermove", (e) => {
-            const r = hero.getBoundingClientRect();
-            const px = (e.clientX - r.left) / r.width - 0.5;
-            const py = (e.clientY - r.top) / r.height - 0.5;
-            photo.style.transform = `translate(${px * -18}px, ${py * -12}px)`;
-        });
-        hero.addEventListener("pointerleave", () => { photo.style.transform = ""; });
     }
 
     $$(".ripple").forEach((btn) => {

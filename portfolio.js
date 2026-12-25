@@ -14,74 +14,84 @@
 
     const DE = {
         "nav.about": "Über mich",
-        "nav.stats": "Statistiken",
         "nav.projects": "Projekte",
         "nav.hackathon": "Hackathon",
+        "nav.stats": "Statistiken",
         "nav.skills": "Skills",
         "nav.contact": "Kontakt",
-        "swing.title": "Yvan Tedongmo Nguimdo, Informatikstudent auf der Suche nach einer Werkstudentenstelle",
         "swing.answer": "Frag Yvan",
         "swing.lead": "Informatikstudent an der RPTU Kaiserslautern auf der Suche nach einer Werkstudentenstelle.",
-        "hero.work": "Meine Arbeit ansehen",
-        "hero.contact": "Kontakt aufnehmen",
+        "hero.work": "Meine Arbeit",
+        "hero.contact": "Kontakt",
+        "about.side": "<strong>B.Sc. Informatik</strong><br>RPTU Kaiserslautern<br>Voraussichtlicher Abschluss 2028",
         "about.title": "Über mich",
-        "about.school": "RPTU Kaiserslautern · B.Sc. Informatik · 2028",
         "about.p1": "Ich bin ein motivierter Lerner und verbessere mich Schritt für Schritt, jeden Tag. Dieses Portfolio ist Teil dieses Weges: Alles hier habe ich auf Basis eigener Recherche und der Fähigkeiten programmiert, die ich mir unterwegs angeeignet habe.",
         "about.p2": "Ich bin aktives Mitglied von JustCode Kaiserslautern und offen für Praktika und Werkstudentenstellen, um zu lernen, wie professionelle Teams Software entwickeln und ausliefern.",
         "about.quote": "„Schritt für Schritt entwickle ich mich weiter.“",
-        "tag.devops": "Angehender DevOps-Engineer",
-        "tag.problem": "Problemlösung",
-        "tag.clean": "Saubere Architektur",
-        "tag.team": "Teamarbeit",
-        "tag.open": "Offen für Praktika",
+        "about.goal": "Ziel",
+        "about.goal.v": "DevOps Engineer",
+        "about.good": "Stärken",
+        "about.good.v": "Problemlösung, saubere Architektur, Teamarbeit",
+        "about.open": "Offen für",
+        "about.open.v": "Werkstudentenstellen und Praktika",
+        "about.photo": "<strong>Yvan Tedongmo Nguimdo</strong><br>Kaiserslautern",
+        "exp.side": "Was ich neben dem Studium mache, und das Studium selbst",
         "exp.title": "Erfahrung",
-        "exp.1.when": "Nov. 2026",
+        "exp.1.when": "November 2026",
         "exp.1.role": "Hackathon-Teilnehmer",
-        "exp.1.text": "<strong>42-Hackathon Kaiserslautern</strong> · Betze-Takt, im Zweierteam entwickelt.",
-        "exp.2.when": "2026 – heute",
+        "exp.1.text": "42-Hackathon Kaiserslautern: Betze-Takt, im Zweierteam entwickelt.",
+        "exp.2.when": "2026 bis heute",
         "exp.2.role": "Aktives Mitglied",
-        "exp.2.text": "<strong>JustCode Kaiserslautern</strong> · Coding-Projekte und Frontend-Workshops.",
+        "exp.2.text": "JustCode Kaiserslautern: Coding-Projekte und Frontend-Workshops.",
+        "exp.3.when": "2025 bis 2028",
         "exp.3.role": "Informatikstudent",
-        "exp.3.text": "<strong>RPTU Kaiserslautern</strong> · Saubere Architektur, Problemlösung, Grundlagen der Informatik.",
-        "stats.title": "GitHub in Zahlen",
-        "stats.sub": "Gemessen an meinen Repositories und Teamprojekten · Dez. 2026",
-        "stats.commits": "Commits",
-        "stats.projects": "Projekte auf GitHub",
-        "stats.lines": "Hinzugefügte Zeilen beim Hackathon",
-        "stats.hack": "Hackathon",
-        "stats.other": "Sonstige",
-        "stats.langnote": "Sprachen aller 7 Projekte, Team-Repositories eingeschlossen (Yamo Drive, Betze-Takt).",
+        "exp.3.text": "RPTU Kaiserslautern: saubere Architektur, Problemlösung, Grundlagen der Informatik.",
+        "data.type": "Art",
+        "data.commits": "Meine Commits",
+        "data.tech": "Gebaut mit",
         "proj.title": "Projekte",
         "proj.sub": "Repositories, die ich gebaut oder mitentwickelt habe.",
-        "proj.0.meta": "Team · 6 Commits · Privates Repository",
+        "proj.0.type": "Team, privat",
         "proj.0.text": "Eine Plattform zur Fahrzeugvermietung für eine Vermietungsagentur in Kamerun, die Flottenverwaltung, Kundenbuchungen, Zahlungen und den Vermietungsbetrieb in einem System vereint. Kunden nutzen eine responsive Website und Android/iOS-Apps, das Personal der Agentur ein Admin-Dashboard.",
-        "proj.1.meta": "Team · 30 Commits · Hackathon",
+        "proj.1.type": "Team, Hackathon",
         "proj.1.text": "Entzerrt die Shuttle-Abfahrten nach Spielen am Betzenberg: Vorrang für Fans mit Zug oder eingeschränkter Mobilität, dazu ein Live-Dashboard für Polizei und Stadt.",
-        "proj.2.meta": "Solo · 26 Commits",
+        "proj.2.type": "Solo",
         "proj.2.text": "Python von null lernen: Skript-Übungen mit Fokus auf Logik und Automatisierung.",
-        "proj.3.meta": "JustCode · 22 Commits",
+        "proj.3.type": "JustCode-Training",
         "proj.3.text": "Übungsbasiertes Frontend-Training von JustCode Kaiserslautern: Layouts, Komponenten und responsive Seiten.",
-        "proj.4.meta": "Solo · diese Seite",
+        "proj.4.type": "Solo, diese Seite",
         "proj.4.name": "Professionelles Portfolio",
-        "proj.4.text": "Die Seite, auf der du gerade bist: helles und dunkles Design, Deutsch und Englisch, Scroll-Animationen und Statistiken aus meinem GitHub.",
-        "proj.5.meta": "Solo · 57 Commits",
+        "proj.4.text": "Die Seite, auf der du gerade bist: heller und dunkler Modus, Deutsch und Englisch, Scroll-Animationen und Statistiken aus meinem GitHub.",
+        "proj.5.type": "Solo",
         "proj.5.text": "Mach Handzeichen vor deiner Webcam und löse eine Technik mit Sound aus, wie ein Ninja in einem Anime. Das Programm kennt 8 Zeichen und 5 Techniken, mit einer oder beiden Händen.",
-        "proj.6.meta": "Offen für alle · 28 Commits",
+        "proj.6.type": "Offen für alle",
         "proj.6.text": "Mein 30-Tage-Weg durch Rust: pro Tag eine Lektion, Übungen und ein kleines Projekt, geprüft von einer CI-Pipeline. Alle können mitmachen und ihre Lösungen teilen.",
-        "hack.eyebrow": "42-Hackathon Kaiserslautern · Track 3 · 28. Nov. 2026",
+        "hack.side": "<strong>42-Hackathon Kaiserslautern</strong><br>Track 3<br>28. November 2026",
         "hack.lead": "Nach einem Spiel am Betze fahren rund 11.000 Fans gleichzeitig los und warten im Schnitt etwa 32 Minuten auf ein Shuttle. Wir haben eine App gebaut, die die Abfahrten entzerrt.",
         "hack.text": "Gleiche Shuttles, ein Drittel weniger Wartezeit, und Fans mit Vorrang fahren zuerst. Mit einer eigenen Shuttle-Spur sinkt die simulierte Wartezeit auf etwa 7 Minuten.",
         "hack.btn": "Zum Repository",
-        "hack.metric": "Minuten durchschnittliche Wartezeit (simuliert)",
         "hack.did": "Mein Beitrag",
         "hack.l1": "Fan-Seite (DE/EN) und Polizei-Dashboard gebaut",
         "hack.l2": "Fan-Tickets live mit den Dashboard-Zahlen verknüpft",
         "hack.l3": "QR-Code-Ablauf und Admin-Login ergänzt",
         "hack.l4": "Der Jury die Fan-Seite der Live-Demo gezeigt",
+        "hack.before": "Mittlere Wartezeit vorher",
+        "hack.after": "Mit unserer App (simuliert)",
+        "stats.title": "GitHub in Zahlen",
+        "stats.sub": "Gemessen an meinen Repositories und Teamprojekten, Dezember 2026",
+        "stats.commits": "Commits",
+        "stats.projects": "Projekte auf GitHub",
+        "stats.lines": "Zeilen beim Hackathon",
+        "stats.hack": "Hackathon",
+        "stats.other": "Sonstige",
+        "stats.langnote": "Sprachen aller 7 Projekte, Team-Repositories eingeschlossen (Yamo Drive, Betze-Takt).",
         "skills.title": "Technische Skills",
+        "contact.side": "Zurzeit lerne ich die Grundlagen von AWS und DevOps.",
         "contact.title": "Lass uns zusammen&shy;arbeiten",
-        "contact.text": "Du suchst einen Werkstudenten oder Praktikanten, der schnell lernt? Ich bin nur eine Nachricht entfernt. Aktuell lerne ich die Grundlagen von AWS &amp; DevOps.",
-        "footer.top": "Nach oben ↑"
+        "contact.text": "Du suchst einen Werkstudenten oder Praktikanten, der schnell lernt? Ich bin nur eine Nachricht entfernt.",
+        "contact.mail": "E-Mail",
+        "contact.discord": "Mein Profil öffnen",
+        "footer.top": "Nach oben"
     };
     const UI = {
         en: { lang: "Language", night: "Dark mode", pause: "Pause the pendulum", menu: "Open menu",
@@ -154,11 +164,11 @@
             const c = Math.cos(i * Math.PI / 4), s = Math.sin(i * Math.PI / 4);
             return `M${c * from} ${s * from}L${c * to} ${s * to}`;
         }).join(""));
-        rays.style.stroke = `color-mix(in srgb, #ffdca8 ${dusk * 100}%, #432f2e)`;
+        rays.style.stroke = `color-mix(in srgb, #ffdca8 ${dusk * 100}%, #231815)`;
         rays.style.opacity = clamp((0.96 - dusk) * 6);
 
         disc.setAttribute("r", mix(6.9, 11, dusk));
-        disc.style.fill = `color-mix(in srgb, #0d0806 ${dusk * 100}%, #432f2e)`;
+        disc.style.fill = `color-mix(in srgb, #0d0806 ${dusk * 100}%, #231815)`;
         disc.style.opacity = 1 - clamp((p - 0.57) / 0.2);
 
         ring.setAttribute("r", 11.4);
@@ -212,6 +222,7 @@
         en: ["Need a working student?", "Need a hand in your team?", "Need someone who learns fast?"],
         de: ["Werkstudent gesucht?", "Verstärkung fürs Team?", "Jemand, der schnell lernt?"]
     };
+    const first = $(".first");
     const swing = $(".swing");
     const arm = $(".swing-arm");
     const tag = $(".swing-tag");
@@ -241,7 +252,7 @@
 
         const tagSize = tag.offsetHeight;
         const reach = half + Math.max(16, W * 0.02);                   // the cord passes the widest line
-        const tagY = clamp(H * 0.68, bottom + tagSize * 0.75, $(".swing-foot").offsetTop - tagSize * 0.8);
+        const tagY = clamp(H * 0.77, bottom + tagSize * 0.75, H - tagSize * 0.75);
         const ratio = (W / 2 + (W < 700 ? 6 : -90)) / reach;           // and the tag stays on the screen
         pend.pivot = clamp(ratio > 1.03 ? (tagY - ratio * top) / (ratio - 1) : 3 * H, H * 0.45, H * 3);
         pend.max = Math.atan(reach / (top + pend.pivot));
@@ -272,10 +283,10 @@
             }
         }
         drawSwing();
-        pend.frame = scrollY < swing.offsetHeight ? requestAnimationFrame(swingStep) : 0;
+        pend.frame = scrollY < first.offsetHeight ? requestAnimationFrame(swingStep) : 0;
     }
     function startSwing() {
-        if (reducedMotion || pend.frame || scrollY >= swing.offsetHeight) return;
+        if (reducedMotion || pend.frame || scrollY >= first.offsetHeight) return;
         pend.last = performance.now();
         pend.frame = requestAnimationFrame(swingStep);
     }
@@ -338,7 +349,7 @@
     const kindEl = $(".skill-kind");
     const countEl = $(".skill-count");
     const barEl = $(".skills-bar");
-    const morph = { goal: 0, now: 0, frame: 0, last: 0, active: -1, w: 0, h: 0, size: 56, radius: 200, gap: 60 };
+    const morph = { goal: 0, now: 0, frame: 0, last: 0, active: -1, w: 0, h: 0, size: 56, radius: 200, gap: 60, line: 0.86 };
 
     function measureSkills() {
         if (reducedMotion) return;
@@ -347,7 +358,8 @@
         const k = 2 * Math.sin(Math.PI / skills.length) / 1.14;        // logos in the circle almost touch
         morph.radius = (Math.min(morph.w, morph.h) - 6) / (2 + 1.55 * k);
         morph.size = morph.radius * k;
-        morph.gap = morph.w > 700 ? (morph.w - morph.size) / (skills.length - 1) : morph.size * 1.15;
+        morph.gap = morph.w > 480 ? (morph.w - morph.size) / (skills.length - 1) : morph.size * 1.15;
+        morph.line = Math.min(0.86, morph.gap * 0.92 / morph.size);     // in the line the logos stand next to each other
         stage.style.setProperty("--size", morph.size.toFixed(1) + "px");
     }
 
@@ -363,7 +375,7 @@
             const x = mix(mix((random(i + 40) - 0.5) * morph.w * 0.96, (i - last / 2) * morph.gap, line), Math.cos(angle) * morph.radius, circle);
             const y = mix(mix((random(i + 80) - 0.5) * morph.h * 0.86, 0, line), Math.sin(angle) * morph.radius, circle);
             const tilt = (random(i + 120) - 0.5) * 90 * (1 - line);
-            const scale = mix(mix(1.15, 0.86, line), 1, circle) + top * 0.5;
+            const scale = mix(mix(1.15, morph.line, line), 1, circle) + top * 0.5;
             el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
             el.style.opacity = mix(0.55, 1, line).toFixed(3);
             el.style.zIndex = top > 0.3 ? 2 : 1;
@@ -410,8 +422,7 @@
     const onScroll = () => {
         const max = root.scrollHeight - innerHeight;
         progress.style.setProperty("--p", max > 0 ? scrollY / max : 0);
-        header.classList.toggle("scrolled", scrollY > 10);
-        header.classList.toggle("on-swing", scrollY < swing.offsetHeight - 60);
+        header.classList.toggle("on-swing", scrollY < first.offsetHeight);   // the stars only twinkle while you see them
         updateSkills();
         pushPhoto();
         startSwing();
@@ -438,7 +449,6 @@
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             entry.target.classList.add("in");
-            $$(".lang", entry.target).forEach((l) => l.classList.add("in"));
             $$("[data-count]", entry.target).forEach(countUp);
             obs.unobserve(entry.target);
         });
@@ -481,15 +491,6 @@
                 card.style.transform = `perspective(900px) rotateX(${-py * 6}deg) rotateY(${px * 8}deg) translateY(-4px)`;
             });
             card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-        });
-
-        
-        $$(".spotlight").forEach((card) => {
-            card.addEventListener("pointermove", (e) => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-                card.style.setProperty("--my", `${e.clientY - r.top}px`);
-            });
         });
     }
 

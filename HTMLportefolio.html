@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=Sansita:wght@900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,300..500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSSportefolio.css">
     <!-- Apply saved theme before first paint to avoid a flash -->
     <script>
@@ -34,14 +34,14 @@
 
     <div class="progress" aria-hidden="true"></div>
 
-    <header class="header on-swing">
+    <header class="header">
         <nav class="navbar container">
-            <a class="brand" href="#home"><strong>Yvan</strong> <span>Tedongmo</span></a>
+            <a class="brand" href="#home">Yvan <span>Tedongmo</span></a>
             <ul class="nav-links">
                 <li><a href="#about" data-i18n="nav.about">About</a></li>
-                <li><a href="#stats" data-i18n="nav.stats">Stats</a></li>
                 <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
                 <li><a href="#hackathon" data-i18n="nav.hackathon">Hackathon</a></li>
+                <li><a href="#stats" data-i18n="nav.stats">Stats</a></li>
                 <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
                 <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
@@ -69,21 +69,25 @@
         </nav>
     </header>
 
-    <!-- FIRST PAGE: the pendulum wipes from the question to the answer -->
-    <section class="swing" aria-labelledby="swing-title">
-        <div class="stars" aria-hidden="true"></div>
-        <h1 id="swing-title" class="sr-only" data-i18n="swing.title">Yvan Tedongmo Nguimdo, computer science student looking for a working student job</h1>
-        <p class="swing-line swing-ask" aria-hidden="true"><span>Need a working student?</span></p>
-        <p class="swing-line swing-answer" aria-hidden="true"><span data-i18n="swing.answer">Ask Yvan</span></p>
-        <div class="swing-arm">
-            <span class="swing-cord"></span>
-            <button class="swing-tag" type="button" aria-pressed="false" aria-label="Pause the pendulum">YT</button>
+    <!-- FIRST PAGE: the pendulum wipes from the question to the answer, the strip below says who I am -->
+    <section class="first">
+        <div class="swing">
+            <div class="stars" aria-hidden="true"></div>
+            <p class="swing-line swing-ask" aria-hidden="true"><span>Need a working student?</span></p>
+            <p class="swing-line swing-answer" aria-hidden="true"><span data-i18n="swing.answer">Ask Yvan</span></p>
+            <div class="swing-arm">
+                <span class="swing-cord"></span>
+                <button class="swing-tag" type="button" aria-pressed="false" aria-label="Pause the pendulum">YT</button>
+            </div>
         </div>
-        <div class="swing-foot">
-            <p data-i18n="swing.lead">Computer science student at RPTU Kaiserslautern, looking for a working student job.</p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary magnetic ripple" data-i18n="hero.work">See my work</a>
-                <a href="#contact" class="btn btn-ghost magnetic ripple" data-i18n="hero.contact">Get in touch</a>
+        <div class="first-foot">
+            <div class="container">
+                <h1>Yvan Tedongmo Nguimdo</h1>
+                <p data-i18n="swing.lead">Computer science student at RPTU Kaiserslautern, looking for a working student job.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary magnetic ripple" data-i18n="hero.work">See my work</a>
+                    <a href="#contact" class="btn magnetic ripple" data-i18n="hero.contact">Get in touch</a>
+                </div>
             </div>
         </div>
     </section>
@@ -91,203 +95,214 @@
     <div class="page">
     <main class="container">
 
-        <!-- ABOUT + EXPERIENCE -->
-        <section id="about" class="about">
-            <article class="card reveal spotlight">
-                <h2 data-i18n="about.title">About Me</h2>
-                <h3 class="accent" data-i18n="about.school">RPTU Kaiserslautern · B.Sc. Computer Science · 2028</h3>
+        <!-- ABOUT -->
+        <section id="about" class="swatch about">
+            <p class="side" data-i18n="about.side"><strong>B.Sc. Computer Science</strong><br>RPTU Kaiserslautern<br>Expected degree 2028</p>
+            <div class="main">
+                <h2 data-i18n="about.title">About me</h2>
                 <p data-i18n="about.p1">I'm a motivated learner who improves step by step, every day. This portfolio is part of that journey: everything here was coded from my own research and the skills I picked up along the way.</p>
                 <p data-i18n="about.p2">I'm an active member of JustCode Kaiserslautern and I'm open to internships and working student roles, to learn how professional teams build and ship software.</p>
-                <blockquote data-i18n="about.quote">"Step by step, I evolve."</blockquote>
-                <div class="tags">
-                    <span class="tag" data-i18n="tag.devops">Aspiring DevOps Engineer</span>
-                    <span class="tag" data-i18n="tag.problem">Problem Solving</span>
-                    <span class="tag" data-i18n="tag.clean">Clean Architecture</span>
-                    <span class="tag" data-i18n="tag.team">Teamwork</span>
-                    <span class="tag" data-i18n="tag.open">Open to Internships</span>
-                </div>
-            </article>
-
+                <blockquote data-i18n="about.quote">“Step by step, I evolve.”</blockquote>
+                <dl class="data">
+                    <div><dt data-i18n="about.goal">Goal</dt><dd data-i18n="about.goal.v">DevOps Engineer</dd></div>
+                    <div><dt data-i18n="about.good">Strengths</dt><dd data-i18n="about.good.v">Problem solving, clean architecture, teamwork</dd></div>
+                    <div><dt data-i18n="about.open">Open to</dt><dd data-i18n="about.open.v">Working student jobs and internships</dd></div>
+                </dl>
+            </div>
             <figure class="hang">
-                <div class="hang-frame"><img src="Documents/yvan.png" alt="Portrait of Yvan Tedongmo" width="316" height="414"></div>
+                <div class="hang-card">
+                    <img src="Documents/yvan.png" alt="Portrait of Yvan Tedongmo" width="316" height="414">
+                    <figcaption data-i18n="about.photo"><strong>Yvan Tedongmo Nguimdo</strong><br>Kaiserslautern</figcaption>
+                </div>
             </figure>
+        </section>
 
-            <article class="card reveal spotlight about-exp">
+        <!-- EXPERIENCE -->
+        <section class="swatch">
+            <p class="side" data-i18n="exp.side">What I do next to my studies, and the studies themselves</p>
+            <div class="main">
                 <h2 data-i18n="exp.title">Experience</h2>
                 <ol class="timeline">
                     <li>
-                        <span class="when" data-i18n="exp.1.when">Nov 2026</span>
+                        <span class="when" data-i18n="exp.1.when">November 2026</span>
                         <h3 data-i18n="exp.1.role">Hackathon participant</h3>
-                        <p data-i18n="exp.1.text"><strong>42-Hackathon Kaiserslautern</strong> · Betze-Takt, built in a team of two.</p>
+                        <p data-i18n="exp.1.text">42-Hackathon Kaiserslautern: Betze-Takt, built in a team of two.</p>
                     </li>
                     <li>
-                        <span class="when" data-i18n="exp.2.when">2026 – Present</span>
-                        <h3 data-i18n="exp.2.role">Active Member</h3>
-                        <p data-i18n="exp.2.text"><strong>JustCode Kaiserslautern</strong> · coding projects and frontend workshops.</p>
+                        <span class="when" data-i18n="exp.2.when">2026 to today</span>
+                        <h3 data-i18n="exp.2.role">Active member</h3>
+                        <p data-i18n="exp.2.text">JustCode Kaiserslautern: coding projects and frontend workshops.</p>
                     </li>
                     <li>
-                        <span class="when">2025 – 2028</span>
-                        <h3 data-i18n="exp.3.role">Computer Science Student</h3>
-                        <p data-i18n="exp.3.text"><strong>RPTU Kaiserslautern</strong> · clean architecture, problem solving, CS foundations.</p>
+                        <span class="when" data-i18n="exp.3.when">2025 to 2028</span>
+                        <h3 data-i18n="exp.3.role">Computer science student</h3>
+                        <p data-i18n="exp.3.text">RPTU Kaiserslautern: clean architecture, problem solving, CS foundations.</p>
                     </li>
                 </ol>
-            </article>
-        </section>
-
-        <!-- STATS: measured from github.com/yvanted17-byte and the two team repositories (25 Dec 2026) -->
-        <section id="stats" class="card card-accent reveal">
-            <div class="section-head">
-                <h2 data-i18n="stats.title">GitHub in Numbers</h2>
-                <p class="muted" data-i18n="stats.sub">Measured from my repositories and team projects · Dec 2026</p>
-            </div>
-            <div class="stats-grid">
-                <div class="stat">
-                    <span class="stat-num" data-count="252">252</span>
-                    <span class="stat-label" data-i18n="stats.commits">Commits</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-num" data-count="7" data-live="projects">7</span>
-                    <span class="stat-label" data-i18n="stats.projects">Projects on GitHub</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-num" data-count="3.8" data-decimals="1" data-suffix="k">3.8k</span>
-                    <span class="stat-label" data-i18n="stats.lines">Lines added at the hackathon</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-num" data-count="1">1</span>
-                    <span class="stat-label" data-i18n="stats.hack">Hackathon</span>
-                </div>
-            </div>
-            <div class="lang">
-                <div class="lang-bar" role="img" aria-label="Java 36.0%, TypeScript 33.4%, HTML 8.6%, Python 7.8%, CSS 5.0%, PLpgSQL 4.5%, JavaScript 3.5%, Other 1.2%">
-                    <span style="--w: 36.0%; --o: 1"></span><span style="--w: 33.4%; --o: 0.85"></span><span style="--w: 8.6%; --o: 0.72"></span><span style="--w: 7.8%; --o: 0.62"></span><span style="--w: 5.0%; --o: 0.54"></span><span style="--w: 4.5%; --o: 0.47"></span><span style="--w: 3.5%; --o: 0.41"></span><span style="--w: 1.2%; --o: 0.35"></span>
-                </div>
-                <ul class="lang-legend">
-                    <li><i style="--o: 1"></i>Java 36.0%</li>
-                    <li><i style="--o: 0.85"></i>TypeScript 33.4%</li>
-                    <li><i style="--o: 0.72"></i>HTML 8.6%</li>
-                    <li><i style="--o: 0.62"></i>Python 7.8%</li>
-                    <li><i style="--o: 0.54"></i>CSS 5.0%</li>
-                    <li><i style="--o: 0.47"></i>PLpgSQL 4.5%</li>
-                    <li><i style="--o: 0.41"></i>JavaScript 3.5%</li>
-                    <li><i style="--o: 0.35"></i><span data-i18n="stats.other">Other</span> 1.2%</li>
-                </ul>
-                <p class="lang-note" data-i18n="stats.langnote">Languages across all 7 projects, team repositories included (Yamo Drive, Betze-Takt).</p>
             </div>
         </section>
 
         <!-- PROJECTS -->
         <section id="projects">
-            <div class="section-head reveal">
-                <h2 data-i18n="proj.title">Projects</h2>
-                <p class="muted" data-i18n="proj.sub">Repositories I built or contributed to.</p>
+            <div class="swatch">
+                <p class="side" data-i18n="proj.sub">Repositories I built or contributed to.</p>
+                <div class="main"><h2 data-i18n="proj.title">Projects</h2></div>
             </div>
             <div class="project-grid">
-                <article class="project card reveal is-private">
+                <article class="project reveal is-yellow">
                     <span class="shot"><img src="https://images.unsplash.com/photo-1624240823765-fa0f33497629?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.51&amp;fp-y=.72&amp;fp-z=1.35&amp;q=80&amp;w=1200&amp;h=750" srcset="https://images.unsplash.com/photo-1624240823765-fa0f33497629?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.51&amp;fp-y=.72&amp;fp-z=1.35&amp;q=80&amp;w=640&amp;h=400 640w, https://images.unsplash.com/photo-1624240823765-fa0f33497629?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.51&amp;fp-y=.72&amp;fp-z=1.35&amp;q=80&amp;w=1200&amp;h=750 1200w, https://images.unsplash.com/photo-1624240823765-fa0f33497629?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.51&amp;fp-y=.72&amp;fp-z=1.35&amp;q=80&amp;w=2000&amp;h=1250 2000w" sizes="(max-width: 768px) 94vw, 590px" width="1200" height="750" alt="" loading="lazy" decoding="async"></span>
-                    <span class="project-body">
-                        <span class="project-meta" data-i18n="proj.0.meta">Team · 6 commits · Private repo</span>
-                        <h3>Yamo Drive</h3>
-                        <p data-i18n="proj.0.text">A vehicle rental platform for a rental agency in Cameroon, bringing fleet management, customer bookings, payments and rental operations into one system. Customers use a responsive website and Android/iOS apps; agency staff use an administration dashboard.</p>
-                        <div class="tags"><span class="tag">Java 45.3%</span><span class="tag">TypeScript 42%</span><span class="tag">PLpgSQL 5.7%</span><span class="tag">CSS 3.6%</span><span class="tag">JavaScript 1.9%</span><span class="tag">PowerShell 1.2%</span></div>
+                    <span class="project-name">Yamo Drive</span>
+                    <span class="details">
+                        <span class="text" data-i18n="proj.0.text">A vehicle rental platform for a rental agency in Cameroon, bringing fleet management, customer bookings, payments and rental operations into one system. Customers use a responsive website and Android/iOS apps; agency staff use an administration dashboard.</span>
+                        <span class="data">
+                            <span><strong data-i18n="data.type">Type</strong><span data-i18n="proj.0.type">Team, private</span></span>
+                            <span><strong data-i18n="data.commits">My commits</strong><span>6</span></span>
+                            <span><strong data-i18n="data.tech">Built with</strong><span>Java, TypeScript, PL/pgSQL</span></span>
+                        </span>
                     </span>
-                    <span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span>
                 </article>
-                <a class="project card reveal tilt" href="https://github.com/Itachiyann24/betze-takt" target="_blank" rel="noopener">
+                <a class="project reveal tilt is-red" href="https://github.com/Itachiyann24/betze-takt" target="_blank" rel="noopener">
                     <span class="shot"><img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750" srcset="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;q=80&amp;w=640&amp;h=400 640w, https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750 1200w, https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;q=80&amp;w=2000&amp;h=1250 2000w" sizes="(max-width: 768px) 94vw, 590px" width="1200" height="750" alt="" loading="lazy" decoding="async"></span>
-                    <span class="project-body">
-                        <span class="project-meta" data-i18n="proj.1.meta">Team · 30 commits · Hackathon</span>
-                        <h3>Betze-Takt</h3>
-                        <p data-i18n="proj.1.text">Spreads out shuttle departures after matches at the Betze stadium: priority slots for fans with a train or reduced mobility, plus a live dashboard for police and city.</p>
-                        <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Chart.js</span></div>
+                    <span class="project-name">Betze-Takt</span>
+                    <span class="details">
+                        <span class="text" data-i18n="proj.1.text">Spreads out shuttle departures after matches at the Betze stadium: priority slots for fans with a train or reduced mobility, plus a live dashboard for police and city.</span>
+                        <span class="data">
+                            <span><strong data-i18n="data.type">Type</strong><span data-i18n="proj.1.type">Team, hackathon</span></span>
+                            <span><strong data-i18n="data.commits">My commits</strong><span>30</span></span>
+                            <span><strong data-i18n="data.tech">Built with</strong><span>FastAPI, SQLite, Chart.js</span></span>
+                        </span>
                     </span>
-                    <span class="arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="project card reveal tilt" href="https://github.com/yvanted17-byte/hand-signs" target="_blank" rel="noopener">
+                <a class="project reveal tilt is-blue" href="https://github.com/yvanted17-byte/hand-signs" target="_blank" rel="noopener">
                     <span class="shot"><img src="https://images.unsplash.com/photo-1783102972170-0cde8d49266f?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750" srcset="https://images.unsplash.com/photo-1783102972170-0cde8d49266f?auto=format&amp;fit=crop&amp;q=80&amp;w=640&amp;h=400 640w, https://images.unsplash.com/photo-1783102972170-0cde8d49266f?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750 1200w, https://images.unsplash.com/photo-1783102972170-0cde8d49266f?auto=format&amp;fit=crop&amp;q=80&amp;w=2000&amp;h=1250 2000w" sizes="(max-width: 768px) 94vw, 590px" width="1200" height="750" alt="" loading="lazy" decoding="async"></span>
-                    <span class="project-body">
-                        <span class="project-meta" data-i18n="proj.5.meta">Solo · 57 commits</span>
-                        <h3>hand-signs</h3>
-                        <p data-i18n="proj.5.text">Make hand signs in front of your webcam and start a technique with sound, like a ninja in an anime. It knows 8 signs and 5 techniques, with one hand or both.</p>
-                        <div class="tags"><span class="tag">Python</span><span class="tag">MediaPipe</span><span class="tag">OpenCV</span></div>
+                    <span class="project-name">hand-signs</span>
+                    <span class="details">
+                        <span class="text" data-i18n="proj.5.text">Make hand signs in front of your webcam and start a technique with sound, like a ninja in an anime. It knows 8 signs and 5 techniques, with one hand or both.</span>
+                        <span class="data">
+                            <span><strong data-i18n="data.type">Type</strong><span data-i18n="proj.5.type">Solo</span></span>
+                            <span><strong data-i18n="data.commits">My commits</strong><span>57</span></span>
+                            <span><strong data-i18n="data.tech">Built with</strong><span>Python, MediaPipe, OpenCV</span></span>
+                        </span>
                     </span>
-                    <span class="arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="project card reveal tilt" href="https://github.com/yvanted17-byte/Rust-days" target="_blank" rel="noopener">
+                <a class="project reveal tilt is-soil" href="https://github.com/yvanted17-byte/Rust-days" target="_blank" rel="noopener">
                     <span class="shot"><img src="https://images.unsplash.com/photo-1779534784280-b6cddb537bb5?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.52&amp;fp-y=.46&amp;fp-z=1.08&amp;q=80&amp;w=1200&amp;h=750" srcset="https://images.unsplash.com/photo-1779534784280-b6cddb537bb5?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.52&amp;fp-y=.46&amp;fp-z=1.08&amp;q=80&amp;w=640&amp;h=400 640w, https://images.unsplash.com/photo-1779534784280-b6cddb537bb5?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.52&amp;fp-y=.46&amp;fp-z=1.08&amp;q=80&amp;w=1200&amp;h=750 1200w, https://images.unsplash.com/photo-1779534784280-b6cddb537bb5?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.52&amp;fp-y=.46&amp;fp-z=1.08&amp;q=80&amp;w=2000&amp;h=1250 2000w" sizes="(max-width: 768px) 94vw, 590px" width="1200" height="750" alt="" loading="lazy" decoding="async"></span>
-                    <span class="project-body">
-                        <span class="project-meta" data-i18n="proj.6.meta">Open to everyone · 28 commits</span>
-                        <h3>Rust-days</h3>
-                        <p data-i18n="proj.6.text">My 30-day path through Rust: one lesson, exercises and a small project per day, checked by a CI pipeline. Anyone can join and share solutions.</p>
-                        <div class="tags"><span class="tag">Rust</span><span class="tag">Cargo</span><span class="tag">GitHub Actions</span></div>
+                    <span class="project-name">Rust-days</span>
+                    <span class="details">
+                        <span class="text" data-i18n="proj.6.text">My 30-day path through Rust: one lesson, exercises and a small project per day, checked by a CI pipeline. Anyone can join and share solutions.</span>
+                        <span class="data">
+                            <span><strong data-i18n="data.type">Type</strong><span data-i18n="proj.6.type">Open to everyone</span></span>
+                            <span><strong data-i18n="data.commits">My commits</strong><span>28</span></span>
+                            <span><strong data-i18n="data.tech">Built with</strong><span>Rust, Cargo, GitHub Actions</span></span>
+                        </span>
                     </span>
-                    <span class="arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="project card reveal tilt" href="https://github.com/yvanted17-byte/Python" target="_blank" rel="noopener">
+                <a class="project reveal tilt is-java" href="https://github.com/yvanted17-byte/Python" target="_blank" rel="noopener">
                     <span class="shot"><img src="https://images.unsplash.com/photo-1628853210688-acf6bfeb5daf?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750" srcset="https://images.unsplash.com/photo-1628853210688-acf6bfeb5daf?auto=format&amp;fit=crop&amp;q=80&amp;w=640&amp;h=400 640w, https://images.unsplash.com/photo-1628853210688-acf6bfeb5daf?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750 1200w, https://images.unsplash.com/photo-1628853210688-acf6bfeb5daf?auto=format&amp;fit=crop&amp;q=80&amp;w=2000&amp;h=1250 2000w" sizes="(max-width: 768px) 94vw, 590px" width="1200" height="750" alt="" loading="lazy" decoding="async"></span>
-                    <span class="project-body">
-                        <span class="project-meta" data-i18n="proj.2.meta">Solo · 26 commits</span>
-                        <h3>Python</h3>
-                        <p data-i18n="proj.2.text">Learning Python from zero: scripting exercises focused on logic and automation.</p>
-                        <div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div>
+                    <span class="project-name">Python</span>
+                    <span class="details">
+                        <span class="text" data-i18n="proj.2.text">Learning Python from zero: scripting exercises focused on logic and automation.</span>
+                        <span class="data">
+                            <span><strong data-i18n="data.type">Type</strong><span data-i18n="proj.2.type">Solo</span></span>
+                            <span><strong data-i18n="data.commits">My commits</strong><span>26</span></span>
+                            <span><strong data-i18n="data.tech">Built with</strong><span>Python</span></span>
+                        </span>
                     </span>
-                    <span class="arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="project card reveal tilt" href="https://github.com/yvanted17-byte/Frontend-dev-Justcode" target="_blank" rel="noopener">
+                <a class="project reveal tilt is-blue" href="https://github.com/yvanted17-byte/Frontend-dev-Justcode" target="_blank" rel="noopener">
                     <span class="shot"><img src="https://images.unsplash.com/photo-1794851171501-9bac87f30d30?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750" srcset="https://images.unsplash.com/photo-1794851171501-9bac87f30d30?auto=format&amp;fit=crop&amp;q=80&amp;w=640&amp;h=400 640w, https://images.unsplash.com/photo-1794851171501-9bac87f30d30?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750 1200w, https://images.unsplash.com/photo-1794851171501-9bac87f30d30?auto=format&amp;fit=crop&amp;q=80&amp;w=2000&amp;h=1250 2000w" sizes="(max-width: 768px) 94vw, 590px" width="1200" height="750" alt="" loading="lazy" decoding="async"></span>
-                    <span class="project-body">
-                        <span class="project-meta" data-i18n="proj.3.meta">JustCode · 22 commits</span>
-                        <h3>Frontend-dev-Justcode</h3>
-                        <p data-i18n="proj.3.text">Exercise-driven frontend training by JustCode Kaiserslautern: layouts, components and responsive pages.</p>
-                        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+                    <span class="project-name">Frontend-dev-Justcode</span>
+                    <span class="details">
+                        <span class="text" data-i18n="proj.3.text">Exercise-driven frontend training by JustCode Kaiserslautern: layouts, components and responsive pages.</span>
+                        <span class="data">
+                            <span><strong data-i18n="data.type">Type</strong><span data-i18n="proj.3.type">JustCode training</span></span>
+                            <span><strong data-i18n="data.commits">My commits</strong><span>22</span></span>
+                            <span><strong data-i18n="data.tech">Built with</strong><span>HTML, CSS</span></span>
+                        </span>
                     </span>
-                    <span class="arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="project card reveal tilt" href="https://github.com/yvanted17-byte/Professional-Portefolio" target="_blank" rel="noopener">
+                <a class="project reveal tilt is-yellow" href="https://github.com/yvanted17-byte/Professional-Portefolio" target="_blank" rel="noopener">
                     <span class="shot"><img src="https://images.unsplash.com/photo-1633018478257-717d84ef9494?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750" srcset="https://images.unsplash.com/photo-1633018478257-717d84ef9494?auto=format&amp;fit=crop&amp;q=80&amp;w=640&amp;h=400 640w, https://images.unsplash.com/photo-1633018478257-717d84ef9494?auto=format&amp;fit=crop&amp;q=80&amp;w=1200&amp;h=750 1200w, https://images.unsplash.com/photo-1633018478257-717d84ef9494?auto=format&amp;fit=crop&amp;q=80&amp;w=2000&amp;h=1250 2000w" sizes="(max-width: 768px) 94vw, 590px" width="1200" height="750" alt="" loading="lazy" decoding="async"></span>
-                    <span class="project-body">
-                        <span class="project-meta" data-i18n="proj.4.meta">Solo · this site</span>
-                        <h3 data-i18n="proj.4.name">Professional Portfolio</h3>
-                        <p data-i18n="proj.4.text">The page you're on: light and dark themes, English and German, scroll animations and stats measured from my GitHub.</p>
-                        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+                    <span class="project-name" data-i18n="proj.4.name">Professional Portfolio</span>
+                    <span class="details">
+                        <span class="text" data-i18n="proj.4.text">The page you're on: light and dark mode, English and German, scroll animations and statistics from my GitHub.</span>
+                        <span class="data">
+                            <span><strong data-i18n="data.type">Type</strong><span data-i18n="proj.4.type">Solo, this site</span></span>
+                            <span><strong data-i18n="data.commits">My commits</strong><span>83</span></span>
+                            <span><strong data-i18n="data.tech">Built with</strong><span>HTML, CSS, JavaScript</span></span>
+                        </span>
                     </span>
-                    <span class="arrow" aria-hidden="true">↗</span>
                 </a>
             </div>
         </section>
 
         <!-- HACKATHON -->
-        <section id="hackathon" class="hackathon card reveal">
-            <div class="hack-intro">
-                <p class="eyebrow" data-i18n="hack.eyebrow">42-Hackathon Kaiserslautern · Track 3 · 28 Nov 2026</p>
+        <section id="hackathon" class="swatch is-red">
+            <p class="side" data-i18n="hack.side"><strong>42-Hackathon Kaiserslautern</strong><br>Track 3<br>28 November 2026</p>
+            <div class="main">
                 <h2>Betze-Takt</h2>
-                <p class="lead" data-i18n="hack.lead">After a match at the Betze, ~11,000 fans leave at the same time and wait around 32 minutes for a shuttle. We built an app that spreads departures out.</p>
-                <p data-i18n="hack.text">Same shuttles, a third less waiting, and priority fans leave first. With a shuttle-only lane, the simulated wait drops to about 7 minutes.</p>
-                <a href="https://github.com/Itachiyann24/betze-takt" class="btn btn-primary magnetic ripple" target="_blank" rel="noopener" data-i18n="hack.btn">View the repo</a>
-            </div>
-            <div class="hack-side">
-                <div class="hack-metric">
-                    <span class="big">32 → 20</span>
-                    <span data-i18n="hack.metric">minutes average wait (simulated)</span>
+                <div class="hack-text">
+                    <div>
+                        <p class="lead" data-i18n="hack.lead">After a match at the Betze, ~11,000 fans leave at the same time and wait around 32 minutes for a shuttle. We built an app that spreads departures out.</p>
+                        <p data-i18n="hack.text">Same shuttles, a third less waiting, and priority fans leave first. With a shuttle-only lane, the simulated wait drops to about 7 minutes.</p>
+                        <a href="https://github.com/Itachiyann24/betze-takt" class="btn btn-primary magnetic ripple" target="_blank" rel="noopener" data-i18n="hack.btn">View the repo</a>
+                    </div>
+                    <div>
+                        <h3 data-i18n="hack.did">What I did</h3>
+                        <ul class="checklist">
+                            <li data-i18n="hack.l1">Built the fan page (DE/EN) and the police dashboard</li>
+                            <li data-i18n="hack.l2">Linked fan tickets live to the dashboard figures</li>
+                            <li data-i18n="hack.l3">Added the QR code flow and admin login</li>
+                            <li data-i18n="hack.l4">Walked the jury through the fan side of the live demo</li>
+                        </ul>
+                    </div>
                 </div>
-                <h3 data-i18n="hack.did">What I did</h3>
-                <ul class="checklist">
-                    <li data-i18n="hack.l1">Built the fan page (DE/EN) and the police dashboard</li>
-                    <li data-i18n="hack.l2">Linked fan tickets live to the dashboard figures</li>
-                    <li data-i18n="hack.l3">Added the QR code flow and admin login</li>
-                    <li data-i18n="hack.l4">Walked the jury through the fan side of the live demo</li>
-                </ul>
-                <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Chart.js</span><span class="tag">ngrok</span></div>
+                <dl class="data">
+                    <div><dt data-i18n="hack.before">Average wait before</dt><dd class="big">32 min</dd></div>
+                    <div><dt data-i18n="hack.after">With our app (simulated)</dt><dd class="big">20 min</dd></div>
+                    <div><dt data-i18n="data.tech">Built with</dt><dd>Python, FastAPI, SQLite, Chart.js, ngrok</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- STATS: measured from github.com/yvanted17-byte and the two team repositories (25 Dec 2026) -->
+        <section id="stats" class="swatch is-blue reveal">
+            <p class="side" data-i18n="stats.sub">Measured from my repositories and team projects, December 2026</p>
+            <div class="main">
+                <h2 data-i18n="stats.title">GitHub in numbers</h2>
+                <dl class="data">
+                    <div><dt data-i18n="stats.commits">Commits</dt><dd class="big" data-count="252">252</dd></div>
+                    <div><dt data-i18n="stats.projects">Projects on GitHub</dt><dd class="big" data-count="7" data-live="projects">7</dd></div>
+                    <div><dt data-i18n="stats.lines">Lines at the hackathon</dt><dd class="big" data-count="3.8" data-decimals="1" data-suffix="k">3.8k</dd></div>
+                    <div><dt data-i18n="stats.hack">Hackathon</dt><dd class="big" data-count="1">1</dd></div>
+                </dl>
+                <div class="lang">
+                    <div class="lang-bar" role="img" aria-label="Java 36.0%, TypeScript 33.4%, HTML 8.6%, Python 7.8%, CSS 5.0%, PLpgSQL 4.5%, JavaScript 3.5%, Other 1.2%">
+                        <span style="--w: 36.0%; --c: var(--java)"></span><span style="--w: 33.4%; --c: var(--red)"></span><span style="--w: 8.6%; --c: #8a5a4d"></span><span style="--w: 7.8%; --c: var(--yellow)"></span><span style="--w: 5.0%; --c: #5f7fa6"></span><span style="--w: 4.5%; --c: #fff"></span><span style="--w: 3.5%; --c: var(--soil)"></span><span style="--w: 1.2%; --c: #c9b27c"></span>
+                    </div>
+                    <ul class="lang-legend">
+                        <li><i style="--c: var(--java)"></i>Java 36.0%</li>
+                        <li><i style="--c: var(--red)"></i>TypeScript 33.4%</li>
+                        <li><i style="--c: #8a5a4d"></i>HTML 8.6%</li>
+                        <li><i style="--c: var(--yellow)"></i>Python 7.8%</li>
+                        <li><i style="--c: #5f7fa6"></i>CSS 5.0%</li>
+                        <li><i style="--c: #fff"></i>PLpgSQL 4.5%</li>
+                        <li><i style="--c: var(--soil)"></i>JavaScript 3.5%</li>
+                        <li><i style="--c: #c9b27c"></i><span data-i18n="stats.other">Other</span> 1.2%</li>
+                    </ul>
+                    <p class="note" data-i18n="stats.langnote">Languages across all 7 projects, team repositories included (Yamo Drive, Betze-Takt).</p>
+                </div>
             </div>
         </section>
 
         <!-- SKILLS: the logos morph while you scroll: scattered, a line, a circle that turns -->
         <section id="skills" class="skills">
-            <div class="skills-sticky card">
-                <div class="section-head">
-                    <h2 data-i18n="skills.title">Technical Skills</h2>
+            <div class="skills-sticky swatch is-soil">
+                <div class="side">
+                    <h2 data-i18n="skills.title">Technical skills</h2>
+                    <div class="skills-bar" aria-hidden="true"><span></span></div>
                 </div>
-                <div class="skills-stage">
+                <div class="skills-stage main">
                     <ul class="skills-track">
                         <li class="skill" data-name="Python" data-kind="lang"><img src="Documents/Python Icon - Colored - 1024x1024 - zonalogo.com.png" alt="Python"></li>
                         <li class="skill" data-name="Java" data-kind="lang"><img src="Documents/Java Icon - Colored - 758x1024 - zonalogo.com.png" alt="Java"></li>
@@ -316,36 +331,28 @@
                         <span class="skill-count"></span>
                     </div>
                 </div>
-                <div class="skills-bar" aria-hidden="true"><span></span></div>
             </div>
         </section>
 
         <!-- CONTACT -->
-        <section id="contact" class="contact card card-accent reveal">
-            <div>
-                <h2 data-i18n="contact.title">Let's work together</h2>
-                <p data-i18n="contact.text">Looking for a working student or intern who learns fast? I'm one message away. Currently studying AWS &amp; DevOps fundamentals.</p>
-            </div>
-            <div class="socials">
-                <a class="social magnetic" href="https://www.linkedin.com/in/yvan-nguimdo-875704421/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
-                </a>
-                <a class="social magnetic" href="https://github.com/yvanted17-byte" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-                </a>
-                <a class="social magnetic" href="https://discordapp.com/users/1515072339149066261" target="_blank" rel="noopener" aria-label="Discord" data-tip="Discord">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.4-5.2-.8-9.6-3.4-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>
-                </a>
-                <a class="social magnetic" href="mailto:yvantedongmo@gmail.com" aria-label="Email" data-tip="Email" data-copy="yvantedongmo@gmail.com">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5zm2.3-.5L12 11l7.7-6zM20 6.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 6.9V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5z"/></svg>
-                </a>
+        <section id="contact" class="swatch is-java">
+            <p class="side" data-i18n="contact.side">Right now I'm studying AWS and DevOps fundamentals.</p>
+            <div class="main">
+                <h2 data-i18n="contact.title">Let’s work together</h2>
+                <p class="lead" data-i18n="contact.text">Looking for a working student or intern who learns fast? I'm one message away.</p>
+                <ul class="data socials">
+                    <li><a href="mailto:yvantedongmo@gmail.com" data-copy="yvantedongmo@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5zm2.3-.5L12 11l7.7-6zM20 6.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 6.9V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5z"/></svg><strong data-i18n="contact.mail">Email</strong>yvantedongmo@gmail.com</a></li>
+                    <li><a href="https://www.linkedin.com/in/yvan-nguimdo-875704421/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg><strong>LinkedIn</strong>yvan-nguimdo</a></li>
+                    <li><a href="https://github.com/yvanted17-byte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><strong>GitHub</strong>yvanted17-byte</a></li>
+                    <li><a href="https://discordapp.com/users/1515072339149066261" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.4-5.2-.8-9.6-3.4-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg><strong>Discord</strong><span data-i18n="contact.discord">Open my profile</span></a></li>
+                </ul>
             </div>
         </section>
     </main>
 
     <footer class="footer container">
-        <p>&copy; <span data-year>2026</span> Yvan Tedongmo · JustCode KL</p>
-        <a href="#home" class="to-top" data-i18n="footer.top">Back to top ↑</a>
+        <p>&copy; <span data-year>2026</span> Yvan Tedongmo, JustCode KL</p>
+        <a href="#home" data-i18n="footer.top">Back to top</a>
     </footer>
     </div>
 

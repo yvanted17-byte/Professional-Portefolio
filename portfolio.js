@@ -107,6 +107,7 @@
         if (typeof updateSkills === "function") updateSkills(true);
         dn.setAttribute("aria-label", UI[next].night);
         showQuestion();
+        measureSwing();
     };
 
     $$(".lang-switch button").forEach((btn) => {
@@ -207,10 +208,41 @@
     };
     const swing = $(".swing");
     const arm = $(".swing-arm");
+    const tag = $(".swing-tag");
     const askEl = $(".swing-ask span");
+    const answerEl = $(".swing-answer span");
     const pend = { angle: 0, max: 0.3, pivot: 500, question: 0 };
 
     function showQuestion() { askEl.textContent = QUESTIONS[lang][pend.question % QUESTIONS[lang].length]; }
+
+    function measureSwing() {                                         // how far does the pendulum have to go, so that every sentence is free?
+        if (reducedMotion) return;
+        const W = swing.clientWidth, H = swing.clientHeight;
+        const part = pend.angle / pend.max;
+        let half = 0, top = H, bottom = 0;
+        const look = (el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const zoom = el.getBoundingClientRect().width / el.offsetWidth || 1;
+            [...range.getClientRects()].forEach((r) => { half = Math.max(half, r.width / zoom / 2); });
+            top = Math.min(top, el.offsetTop);
+            bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+        };
+        QUESTIONS[lang].forEach((q) => { askEl.textContent = q; look(askEl); });
+        look(answerEl);
+        showQuestion();
+
+        const tagSize = tag.offsetHeight;
+        const reach = half + Math.max(16, W * 0.02);                   // the cord passes the widest line
+        const tagY = clamp(H * 0.68, bottom + tagSize * 0.75, $(".swing-foot").offsetTop - tagSize * 0.8);
+        const ratio = (W / 2 + (W < 700 ? 6 : -90)) / reach;           // and the tag stays on the screen
+        pend.pivot = clamp(ratio > 1.03 ? (tagY - ratio * top) / (ratio - 1) : 3 * H, H * 0.45, H * 3);
+        pend.max = Math.atan(reach / (top + pend.pivot));
+        pend.angle = part * pend.max;
+        swing.style.setProperty("--pivot", -pend.pivot + "px");
+        swing.style.setProperty("--cord", tagY + pend.pivot - tagSize / 2 - 8 + "px");
+        drawSwing();
+    }
 
     function drawSwing() {
         const slope = Math.tan(pend.angle), middle = swing.clientWidth / 2;
@@ -296,6 +328,8 @@
         addEventListener("resize", () => { measureSkills(); updateSkills(true); });
     }
 
+    addEventListener("resize", measureSwing);
+    document.fonts?.ready.then(measureSwing);
 
     const header = $(".header");
     const progress = $(".progress");

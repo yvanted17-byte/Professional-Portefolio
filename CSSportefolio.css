@@ -104,15 +104,25 @@ ul, ol { list-style: none; }
 }
 
 /* ===== Opening ===== */
+/* 1. counter  2. the project pictures rise  3. zoom into the middle one  4. blurry opening */
 .intro { display: none; }
-.is-loading .intro {
+.is-loading .intro, .is-opening .intro {
     position: fixed; inset: 0; z-index: 2000; overflow: hidden;
     display: grid; place-items: center; background: #17100c; color: #fff4ea;
 }
+.is-opening .intro { pointer-events: none; animation: intro-out 0.9s ease forwards; }
+@keyframes intro-out { to { opacity: 0; filter: blur(30px); } }
 .intro-count { position: absolute; font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .intro-grid { --tile: 23vw; --gap: 1.8vw; position: absolute; display: flex; gap: var(--gap); }
 .intro-col { display: flex; flex-direction: column; gap: var(--gap); transform: translateY(calc(55vh + 50%)); }
 .intro-col img { width: var(--tile); max-width: none; aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* Everything on the first page comes out of the blur at the same moment */
+@keyframes opening { from { opacity: 0; filter: blur(24px); scale: 1.08; } }
+@keyframes opening-arm { from { opacity: 0; filter: blur(24px); } }
+.navbar, .swing-line, .swing-foot { animation: opening 1.2s var(--ease) backwards; }
+.swing-arm { animation: opening-arm 1.2s var(--ease) backwards; }
+.is-loading .navbar, .is-loading .swing-line, .is-loading .swing-foot, .is-loading .swing-arm { animation-play-state: paused; }
 
 /* ===== Header ===== */
 .header {

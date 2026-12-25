@@ -510,15 +510,15 @@
         })
         .catch(() => {});
 
-    /* Opening: a counter, the project pictures rise, then zoom into the middle one */
+    /* Opening: counter, the project pictures rise, zoom into the middle one, then the page comes out of the blur */
     const intro = $(".intro");
     let opened = false;
 
     function openPage() {
         if (opened) return;
         opened = true;
-        root.classList.remove("is-loading");
-        intro.remove();
+        root.classList.replace("is-loading", "is-opening");
+        setTimeout(() => { intro.remove(); root.classList.remove("is-opening"); }, 950);
         pend.open = true;
         startSwing();
     }

@@ -197,6 +197,8 @@ ul, ol { list-style: none; }
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), inset -1px -1.5px 1px rgba(255, 216, 176, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.2),
         inset 0 0 9px rgba(255, 255, 255, 0.14), 0 4px 12px -2px #000;
 }
+.dn-orb { position: relative; z-index: 1; width: 34px; height: 34px; overflow: visible; }
+.dn-rays { fill: none; stroke-width: 2.1; stroke-linecap: round; }
 
 /* small outlines on the free side show where the switch can go */
 .dn-hint { position: absolute; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

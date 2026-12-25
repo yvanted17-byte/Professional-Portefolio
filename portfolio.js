@@ -115,15 +115,28 @@
         });
     });
 
-    /* Day / night switch */
+    /* Day / night switch: the sun pulls in its rays */
     const dn = $(".daynight");
+    const [rays, disc] = ["rays", "disc"].map((name) => $(".dn-" + name, dn));
     let dnPos = root.dataset.theme === "dark" ? 1 : 0;
     let dnGoal = dnPos;
     let dnFrame = 0;
 
     function drawSwitch(p) {                                          // 0 = day, 1 = night
+        const dusk = smooth(clamp(p / 0.42));
         dn.style.setProperty("--p", p.toFixed(4));
         dn.style.setProperty("--k", Math.sin(Math.PI * p).toFixed(4));
+
+        const from = mix(10.2, 10.8, dusk), to = mix(14.6, 10.8, dusk);
+        rays.setAttribute("d", [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+            const c = Math.cos(i * Math.PI / 4), s = Math.sin(i * Math.PI / 4);
+            return `M${c * from} ${s * from}L${c * to} ${s * to}`;
+        }).join(""));
+        rays.style.stroke = `color-mix(in srgb, #ffdca8 ${dusk * 100}%, #2e1d14)`;
+        rays.style.opacity = clamp((0.96 - dusk) * 6);
+
+        disc.setAttribute("r", mix(6.9, 11, dusk));
+        disc.style.fill = `color-mix(in srgb, #0d0806 ${dusk * 100}%, #2e1d14)`;
     }
 
     function setTheme(name) {

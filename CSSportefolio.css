@@ -188,6 +188,23 @@ ul, ol { list-style: none; }
     box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.75), inset 0 -1px 0.5px rgba(255, 238, 218, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.16),
         inset 0 0 12px rgba(0, 0, 0, 0.5), 0 8px 20px -8px #000;
 }
+.dn-knob {
+    position: absolute; top: 3px; bottom: 3px; left: calc(3px + var(--p) * (100% - 6px - var(--knob))); width: var(--knob);
+    border-radius: 999px; display: grid; place-items: center;
+}
+.dn-knob::before {
+    opacity: calc(1 - var(--p));
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(238, 226, 214, 0.55) 45%, rgba(255, 246, 236, 0.8));
+    box-shadow: inset 0 1px 1px #fff, inset 1px 2px 5px rgba(90, 64, 48, 0.3), inset -1px -3px 5px rgba(222, 160, 118, 0.55),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65), 0 3px 9px -1px rgba(66, 40, 26, 0.5);
+}
+.dn-knob::after {
+    opacity: var(--p);
+    background: radial-gradient(70% 45% at 62% 8%, rgba(255, 255, 255, 0.3), transparent), radial-gradient(60% 40% at 72% 96%, rgba(255, 214, 170, 0.4), transparent), rgba(28, 26, 25, 0.72);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), inset -1px -1.5px 1px rgba(255, 216, 176, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+        inset 0 0 9px rgba(255, 255, 255, 0.14), 0 4px 12px -2px #000;
+}
+.daynight:active .dn-knob { --knob: 51px; }
 
 /* ===== Cards ===== */
 .card {

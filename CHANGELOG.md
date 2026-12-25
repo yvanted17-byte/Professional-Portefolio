@@ -1,5 +1,69 @@
 # Changelog
 
+## 25 December 2026 — New first page, project photos and scroll morph
+
+The colours and texts of the page stay. The first page, the projects and the skills are new. The ideas come from four Instagram reels; they are listed in `README.md` with all other sources.
+
+### Files
+
+| File | Change |
+|---|---|
+| `HTMLportefolio.html` | New first page, opening, switch, project cards with photos, two new projects |
+| `CSSportefolio.css` | Styles for all of this; the old hero, moon button and logo strip are removed |
+| `portfolio.js` | Switch, pendulum, opening, scroll morph, hanging photo |
+| `README.md` | **New**: how to open and change the page, and all sources |
+
+### 1. Opening
+- A counter runs to 100% while the project pictures load.
+- The pictures rise in columns, then the page zooms into the middle one.
+- The first page comes out of a blur, all texts at the same moment.
+- It plays once per visit. A click, a key or scrolling skips it. With very slow internet it is skipped after 4 seconds.
+
+### 2. First page: the pendulum
+- Right of the cord: a question ("Need a working student?"). Left of it: "Ask Yvan". The question changes with every swing.
+- The sentences are general, for a student who is looking for a Werkstudent job.
+- Colours: orange, black and white by day; dark brown, orange and cream by night.
+- The tag can be pulled with the mouse or a finger. A click or the Enter key stops it.
+- The width of the swing is calculated from the text and the screen, so every sentence is fully readable.
+- The rest of the page slides over the first page.
+
+### 3. Day / night switch
+- A glass switch replaces the moon button. The sun pulls in its rays, becomes an eclipse with a golden ring and comes out as a moon.
+- All colours of the page now fade together. Before, every element had its own timing.
+
+### 4. Photo
+- The photo moved from the first page to About Me. It hangs on a cord and swings a little when you scroll.
+- The experience timeline is horizontal on wide screens.
+
+### 5. Projects
+- Every project has a photo. It opens out of a blur and zooms in when you point at it.
+- A click opens the project on GitHub. Yamo Drive is private: it has a lock and no link.
+- New: **hand-signs** and **Rust-days**.
+- `Springboot-in-a-blink` is still empty, so it is not shown yet.
+- The photos are loaded from Unsplash, they are not stored in this repository.
+
+### 6. Skills: scroll morph
+- The 20 logos start scattered, form a line and then a circle.
+- Then the circle turns: the logo on top gets bigger and its name stands in the middle.
+
+### 7. Statistics
+Measured on 25 December 2026.
+
+| Stat | Value | Source |
+|---|---|---|
+| Commits | 240 | Professional-Portefolio 71 + hand-signs 57 + Betze-Takt 30 + Rust-days 28 + Python 26 + Frontend-dev-Justcode 22 + Yamo Drive 6 |
+| Projects | 7 | 5 own public repos with content + 2 team repos |
+
+- Commits are counted the same way everywhere: `git log --author`, merges included. That is why Betze-Takt went from 18 to 30.
+- The live number of projects now ignores empty repositories.
+- Language bar: all 7 projects, measured like on 2 December.
+
+### 8. Less motion, no JavaScript
+- With reduced motion there is no opening and no pendulum: question and answer stand below each other, and the skills are a plain grid with names.
+- The same is true without JavaScript.
+
+---
+
 ## 2 December 2026 — Portfolio redesign
 
 The portfolio keeps its original look (cream background, soft blue accent, big uppercase headings, rounded cards). It was rebuilt with a dark mode, two languages, real statistics, new sections and modern interactions.

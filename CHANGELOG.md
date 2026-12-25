@@ -1,5 +1,17 @@
 # Changelog
 
+## 25 December 2026 — Less text on the page, mentor in the CV
+
+- CV: volunteering as mentor at JustCode, in German and in English. The timeline of the page says the same.
+- The small notes next to "Studies and experience", "Projects" and "GitHub in numbers" are gone. These parts use the full width now.
+- The CV card is shorter: no number of pages, no sentence about the simple version. The simple version is still in the folder `cv/`.
+- The two waiting times in the hackathon card are gone.
+- The name in the header is gone. On phones the menu button stands on the left.
+- The code has no comments any more.
+- Commits: 262 (this repository 93, the others as below).
+
+---
+
 ## 25 December 2026 — CV after feedback
 
 - The studies come before the experience, in the CV and in the timeline of the page.

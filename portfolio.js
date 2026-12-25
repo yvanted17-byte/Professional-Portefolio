@@ -1,4 +1,3 @@
-
 (() => {
     const root = document.documentElement;
     const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -10,7 +9,7 @@
     const clamp = (v, min = 0, max = 1) => Math.min(Math.max(v, min), max);
     const mix = (a, b, t) => a + (b - a) * t;
     const smooth = (t) => t * t * (3 - 2 * t);
-    const random = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };   // the same places on every visit
+    const random = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 
     const DE = {
         "nav.about": "Über mich",
@@ -105,7 +104,7 @@
 
     const i18nEls = $$("[data-i18n]");
     const EN = {};
-    i18nEls.forEach((el) => { EN[el.dataset.i18n] = el.innerHTML; });  // English comes from the HTML itself
+    i18nEls.forEach((el) => { EN[el.dataset.i18n] = el.innerHTML; });
 
     let lang = localStorage.getItem("lang") || (navigator.language || "en").slice(0, 2);
     if (!["en", "de"].includes(lang)) lang = "en";
@@ -130,31 +129,28 @@
         updateSkills(true);
     };
 
-    /* The CV in the language of the page comes first, the second button has the other language */
     const CV = { en: "cv/CV_Yvan_Tedongmo_Nguimdo.pdf", de: "cv/Lebenslauf_Yvan_Tedongmo_Nguimdo.pdf" };
     const showCv = () => {
         $(".cv-main").href = $(".cv-pages").href = CV[lang];
         $(".cv-other").href = CV[lang === "en" ? "de" : "en"];
-        $$(".cv-pages img").forEach((img, i) => { img.src = `cv/preview-${lang}-${2 - i}.jpg`; });   // page 2 lies behind page 1
+        $$(".cv-pages img").forEach((img, i) => { img.src = `cv/preview-${lang}-${2 - i}.jpg`; });
     };
 
     $$(".lang-switch button").forEach((btn) => {
         btn.addEventListener("click", () => {
             if (btn.dataset.lang === lang) return;
             if (reducedMotion) return applyLang(btn.dataset.lang);
-            root.classList.add("i18n-fade");                 // quick fade out, swap text, fade back in
+            root.classList.add("i18n-fade");
             setTimeout(() => { applyLang(btn.dataset.lang); root.classList.remove("i18n-fade"); }, 250);
         });
     });
 
-    /* Day / night switch: the sun pulls in its rays, turns into an eclipse and comes out as a moon */
     const dn = $(".daynight");
     const [rays, disc, ring, flare, moon] = ["rays", "disc", "ring", "flare", "moon"].map((name) => $(".dn-" + name, dn));
     let dnPos = root.dataset.theme === "dark" ? 1 : 0;
     let dnGoal = dnPos;
     let dnFrame = 0;
 
-    // A moon is a disc with a second disc cut out of it; d says how far the second one has moved to the top right
     const moonPath = (R, r, d) => {
         const u = Math.SQRT1_2;
         const circle = (x, y, q) => `M${x - q} ${y}a${q} ${q} 0 1 0 ${2 * q} 0a${q} ${q} 0 1 0 ${-2 * q} 0z`;
@@ -164,7 +160,7 @@
         return `M${(a + h) * u} ${(h - a) * u}A${R} ${R} 0 ${a > 0 ? 1 : 0} 1 ${(a - h) * u} ${(-a - h) * u}A${r} ${r} 0 ${a > d ? 1 : 0} 0 ${(a + h) * u} ${(h - a) * u}z`;
     };
 
-    function drawSwitch(p) {                                          // 0 = day, 0.5 = eclipse, 1 = night
+    function drawSwitch(p) {
         const dusk = smooth(clamp(p / 0.42));
         const eclipse = smooth(clamp(1 - Math.abs(p - 0.5) / 0.18));
         const rise = smooth(clamp((p - 0.54) / 0.46));
@@ -211,7 +207,7 @@
             const t = clamp((now - start) / time);
             dnPos = mix(from, dnGoal, t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t));
             drawSwitch(dnPos);
-            if (t > 0.3) setTheme(name);                               // the page follows when the eclipse begins
+            if (t > 0.3) setTheme(name);
             if (t < 1) dnFrame = requestAnimationFrame(step);
         };
         dnFrame = requestAnimationFrame(step);
@@ -229,7 +225,6 @@
     navLinks.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
-    /* First page: a pendulum. Right of its cord you read the question, left of it the answer */
     const QUESTIONS = {
         en: ["Need a working student?", "Need a hand in your team?", "Need someone who learns fast?"],
         de: ["Werkstudent gesucht?", "Verstärkung fürs Team?", "Jemand, der schnell lernt?"]
@@ -240,12 +235,12 @@
     const tag = $(".swing-tag");
     const askEl = $(".swing-ask span");
     const answerEl = $(".swing-answer span");
-    const OMEGA = 2 * Math.PI / 5.2;                                   // there and back in 5.2 seconds
+    const OMEGA = 2 * Math.PI / 5.2;
     const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, swapped: false, held: false, paused: false, open: !root.classList.contains("is-loading"), frame: 0, last: 0 };
 
     function showQuestion() { askEl.textContent = QUESTIONS[lang][pend.question % QUESTIONS[lang].length]; }
 
-    function measureSwing() {                                         // how far does the pendulum have to go, so that every sentence is free?
+    function measureSwing() {
         if (reducedMotion) return;
         const W = swing.clientWidth, H = swing.clientHeight;
         const part = pend.angle / pend.max;
@@ -263,9 +258,9 @@
         showQuestion();
 
         const tagSize = tag.offsetHeight;
-        const reach = half + Math.max(16, W * 0.02);                   // the cord passes the widest line
+        const reach = half + Math.max(16, W * 0.02);
         const tagY = clamp(H * 0.77, bottom + tagSize * 0.75, H - tagSize * 0.75);
-        const ratio = (W / 2 + (W < 700 ? 6 : -90)) / reach;           // and the tag stays on the screen
+        const ratio = (W / 2 + (W < 700 ? 6 : -90)) / reach;
         pend.pivot = clamp(ratio > 1.03 ? (tagY - ratio * top) / (ratio - 1) : 3 * H, H * 0.45, H * 3);
         pend.max = Math.atan(reach / (top + pend.pivot));
         pend.angle = part * pend.max;
@@ -279,7 +274,7 @@
         swing.style.setProperty("--x0", middle + slope * pend.pivot + "px");
         swing.style.setProperty("--x1", middle + slope * (pend.pivot + swing.clientHeight) + "px");
         arm.style.transform = `rotate(${-pend.angle}rad)`;
-        if (pend.angle > pend.max * 0.97 && !pend.swapped) { pend.question++; pend.swapped = true; showQuestion(); }  // nobody sees the change here
+        if (pend.angle > pend.max * 0.97 && !pend.swapped) { pend.question++; pend.swapped = true; showQuestion(); }
         if (pend.angle < 0) pend.swapped = false;
     }
 
@@ -290,7 +285,7 @@
             for (let i = 0; i < 4; i++) {
                 const energy = (pend.speed ** 2 + (OMEGA * pend.angle) ** 2) / (OMEGA * pend.max) ** 2;
                 if (energy < 0.001) pend.speed = -0.2 * OMEGA * pend.max;
-                pend.speed += (-OMEGA * OMEGA * pend.angle + 1.4 * pend.speed * (1 - energy)) * dt;   // always finds back to its full swing
+                pend.speed += (-OMEGA * OMEGA * pend.angle + 1.4 * pend.speed * (1 - energy)) * dt;
                 pend.angle += pend.speed * dt;
             }
         }
@@ -303,14 +298,12 @@
         pend.frame = requestAnimationFrame(swingStep);
     }
 
-    // some stars for the night: each one twinkles in its own rhythm
     for (let i = 1; i <= 30; i++) {
         const star = document.createElement("i");
         star.style.cssText = `left:${random(i) * 100}%;top:${random(i + 200) * 68}%;--size:${6 + random(i + 400) ** 2 * 14}px;animation-delay:${-random(i + 600) * 6.4}s`;
         $(".stars").append(star);
     }
 
-    // pull the tag to swing it yourself, click it to stop it
     let pulled = 0, pulledAt = 0;
     tag.addEventListener("pointerdown", (e) => {
         pend.held = true; pulled = 0; pulledAt = e.timeStamp;
@@ -333,7 +326,6 @@
         tag.setAttribute("aria-pressed", String(pend.paused));
     });
 
-    /* The photo hangs on a cord: scrolling gives it a push, and you can pull it or tap it like the tag on the first page */
     const hang = $(".hang");
     const card = $(".hang-card");
     const photo = { angle: 0, speed: 0, y: scrollY, frame: 0, last: 0, held: false, grip: 0, way: 0, at: 0 };
@@ -346,8 +338,8 @@
             photo.angle = clamp(photo.angle + photo.speed * dt, -8, 8);
         }
         const moving = photo.held || Math.abs(photo.angle) + Math.abs(photo.speed) > 0.05;
-        hang.style.willChange = moving ? "transform" : "";                             // an own layer: painted once, then only turned
-        hang.style.transform = moving ? `rotate(${photo.angle.toFixed(3)}deg)` : "";   // at rest it is a normal, straight element
+        hang.style.willChange = moving ? "transform" : "";
+        hang.style.transform = moving ? `rotate(${photo.angle.toFixed(3)}deg)` : "";
         photo.frame = moving ? requestAnimationFrame(movePhoto) : 0;
     }
     function startPhoto() {
@@ -362,7 +354,7 @@
         photo.speed = clamp(photo.speed + way * 0.06, -16, 16);
         startPhoto();
     }
-    function gripAngle(e) {                                                            // in degrees, seen from the top end of the cord
+    function gripAngle(e) {
         const box = hang.offsetParent.getBoundingClientRect();
         const x = e.clientX - box.left - hang.offsetLeft - hang.offsetWidth / 2;
         const y = e.clientY - box.top - hang.offsetTop;
@@ -389,11 +381,10 @@
     ["pointerup", "pointercancel"].forEach((type) => card.addEventListener(type, (e) => {
         if (!photo.held) return;
         photo.held = false;
-        if (e.timeStamp - photo.at > 120) photo.speed = 0;                              // held still before letting go
-        if (type === "pointerup" && photo.way < 5) photo.speed = gripAngle(e) > photo.angle ? -15 : 15;   // a click or a tap pushes it away
+        if (e.timeStamp - photo.at > 120) photo.speed = 0;
+        if (type === "pointerup" && photo.way < 5) photo.speed = gripAngle(e) > photo.angle ? -15 : 15;
     }));
 
-    /* Skills: the logos start scattered, form a line, then a circle that turns, one logo at a time */
     const skillsSection = $(".skills");
     const stage = $(".skills-stage");
     const caption = $(".skills-caption");
@@ -408,19 +399,19 @@
         if (reducedMotion) return;
         morph.w = stage.clientWidth;
         morph.h = stage.clientHeight;
-        const k = 2 * Math.sin(Math.PI / skills.length) / 1.14;        // logos in the circle almost touch
+        const k = 2 * Math.sin(Math.PI / skills.length) / 1.14;
         morph.radius = (Math.min(morph.w, morph.h) - 6) / (2 + 1.55 * k);
         morph.size = morph.radius * k;
         morph.gap = morph.w > 480 ? (morph.w - morph.size) / (skills.length - 1) : morph.size * 1.15;
-        morph.line = Math.min(0.86, morph.gap * 0.92 / morph.size);     // in the line the logos stand next to each other
+        morph.line = Math.min(0.86, morph.gap * 0.92 / morph.size);
         stage.style.setProperty("--size", morph.size.toFixed(1) + "px");
     }
 
     function drawSkills(force) {
         const p = morph.now, last = skills.length - 1;
-        const turn = clamp((p - 0.47) / 0.5) * last;                   // which logo is on top
+        const turn = clamp((p - 0.47) / 0.5) * last;
         skills.forEach((el, i) => {
-            const late = random(i) * 0.05;                              // they don't all leave at the same moment
+            const late = random(i) * 0.05;
             const line = smooth(clamp((p - 0.01 - late) / 0.15));
             const circle = smooth(clamp((p - 0.23 - late) / 0.16));
             const top = smooth(clamp(1 - Math.abs(i - turn))) * circle;
@@ -446,7 +437,7 @@
         }
     }
 
-    function skillsStep(now) {                                        // follows the scroll position softly
+    function skillsStep(now) {
         const dt = Math.min((now - morph.last) / 1000, 0.05);
         morph.last = now;
         morph.now += (morph.goal - morph.now) * (1 - Math.exp(-9 * dt));
@@ -475,7 +466,7 @@
     const onScroll = () => {
         const max = root.scrollHeight - innerHeight;
         progress.style.setProperty("--p", max > 0 ? scrollY / max : 0);
-        header.classList.toggle("on-swing", scrollY < first.offsetHeight);   // the stars only twinkle while you see them
+        header.classList.toggle("on-swing", scrollY < first.offsetHeight);
         updateSkills();
         pushPhoto();
         startSwing();
@@ -491,12 +482,11 @@
     const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting && entry.target !== page) markLink(entry.target.id);
-            if (!entry.isIntersecting && entry.target === page) markLink("");    // back on the first page
+            if (!entry.isIntersecting && entry.target === page) markLink("");
         });
     }, { rootMargin: "-45% 0px -50% 0px" });
     links.forEach((a) => { const s = $(a.hash); if (s) sectionObserver.observe(s); });
     sectionObserver.observe(page);
-
 
     const revealObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
@@ -524,9 +514,7 @@
         requestAnimationFrame(step);
     }
 
-
     if (finePointer && !reducedMotion) {
-     
         $$(".magnetic").forEach((el) => {
             el.addEventListener("pointermove", (e) => {
                 const r = el.getBoundingClientRect();
@@ -535,7 +523,6 @@
             el.addEventListener("pointerleave", () => { el.style.transform = ""; });
         });
 
-       
         $$(".tilt").forEach((card) => {
             card.addEventListener("pointermove", (e) => {
                 const r = card.getBoundingClientRect();
@@ -547,10 +534,9 @@
         });
     }
 
-    /* Projects: a click opens a pop-up. It grows out of the card, blurry at first */
     const popup = $(".popup");
     let popupFrom = null;
-    const popupStart = () => {                                         // where the card is, seen from the pop-up
+    const popupStart = () => {
         const a = popupFrom.getBoundingClientRect(), b = popup.getBoundingClientRect();
         const size = a.width / b.width;
         return { transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${size})`, filter: "blur(14px)", opacity: 0 };
@@ -565,7 +551,7 @@
         $(".popup-link").hidden = !card.href;
         if (card.href) $(".popup-link").href = card.href;
         $(".popup-lock").hidden = Boolean(card.href);
-        root.style.setProperty("--bar", innerWidth - root.clientWidth + "px");   // the page does not jump when its scroll bar goes
+        root.style.setProperty("--bar", innerWidth - root.clientWidth + "px");
         root.classList.add("has-popup");
         popup.showModal();
         popup.scrollTop = 0;
@@ -576,13 +562,13 @@
         popup.animate([{ transform: "none", filter: "blur(0)", opacity: 1 }, popupStart()], { duration: 300, easing: "ease-in", fill: "forwards" }).onfinish = (e) => { popup.close(); e.target.cancel(); };
     };
     $$(".project").forEach((card) => card.addEventListener("click", (e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;              // "open in a new tab" still works
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         openPopup(card);
     }));
     popup.addEventListener("cancel", (e) => { e.preventDefault(); closePopup(); });
     popup.addEventListener("close", () => root.classList.remove("has-popup"));
-    popup.addEventListener("click", (e) => { if (e.target === popup || e.target.closest(".popup-close")) closePopup(); });   // next to the card, or the button
+    popup.addEventListener("click", (e) => { if (e.target === popup || e.target.closest(".popup-close")) closePopup(); });
 
     $$(".ripple").forEach((btn) => {
         btn.addEventListener("pointerdown", (e) => {
@@ -609,24 +595,21 @@
         });
     });
 
-  
     const year = $("[data-year]");
     if (year) year.textContent = new Date().getFullYear();
 
-   
-    const TEAM_PROJECTS = 2;                                           // Yamo Drive and Betze-Takt
+    const TEAM_PROJECTS = 2;
     fetch("https://api.github.com/users/yvanted17-byte/repos?per_page=100")
         .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then((repos) => {
             const el = $('[data-live="projects"]');
-            const own = repos.filter((repo) => !repo.fork && repo.size > 0).length;   // an empty repository is not a project yet
+            const own = repos.filter((repo) => !repo.fork && repo.size > 0).length;
             if (!el || !own) return;
             el.dataset.count = own + TEAM_PROJECTS;
             if (el.dataset.done) el.textContent = el.dataset.count;
         })
         .catch(() => {});
 
-    /* Opening: counter, the project pictures rise, zoom into the middle one, then the page comes out of the blur */
     const intro = $(".intro");
     let opened = false;
 
@@ -675,7 +658,7 @@
             const part = clamp(Math.min((now - start) / 900, loaded / pictures.length));
             count.textContent = Math.round(part * 100) + "%";
             if (part >= 1 || (now - start > 3500 && loaded > 3)) return rise();
-            if (now - start > 4000) return openPage();                  // very slow internet: don't let people wait
+            if (now - start > 4000) return openPage();
             requestAnimationFrame(load);
         };
         const rise = () => {
@@ -695,7 +678,7 @@
     }
 
     applyLang(lang);
-    pend.angle = -pend.max;                                           // starts on the left, with the question in full view
+    pend.angle = -pend.max;
     drawSwing();
     if (root.classList.contains("is-loading")) playIntro();
     else intro.remove();

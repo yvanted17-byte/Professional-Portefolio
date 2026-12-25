@@ -10,7 +10,6 @@
     <link rel="preconnect" href="https://images.unsplash.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,300..500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSSportefolio.css">
-    <!-- Apply saved theme before first paint to avoid a flash -->
     <script>
         (function () {
             var d = document.documentElement;
@@ -18,7 +17,6 @@
             if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
             d.dataset.theme = t;
             d.classList.remove("no-js");
-            /* The opening plays once per visit, and not for people who asked for less motion */
             var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
             if (!calm && !location.hash && !sessionStorage.getItem("opened")) d.classList.add("is-loading");
         })();
@@ -26,7 +24,6 @@
     <script src="portfolio.js" defer onerror="document.documentElement.classList.remove('is-loading')"></script>
 </head>
 <body id="home">
-    <!-- OPENING: counter, project pictures, zoom into the middle one -->
     <div class="intro" aria-hidden="true">
         <div class="intro-grid"></div>
         <span class="intro-count">0%</span>
@@ -69,7 +66,6 @@
         </nav>
     </header>
 
-    <!-- FIRST PAGE: the pendulum wipes from the question to the answer, the strip below says who I am -->
     <section class="first">
         <div class="swing">
             <div class="stars" aria-hidden="true"></div>
@@ -95,7 +91,6 @@
     <div class="page">
     <main class="container">
 
-        <!-- ABOUT -->
         <section id="about" class="swatch about">
             <p class="side" data-i18n="about.side"><strong>B.Sc. Computer Science</strong><br>RPTU Kaiserslautern<br>Expected degree 2028</p>
             <div class="main">
@@ -117,7 +112,6 @@
             </figure>
         </section>
 
-        <!-- STUDIES AND EXPERIENCE -->
         <section>
             <h2 data-i18n="exp.title">Studies and experience</h2>
             <ol class="timeline">
@@ -139,7 +133,6 @@
             </ol>
         </section>
 
-        <!-- CV: portfolio.js shows the version in the language of the page first -->
         <section id="cv" class="swatch is-yellow">
             <p class="side" data-i18n="cv.side"><strong>PDF</strong><br>Updated December 2026</p>
             <div class="main cv">
@@ -158,7 +151,6 @@
             </div>
         </section>
 
-        <!-- PROJECTS -->
         <section id="projects">
             <h2 data-i18n="proj.title">Projects</h2>
             <div class="project-grid">
@@ -241,7 +233,7 @@
                         <span class="text" data-i18n="proj.4.text">The page you're on: light and dark mode, English and German, scroll animations and statistics from my GitHub.</span>
                         <span class="data">
                             <span><strong data-i18n="data.type">Type</strong><span data-i18n="proj.4.type">Solo, this site</span></span>
-                            <span><strong data-i18n="data.commits">My commits</strong><span>90</span></span>
+                            <span><strong data-i18n="data.commits">My commits</strong><span>93</span></span>
                             <span><strong data-i18n="data.tech">Built with</strong><span>HTML, CSS, JavaScript</span></span>
                         </span>
                     </span>
@@ -249,7 +241,6 @@
             </div>
         </section>
 
-        <!-- HACKATHON -->
         <section id="hackathon" class="swatch is-red">
             <p class="side" data-i18n="hack.side"><strong>42-Hackathon Kaiserslautern</strong><br>Track 3<br>28 November 2026</p>
             <div class="main">
@@ -276,34 +267,32 @@
             </div>
         </section>
 
-        <!-- STATS: measured from github.com/yvanted17-byte and the two team repositories (25 Dec 2026) -->
         <section id="stats" class="card is-blue reveal">
             <h2 data-i18n="stats.title">GitHub in numbers</h2>
             <dl class="data">
-                <div><dt data-i18n="stats.commits">Commits</dt><dd class="big" data-count="259">259</dd></div>
+                <div><dt data-i18n="stats.commits">Commits</dt><dd class="big" data-count="262">262</dd></div>
                 <div><dt data-i18n="stats.projects">Projects on GitHub</dt><dd class="big" data-count="7" data-live="projects">7</dd></div>
                 <div><dt data-i18n="stats.lines">Lines at the hackathon</dt><dd class="big" data-count="3.8" data-decimals="1" data-suffix="k">3.8k</dd></div>
                 <div><dt data-i18n="stats.hack">Hackathon</dt><dd class="big" data-count="1">1</dd></div>
             </dl>
             <div class="lang">
-                <div class="lang-bar" role="img" aria-label="Java 35.2%, TypeScript 32.7%, HTML 10.0%, Python 7.6%, CSS 5.2%, PLpgSQL 4.4%, JavaScript 3.7%, Other 1.2%">
-                    <span style="--w: 35.2%; --c: var(--java)"></span><span style="--w: 32.7%; --c: var(--red)"></span><span style="--w: 10.0%; --c: #8a5a4d"></span><span style="--w: 7.6%; --c: var(--yellow)"></span><span style="--w: 5.2%; --c: #5f7fa6"></span><span style="--w: 4.4%; --c: #fff"></span><span style="--w: 3.7%; --c: var(--soil)"></span><span style="--w: 1.2%; --c: #c9b27c"></span>
+                <div class="lang-bar" role="img" aria-label="Java 35.3%, TypeScript 32.8%, HTML 10.0%, Python 7.6%, CSS 5.1%, PLpgSQL 4.4%, JavaScript 3.6%, Other 1.2%">
+                    <span style="--w: 35.3%; --c: var(--java)"></span><span style="--w: 32.8%; --c: var(--red)"></span><span style="--w: 10.0%; --c: #8a5a4d"></span><span style="--w: 7.6%; --c: var(--yellow)"></span><span style="--w: 5.1%; --c: #5f7fa6"></span><span style="--w: 4.4%; --c: #fff"></span><span style="--w: 3.6%; --c: var(--soil)"></span><span style="--w: 1.2%; --c: #c9b27c"></span>
                 </div>
                 <ul class="lang-legend">
-                    <li><i style="--c: var(--java)"></i>Java 35.2%</li>
-                    <li><i style="--c: var(--red)"></i>TypeScript 32.7%</li>
+                    <li><i style="--c: var(--java)"></i>Java 35.3%</li>
+                    <li><i style="--c: var(--red)"></i>TypeScript 32.8%</li>
                     <li><i style="--c: #8a5a4d"></i>HTML 10.0%</li>
                     <li><i style="--c: var(--yellow)"></i>Python 7.6%</li>
-                    <li><i style="--c: #5f7fa6"></i>CSS 5.2%</li>
+                    <li><i style="--c: #5f7fa6"></i>CSS 5.1%</li>
                     <li><i style="--c: #fff"></i>PLpgSQL 4.4%</li>
-                    <li><i style="--c: var(--soil)"></i>JavaScript 3.7%</li>
+                    <li><i style="--c: var(--soil)"></i>JavaScript 3.6%</li>
                     <li><i style="--c: #c9b27c"></i><span data-i18n="stats.other">Other</span> 1.2%</li>
                 </ul>
                 <p class="note" data-i18n="stats.langnote">Languages across all 7 projects, team repositories included (Yamo Drive, Betze-Takt).</p>
             </div>
         </section>
 
-        <!-- SKILLS: the logos morph while you scroll: scattered, a line, a circle that turns -->
         <section id="skills" class="skills">
             <div class="skills-sticky swatch is-soil">
                 <div class="side">
@@ -342,7 +331,6 @@
             </div>
         </section>
 
-        <!-- CONTACT -->
         <section id="contact" class="swatch is-java">
             <p class="side" data-i18n="contact.side">Right now I'm studying AWS and DevOps fundamentals.</p>
             <div class="main">
@@ -364,7 +352,6 @@
     </footer>
     </div>
 
-    <!-- POP-UP: portfolio.js fills it with the project you click on -->
     <dialog class="popup" aria-labelledby="popup-name">
         <div class="popup-shot"><img alt=""></div>
         <div class="popup-text">

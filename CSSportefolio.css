@@ -1,5 +1,3 @@
-/* ===== Theme tokens ===== */
-/* Registered as colours, so the browser can fade them: day turns into night in one movement */
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
 @property --text { syntax: "<color>"; inherits: true; initial-value: #231815; }
 @property --muted { syntax: "<color>"; inherits: true; initial-value: #6a524b; }
@@ -13,26 +11,25 @@
 @property --tag-ink { syntax: "<color>"; inherits: true; initial-value: #f5efc6; }
 
 :root {
-    /* The palette of the page, taken from five colour cards */
-    --yellow: #f5efc6;   /* Transparent Yellow */
-    --red: #4d0e12;      /* Sceptre Red */
-    --blue: #a5bcd6;     /* Cerulean Blue */
-    --soil: #4a2e27;     /* Potting Soil */
-    --java: #231815;     /* Java Brown */
-    --display: "Literata", Georgia, serif;   /* headings */
+    --yellow: #f5efc6;
+    --red: #4d0e12;
+    --blue: #a5bcd6;
+    --soil: #4a2e27;
+    --java: #231815;
+    --display: "Literata", Georgia, serif;
 
     --bg: #ffffff;
     --text: var(--java);
     --muted: #6a524b;
-    --title: var(--red);        /* headings on white */
+    --title: var(--red);
     --line: #d9d3d1;
-    --ask: var(--blue);         /* first page: the side with the question ... */
+    --ask: var(--blue);
     --ask-ink: var(--java);
-    --answer: var(--yellow);    /* ... and the side with the answer */
+    --answer: var(--yellow);
     --answer-ink: var(--red);
     --tag: var(--red);
     --tag-ink: var(--yellow);
-    --night: 0;                 /* 1 = the stars are out */
+    --night: 0;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --mood: 0.9s cubic-bezier(0.4, 0, 0.2, 1);
     transition: --bg var(--mood), --text var(--mood), --muted var(--mood),
@@ -41,7 +38,6 @@
     color-scheme: light;
 }
 
-/* Dark mode: the page turns black, the colour cards stay as they are */
 [data-theme="dark"] {
     --bg: #000000;
     --text: #ffffff;
@@ -58,7 +54,6 @@
     color-scheme: dark;
 }
 
-/* ===== Base ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
@@ -71,7 +66,6 @@ body {
 
 .container { width: min(1240px, 100% - 4rem); margin-inline: auto; }
 
-/* Slides over the first page, which stays in place behind it */
 .page { position: relative; z-index: 1; overflow-x: clip; background: var(--bg); border-top: 1px solid var(--line); }
 
 main { --top: clamp(4rem, 9vw, 7.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(4rem, 8vw, 7rem); padding-block: var(--top) 5rem; }
@@ -95,15 +89,12 @@ strong { font-weight: 600; }
 
 ::selection { background: var(--blue); color: var(--java); }
 
-/* ===== Scroll progress ===== */
 .progress {
     position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 1100;
     background: var(--title);
     transform-origin: left; transform: scaleX(var(--p, 0));
 }
 
-/* ===== Opening ===== */
-/* 1. counter  2. the project pictures rise  3. zoom into the middle one  4. blurry opening */
 .intro { display: none; }
 .is-loading .intro, .is-opening .intro {
     position: fixed; inset: 0; z-index: 2000; overflow: hidden;
@@ -116,14 +107,12 @@ strong { font-weight: 600; }
 .intro-col { display: flex; flex-direction: column; gap: var(--gap); transform: translateY(calc(55vh + 50%)); }
 .intro-col img { width: var(--tile); max-width: none; aspect-ratio: 16 / 10; object-fit: cover; }
 
-/* Everything on the first page comes out of the blur at the same moment */
 @keyframes opening { from { opacity: 0; filter: blur(24px); scale: 1.08; } }
 @keyframes opening-arm { from { opacity: 0; filter: blur(24px); } }
 .swing-line span { animation: opening 1.2s var(--ease) backwards; }
-.navbar, .first-foot .container, .swing-arm { animation: opening-arm 1.2s var(--ease) backwards; }   /* these keep their size, or the page would get too wide */
+.navbar, .first-foot .container, .swing-arm { animation: opening-arm 1.2s var(--ease) backwards; }
 .is-loading .navbar, .is-loading .swing-line span, .is-loading .first-foot .container, .is-loading .swing-arm { animation-play-state: paused; }
 
-/* ===== Header ===== */
 .header { position: sticky; top: 0; z-index: 1000; background: var(--bg); border-bottom: 1px solid var(--line); }
 
 .navbar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 72px; }
@@ -138,7 +127,6 @@ strong { font-weight: 600; }
 .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
 .nav-tools { display: flex; align-items: center; gap: 0.75rem; }
 
-/* EN / DE switch with a sliding pill */
 .lang-switch { position: relative; display: flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); }
 .lang-switch button {
     position: relative; z-index: 1; width: 40px; height: 34px; border: 0; background: none;
@@ -158,8 +146,6 @@ strong { font-weight: 600; }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
-/* ===== Day / night switch ===== */
-/* portfolio.js moves --p from 0 (day) over 0.5 (eclipse) to 1 (night) */
 .daynight {
     --p: 0; --k: 0; --knob: calc(46px + var(--k) * 7px);
     position: relative; isolation: isolate; flex: none; width: 96px; height: 42px; padding: 0; border: 0; border-radius: 999px;
@@ -167,7 +153,6 @@ strong { font-weight: 600; }
 }
 [data-theme="dark"] .daynight { --p: 1; }
 
-/* two glass plates on top of each other: the day one fades out while the night one fades in */
 .daynight::before, .daynight::after, .dn-knob::before, .dn-knob::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .daynight::before, .daynight::after { z-index: -1; }
 .daynight::before {
@@ -204,21 +189,17 @@ strong { font-weight: 600; }
 .dn-flare { fill: #fffaf0; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #ffce8a); }
 .dn-moon { fill: var(--yellow); filter: drop-shadow(0 0 4px rgba(245, 239, 198, 0.5)); }
 
-/* small outlines on the free side show where the switch can go */
 .dn-hint { position: absolute; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .dn-hint-sun { left: 18px; stroke: var(--yellow); opacity: calc((var(--p) - 0.72) * 2.4); }
 .dn-hint-moon { right: 18px; stroke: var(--java); opacity: calc((0.28 - var(--p)) * 3); }
 .daynight:active .dn-knob { --knob: 51px; }
 
-/* ===== Colour cards ===== */
-/* Every part of the page is built like a colour card: small text on the left, a thin line, a big title on the right, data in columns */
 .swatch { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
 .side { max-width: 13rem; margin: 0; padding-right: 1.5rem; font-size: 0.92rem; line-height: 1.55; color: var(--muted); }
 .side strong { color: var(--text); }
 .main { min-width: 0; padding-left: clamp(1.75rem, 3.6vw, 3.25rem); border-left: 1px solid var(--line); }
 .main > :last-child { margin-bottom: 0; }
 
-/* The coloured ones bring their own ink */
 .is-yellow, .is-red, .is-blue, .is-soil, .is-java {
     --text: var(--ink); --title: var(--ink); --muted: color-mix(in srgb, var(--ink) 86%, var(--card)); --line: color-mix(in srgb, var(--ink) 38%, var(--card));
     background: var(--card); color: var(--ink);
@@ -230,13 +211,11 @@ strong { font-weight: 600; }
 .is-soil { --card: var(--soil); --ink: var(--yellow); }
 .is-java { --card: var(--java); --ink: var(--yellow); }
 
-/* Label on top, value below, like HEX and RGB on a colour card */
 .data { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 2rem; margin-top: 2.25rem; line-height: 1.5; }
-.data > * { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding-bottom: 1.25rem; }   /* all labels end on one line, also when one is longer */
+.data > * { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding-bottom: 1.25rem; }
 .data dt, .data strong { align-self: end; font-weight: 600; font-size: 0.92rem; }
 .big { font-size: clamp(2.7rem, 5vw, 4.2rem); line-height: 1.15; white-space: nowrap; font-variant-numeric: lining-nums; }
 
-/* ===== Buttons ===== */
 .btn {
     background: none; color: inherit; font-family: inherit; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.4rem; font-weight: 600; font-size: 1rem; line-height: 1.35; text-align: center;
@@ -250,13 +229,10 @@ strong { font-weight: 600; }
 .btn:active { transform: scale(0.97); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 
-/* ===== First page: the pendulum ===== */
 .first { position: sticky; top: 73px; z-index: 0; display: flex; flex-direction: column; height: calc(100vh - 73px); height: calc(100svh - 73px); }
 .swing { position: relative; z-index: 0; flex: 1; min-height: 0; overflow: hidden; background: var(--ask); }
-/* the side of the answer: everything on the left of the cord */
 .swing::before { content: ""; position: absolute; inset: 0; background: var(--answer); clip-path: polygon(0 0, var(--x0, 0px) 0, var(--x1, 0px) 100%, 0 100%); }
 
-/* Little stars, only at night: a quiet tile, and some that twinkle */
 .swing::after { content: ""; position: absolute; inset: 0; background: url("Documents/stars.svg"); opacity: var(--night); transition: opacity 1.2s ease 0.2s; }
 .stars { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--night); transition: opacity 1.2s ease 0.4s; }
 .stars i {
@@ -267,7 +243,6 @@ strong { font-weight: 600; }
 [data-theme="dark"] .on-swing ~ .first .stars i { animation-play-state: running; }
 @keyframes twinkle { from { opacity: 0.1; transform: scale(0.5); } }
 
-/* Two headlines lie on top of each other. The cord is the border: question on its right, answer on its left */
 .swing-line {
     position: absolute; inset: 0; z-index: 1; max-width: none; margin: 0; padding: 2vh 5vw 21vh;
     display: grid; place-items: center; text-align: center; pointer-events: none;
@@ -278,7 +253,6 @@ strong { font-weight: 600; }
 
 .swing-arm { position: absolute; z-index: 2; left: 50%; top: var(--pivot, -60vh); width: 0; height: var(--cord, 120vh); transform-origin: 0 0; will-change: transform; }
 .swing-cord { position: absolute; left: -1px; top: 0; width: 2px; height: 100%; background: var(--tag); }
-/* the weight is a small colour card with a hole */
 .swing-tag {
     position: absolute; left: -41px; top: calc(100% - 13px); width: 82px; height: 98px; padding-top: 14px; border: 0;
     background: radial-gradient(circle 5px at 50% 13px, transparent 4.5px, var(--tag) 5px);
@@ -294,7 +268,6 @@ strong { font-weight: 600; }
 .first-foot p { max-width: 42ch; margin: 0; padding-left: clamp(1.5rem, 3vw, 3rem); border-left: 1px solid var(--line); line-height: 1.5; }
 .hero-actions { display: flex; gap: 0.75rem; }
 
-/* Without movement: question and answer stand below each other */
 .no-js .swing::before, .calm .swing::before { clip-path: inset(50% 0 0); }
 .no-js .swing-line, .calm .swing-line { clip-path: none; padding: 0 5vw; }
 .no-js .swing-ask, .calm .swing-ask { bottom: 50%; }
@@ -303,12 +276,10 @@ strong { font-weight: 600; }
 .no-js .swing-arm, .calm .swing-arm { display: none; }
 .no-js .nav-tools { visibility: hidden; }
 
-/* ===== About ===== */
 .about { grid-template-columns: 15rem minmax(0, 1fr) auto; }
 .about .main { padding-right: clamp(1.5rem, 4vw, 4rem); }
 blockquote { font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; color: var(--title); margin: 1.75rem 0 0; }
 
-/* The photo is a colour card too. It hangs from the edge of the first page and swings a little when you scroll */
 .hang { --drop: calc(var(--top) + 1.25rem); width: clamp(230px, 22vw, 290px); margin-top: calc(var(--top) * -1); transform-origin: 50% 0; }
 .hang::before { content: ""; display: block; width: 1.5px; height: var(--drop); margin: 0 auto -13px; background: var(--text); }
 .hang-card { padding-top: 26px; background: radial-gradient(circle 6px at 50% 13px, transparent 5.5px, var(--blue) 6px); filter: drop-shadow(0 24px 22px rgba(35, 24, 21, 0.28)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -317,7 +288,6 @@ blockquote { font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; color: 
 .hang-card figcaption { padding: 0.9rem 1.1rem 1.1rem; font-size: 0.9rem; line-height: 1.5; background: var(--yellow); color: var(--java); }
 .hang-card figcaption > * { display: block; color: var(--java); }
 
-/* ===== Experience ===== */
 h2:has(+ .timeline) { max-width: none; }
 .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
 .timeline li { position: relative; }
@@ -326,9 +296,7 @@ h2:has(+ .timeline) { max-width: none; }
 .timeline p { margin: 0; color: var(--muted); }
 .when { display: block; font-size: 0.92rem; color: var(--muted); }
 
-/* ===== CV ===== */
 .cv { display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 27vw, 350px); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
-/* the two pages lie on top of each other and open a little when you point at them */
 .cv-pages { display: grid; padding: 0 7% 5% 0; }
 .cv-pages img { grid-area: 1 / 1; width: 100%; height: auto; box-shadow: 0 16px 34px -14px rgba(35, 24, 21, 0.5); transition: transform 0.6s var(--ease); }
 .cv-pages img:first-child { transform: translate(7%, 5%); }
@@ -336,21 +304,17 @@ h2:has(+ .timeline) { max-width: none; }
 .cv-pages:hover img:first-child, .cv-pages:focus-visible img:first-child { transform: translate(11%, 6%) rotate(3deg); }
 .cv-pages:hover img:last-child, .cv-pages:focus-visible img:last-child { transform: translate(-2%, -1%) rotate(-1.5deg); }
 
-/* ===== Projects ===== */
-/* A picture and a name. The description waits in .details until you click */
 .project-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(1.25rem, 2.4vw, 2rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
 .project { grid-column: span 3; display: flex; flex-direction: column; border: 0; font: inherit; text-align: left; cursor: pointer; transition: transform 0.4s var(--ease); }
-.project:nth-child(n + 3):nth-child(-n + 5) { grid-column: span 2; }   /* two big, three small, two big */
+.project:nth-child(n + 3):nth-child(-n + 5) { grid-column: span 2; }
 .project-name { padding: 1.15rem 1.35rem 1.4rem; font-size: clamp(1.7rem, 2.5vw, 2.3rem); line-height: 1.05; overflow-wrap: anywhere; }
 .details { display: none; }
 
-/* The picture opens out of a blur, and zooms in when you point at it */
 .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
 .shot img { width: 100%; height: 100%; object-fit: cover; scale: 1.02; transition: scale 1.2s var(--ease), filter 1.2s var(--ease); }
 html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
 .project:hover .shot img, .project:focus-visible .shot img { scale: 1.14; }
 
-/* The pop-up is a colour card in the colour of the project */
 .popup {
     width: min(1060px, 100% - 2.5rem); max-width: none; max-height: calc(100% - 2.5rem); margin: auto; border: 0; overflow: auto; overscroll-behavior: contain;
     grid-template-columns: 1.05fr 1fr;
@@ -369,14 +333,12 @@ html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
 .popup [hidden] { display: none; }
 .has-popup { overflow: hidden; padding-right: var(--bar, 0px); }
 
-/* ===== Hackathon ===== */
 .hack-text { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem clamp(2rem, 5vw, 4.5rem); }
 .hack-text .btn { margin-top: 0.75rem; }
 .checklist li { position: relative; padding: 0.65rem 0 0.65rem 1.9rem; border-top: 1px solid var(--line); }
 .checklist li:last-child { border-bottom: 1px solid var(--line); }
 .checklist li::before { content: ""; position: absolute; left: 0.2rem; top: 1.12rem; width: 0.85rem; height: 0.42rem; border: solid currentColor; border-width: 0 0 1.6px 1.6px; rotate: -45deg; }
 
-/* ===== Stats ===== */
 .lang { margin-top: 2.75rem; }
 .lang-bar { display: flex; height: 26px; }
 .lang-bar span { width: 0; background: var(--c); transition: width 1.2s var(--ease); }
@@ -384,8 +346,7 @@ html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
 .lang-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin-top: 1rem; font-size: 0.92rem; }
 .lang-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 0.45rem; background: var(--c); }
 
-/* ===== Skills: the logos change formation while you scroll ===== */
-.skills { height: 460vh; position: relative; min-width: 0; }           /* scroll distance for the whole morph */
+.skills { height: 460vh; position: relative; min-width: 0; }
 .skills-sticky { position: sticky; top: max(92px, calc(50vh - 300px)); height: clamp(480px, calc(100vh - 116px), 680px); overflow: hidden; }
 .skills-sticky .side { display: flex; flex-direction: column; justify-content: space-between; max-width: none; padding: 0 1.5rem 0 0; border-right: 1px solid var(--line); }
 .skills-sticky h2 { font-size: clamp(2rem, 3.1vw, 2.75rem); }
@@ -405,15 +366,12 @@ html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
 .skills-bar { height: 2px; background: var(--line); overflow: hidden; }
 .skills-bar span { display: block; height: 100%; background: var(--text); transform-origin: left; transform: scaleX(var(--sp, 0)); }
 
-/* ===== Contact ===== */
 .socials { grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 1.75rem 1.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
 .socials li { display: block; grid-row: auto; padding: 0; }
 .socials a { display: grid; justify-items: start; width: fit-content; }
 .socials svg { width: 24px; height: 24px; margin-bottom: 0.7rem; fill: currentColor; }
 .socials a:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
 
-/* ===== Extra interactions ===== */
-/* click ripple */
 .ripple { position: relative; overflow: hidden; }
 .ripple .wave {
     position: absolute; border-radius: 50%; pointer-events: none; transform: scale(0);
@@ -421,12 +379,10 @@ html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
 }
 @keyframes wave { to { transform: scale(2.5); opacity: 0; } }
 
-/* ===== Footer ===== */
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.75rem 0 2.5rem; border-top: 1px solid var(--line); font-size: 0.92rem; }
 .footer p { margin: 0; }
 .footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
-/* ===== Toast ===== */
 .toast {
     position: fixed; left: 50%; bottom: 2rem; z-index: 1200;
     background: var(--text); color: var(--bg); padding: 0.8rem 1.3rem; font-weight: 600;
@@ -434,7 +390,6 @@ html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
 }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-/* skills without movement: a plain grid with names */
 .no-js .skills, .calm .skills { height: auto; }
 .no-js .skills-sticky, .calm .skills-sticky { position: static; height: auto; }
 .no-js .skills-track, .calm .skills-track { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 1.5rem 1rem; }
@@ -444,7 +399,6 @@ html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
 .no-js .lang-bar span { width: var(--w); }
 .no-js .details { display: block; padding: 0 1.35rem 1.4rem; }
 
-/* ===== Responsive ===== */
 @media (max-width: 1180px) {
     .nav-tools { flex: 1; }
     .menu-toggle { display: grid; order: -1; margin: 0 auto 0 -9px; }
@@ -464,7 +418,6 @@ html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
 
 @media (max-width: 900px) {
     .container { width: calc(100% - 3rem); }
-    /* the thin line turns: small text above, title below */
     .swatch, .about { grid-template-columns: minmax(0, 1fr); }
     .side { max-width: none; padding: 0 0 1.1rem; }
     .main, .about .main { padding: 1.5rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
@@ -517,7 +470,6 @@ html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
     .intro-grid { --tile: 56vw; --gap: 3vw; }
 }
 
-/* very low windows: let the first page scroll normally */
 @media (max-height: 560px) {
     .first { position: relative; top: 0; height: 560px; }
 }

@@ -239,7 +239,6 @@ ul, ol { list-style: none; }
 .card-accent h2, .card-accent p, .card-accent .muted { color: var(--on-accent); }
 .card-accent .muted { opacity: 0.9; }
 
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); }
 .section-head { margin-bottom: 2.25rem; }
 .section-head h2 { margin-bottom: 0.6rem; }
 .section-head p { margin: 0; }
@@ -271,6 +270,26 @@ ul, ol { list-style: none; }
 .swing .btn-primary, .swing .btn-ghost:hover { background: var(--swing-ink); color: var(--swing-bg); }
 
 /* ===== About / timeline ===== */
+.about { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(2rem, 4vw, 3.5rem); }
+.about-exp { grid-column: 1 / -1; }
+
+/* The photo hangs from the edge of the first page */
+.hang {
+    --drop: calc(var(--top) + 2.5rem);
+    display: grid; justify-items: center; align-content: start; margin-top: calc(var(--top) * -1);
+    transform-origin: 50% 0; rotate: var(--sway, 0deg);
+}
+.hang::before { content: ""; width: 2px; height: var(--drop); background: var(--text); }
+.hang-frame {
+    position: relative; width: min(100%, 330px); aspect-ratio: 5 / 6; border: 8px solid var(--text); border-radius: 60px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, var(--surface)), var(--accent)); box-shadow: 0 30px 50px -22px rgba(26, 42, 58, 0.5);
+}
+.hang-frame::before {
+    content: ""; position: absolute; left: 50%; top: -24px; width: 20px; height: 20px; margin-left: -10px;
+    border: 4px solid var(--text); border-bottom-color: transparent; border-radius: 50%;
+}
+.hang-frame img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; border-radius: 0 0 50px 50px; padding-top: 1.25rem; }
+
 blockquote {
     font-weight: 900; text-transform: uppercase; font-size: 1.25rem; letter-spacing: -0.02em;
     border-left: 4px solid var(--accent); padding: 0.3rem 0 0.3rem 1.25rem; margin: 2rem 0;
@@ -464,10 +483,13 @@ blockquote {
 @media (max-width: 900px) {
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .hackathon { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .hang { order: -1; }
+    .hang-frame { width: min(72%, 270px); }
 }
 
 @media (max-width: 768px) {
-    .grid-2, .project-grid { grid-template-columns: 1fr; }
+    .project-grid { grid-template-columns: 1fr; }
     .footer { flex-direction: column; gap: 0.5rem; }
 }
 

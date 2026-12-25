@@ -321,7 +321,7 @@
         if (!photo.frame) { photo.last = performance.now(); photo.frame = requestAnimationFrame(photoStep); }
     }
 
-    /* Skills: the logos start scattered and form a line */
+    /* Skills: the logos start scattered, form a line, then a circle */
     const skillsSection = $(".skills");
     const stage = $(".skills-stage");
     const caption = $(".skills-caption");
@@ -331,13 +331,15 @@
     const countEl = $(".skill-count");
     const barEl = $(".skills-bar");
     const random = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };   // the same places on every visit
-    const morph = { now: 0, active: -1, w: 0, h: 0, size: 56, gap: 60 };
+    const morph = { now: 0, active: -1, w: 0, h: 0, size: 56, radius: 200, gap: 60 };
 
     function measureSkills() {
         if (reducedMotion) return;
         morph.w = stage.clientWidth;
         morph.h = stage.clientHeight;
-        morph.size = clamp(morph.w / 16, 44, 64);
+        const k = 2 * Math.sin(Math.PI / skills.length) / 1.14;        // logos in the circle almost touch
+        morph.radius = (Math.min(morph.w, morph.h) - 6) / (2 + 1.55 * k);
+        morph.size = morph.radius * k;
         morph.gap = morph.w > 700 ? (morph.w - morph.size) / (skills.length - 1) : morph.size * 1.15;
         stage.style.setProperty("--size", morph.size.toFixed(1) + "px");
     }
@@ -348,10 +350,12 @@
         skills.forEach((el, i) => {
             const late = random(i) * 0.05;                              // they don't all leave at the same moment
             const line = smooth(clamp((p - 0.01 - late) / 0.15));
-            const x = mix((random(i + 40) - 0.5) * morph.w * 0.96, (i - last / 2) * morph.gap, line);
-            const y = mix((random(i + 80) - 0.5) * morph.h * 0.86, 0, line);
+            const circle = smooth(clamp((p - 0.23 - late) / 0.16));
+            const angle = i / skills.length * 2 * Math.PI - Math.PI / 2;
+            const x = mix(mix((random(i + 40) - 0.5) * morph.w * 0.96, (i - last / 2) * morph.gap, line), Math.cos(angle) * morph.radius, circle);
+            const y = mix(mix((random(i + 80) - 0.5) * morph.h * 0.86, 0, line), Math.sin(angle) * morph.radius, circle);
             const tilt = (random(i + 120) - 0.5) * 90 * (1 - line);
-            const scale = mix(1.15, 0.86, line);
+            const scale = mix(mix(1.15, 0.86, line), 1, circle);
             el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
             el.style.opacity = mix(0.55, 1, line).toFixed(3);
         });

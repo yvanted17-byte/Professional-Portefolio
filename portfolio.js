@@ -197,6 +197,8 @@
     navLinks.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
+    const swing = $(".swing");
+
     const skillsSection = $(".skills");
     const track = $(".skills-track");
     const stage = $(".skills-stage");
@@ -263,6 +265,7 @@
         const max = root.scrollHeight - innerHeight;
         progress.style.setProperty("--p", max > 0 ? scrollY / max : 0);
         header.classList.toggle("scrolled", scrollY > 10);
+        header.classList.toggle("on-swing", scrollY < swing.offsetHeight - 60);
         updateSkills();
         ticking = false;
     };

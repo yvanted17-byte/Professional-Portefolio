@@ -105,13 +105,18 @@ ul, ol { list-style: none; }
 
 /* ===== Header ===== */
 .header {
-    position: sticky; top: 0; z-index: 1000;
+    --ink: var(--text);
+    position: sticky; top: 0; z-index: 1000; color: var(--ink);
     backdrop-filter: blur(14px);
     background: color-mix(in srgb, var(--bg) 75%, transparent);
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s;
 }
 .header.scrolled { border-bottom-color: var(--line); }
+
+/* Above the first page the header has no background and takes its colours */
+.header.on-swing { --ink: var(--swing-ink); background: none; backdrop-filter: none; border-bottom-color: transparent; }
+[data-theme="dark"] .header.on-swing { --ink: var(--swing-pop); }
 
 .navbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; height: 72px; }
 .brand { justify-self: start; font-size: 1.1rem; letter-spacing: -0.02em; white-space: nowrap; }
@@ -136,6 +141,10 @@ ul, ol { list-style: none; }
     background: var(--text); transition: transform 0.45s var(--ease);
 }
 [lang="de"] .lang-pill { transform: translateX(42px); }
+.on-swing .lang-switch { background: color-mix(in srgb, var(--swing-pop) 20%, transparent); border-color: transparent; }
+.on-swing .lang-switch button { color: var(--ink); }
+.on-swing .lang-switch button[aria-pressed="true"] { color: var(--swing-bg); }
+.on-swing .lang-pill { background: var(--ink); }
 [data-i18n] { transition: opacity 0.25s; }
 .i18n-fade [data-i18n] { opacity: 0; }
 .nav-links a {
@@ -150,6 +159,7 @@ ul, ol { list-style: none; }
 }
 .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
 .nav-links a.active { color: var(--accent-ink); }
+.on-swing .nav-links a.active { color: inherit; }
 
 .menu-toggle {
     width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
@@ -157,6 +167,7 @@ ul, ol { list-style: none; }
     place-items: center;
     transition: transform 0.3s var(--ease);
 }
+.on-swing .menu-toggle { background: color-mix(in srgb, var(--swing-pop) 20%, transparent); border-color: transparent; color: var(--ink); }
 
 .menu-toggle { display: none; gap: 5px; align-content: center; }
 .menu-toggle span { width: 18px; height: 2px; background: currentColor; transition: transform 0.3s var(--ease); }

@@ -212,7 +212,7 @@
     const askEl = $(".swing-ask span");
     const answerEl = $(".swing-answer span");
     const OMEGA = 2 * Math.PI / 5.2;                                   // there and back in 5.2 seconds
-    const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, open: true, frame: 0, last: 0 };
+    const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, swapped: false, open: true, frame: 0, last: 0 };
 
     function showQuestion() { askEl.textContent = QUESTIONS[lang][pend.question % QUESTIONS[lang].length]; }
 
@@ -250,6 +250,8 @@
         swing.style.setProperty("--x0", middle + slope * pend.pivot + "px");
         swing.style.setProperty("--x1", middle + slope * (pend.pivot + swing.clientHeight) + "px");
         arm.style.transform = `rotate(${-pend.angle}rad)`;
+        if (pend.angle > pend.max * 0.97 && !pend.swapped) { pend.question++; pend.swapped = true; showQuestion(); }  // nobody sees the change here
+        if (pend.angle < 0) pend.swapped = false;
     }
 
     function swingStep(now) {

@@ -108,11 +108,11 @@
         $$(".lang-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === next)));
         $(".lang-switch").setAttribute("aria-label", UI[next].lang_label);
         $(".menu-toggle").setAttribute("aria-label", UI[next].menu);
-        if (typeof updateSkills === "function") updateSkills(true);
         dn.setAttribute("aria-label", UI[next].night);
         tag.setAttribute("aria-label", UI[next].pause);
         showQuestion();
         measureSwing();
+        updateSkills(true);
     };
 
     $$(".lang-switch button").forEach((btn) => {
@@ -321,63 +321,59 @@
         if (!photo.frame) { photo.last = performance.now(); photo.frame = requestAnimationFrame(photoStep); }
     }
 
+    /* Skills: the logos lie scattered on a stage */
     const skillsSection = $(".skills");
-    const track = $(".skills-track");
     const stage = $(".skills-stage");
+    const caption = $(".skills-caption");
     const skills = $$(".skill");
     const nameEl = $(".skill-name");
     const kindEl = $(".skill-kind");
     const countEl = $(".skill-count");
     const barEl = $(".skills-bar");
-    let activeIndex = -1;
-    let size = 120, gap = 40;
+    const random = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };   // the same places on every visit
+    const morph = { now: 0, active: -1, w: 0, h: 0, size: 56 };
 
-    const measureSkills = () => {
-        size = Math.round(Math.max(72, Math.min(150, stage.clientHeight * 0.55, stage.clientWidth * 0.3)));
-        gap = Math.round(size * 0.45);
-        track.style.setProperty("--size", size + "px");
-        track.style.setProperty("--gap", gap + "px");
-    };
-
-    function updateSkills(force) {
+    function measureSkills() {
         if (reducedMotion) return;
-        const rect = skillsSection.getBoundingClientRect();
-        const sticky = skillsSection.firstElementChild;
-        const travel = rect.height - sticky.offsetHeight;
-        const stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
-        const p = Math.min(Math.max((stickyTop - rect.top) / travel, 0), 1);
-        const pos = p * (skills.length - 1);                     
-        const step = size + gap;
-        const x = stage.clientWidth / 2 - size / 2 - pos * step;
-        track.style.transform = `translate3d(${x}px, 0, 0)`;
+        morph.w = stage.clientWidth;
+        morph.h = stage.clientHeight;
+        morph.size = clamp(morph.w / 16, 44, 64);
+        stage.style.setProperty("--size", morph.size.toFixed(1) + "px");
+    }
 
+    function drawSkills(force) {
+        const p = morph.now, last = skills.length - 1;
+        const turn = p * last;                                         // which name is shown
         skills.forEach((el, i) => {
-            const d = Math.abs(i - pos);                           
-            const near = Math.max(0, 1 - d);                       
-            const eased = near * near * (3 - 2 * near);           
-            el.style.setProperty("--s", (0.55 + eased * 0.95).toFixed(3));
-            el.style.setProperty("--o", Math.max(0.5, 1 - d * 0.25).toFixed(3));
-            el.style.setProperty("--lift", eased.toFixed(3));
+            const x = (random(i + 40) - 0.5) * morph.w * 0.96;
+            const y = (random(i + 80) - 0.5) * morph.h * 0.86;
+            const tilt = (random(i + 120) - 0.5) * 90;
+            const scale = 1.15;
+            el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
         });
-
         barEl.style.setProperty("--sp", p.toFixed(4));
-        const idx = Math.round(pos);
-        if (idx !== activeIndex || force) {
-            activeIndex = idx;
-            const s = skills[idx];
+        const active = Math.round(turn);
+        if (active !== morph.active || force) {
+            morph.active = active;
+            const s = skills[active];
             nameEl.textContent = s.dataset.name;
             kindEl.textContent = UI[lang].kind[s.dataset.kind];
-            countEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${skills.length}`;
+            countEl.textContent = `${active + 1} / ${skills.length}`;
             nameEl.classList.remove("swap"); void nameEl.offsetWidth; nameEl.classList.add("swap");
         }
     }
 
-    if (!reducedMotion) {
-        measureSkills();
-        addEventListener("resize", () => { measureSkills(); updateSkills(true); });
+    function updateSkills(force) {
+        if (reducedMotion) return;
+        const box = skillsSection.getBoundingClientRect();
+        const sticky = skillsSection.firstElementChild;
+        const stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
+        morph.now = clamp((stickyTop - box.top) / (box.height - sticky.offsetHeight));
+        drawSkills(force);
     }
 
-    addEventListener("resize", measureSwing);
+    measureSkills();
+    addEventListener("resize", () => { measureSwing(); measureSkills(); updateSkills(true); });
     document.fonts?.ready.then(measureSwing);
 
     const header = $(".header");

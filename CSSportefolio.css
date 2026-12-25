@@ -447,31 +447,27 @@ a.project:hover .arrow { background: #1a2a3a; color: #fffaf0; transform: rotate(
     display: grid; place-items: center;
 }
 
-/* ===== Skills: a scroll-driven strip, one logo at a time ===== */
-.skills { height: 300vh; position: relative; min-width: 0; }           /* scroll distance that drives the strip */
+/* ===== Skills: the logos change formation while you scroll ===== */
+.skills { height: 300vh; position: relative; min-width: 0; }           /* scroll distance for the whole morph */
 .skills-sticky {
-    position: sticky; top: max(88px, calc(50vh - 220px));
-    display: flex; flex-direction: column; overflow: hidden;
+    position: sticky; top: max(84px, calc(50vh - 300px)); height: clamp(480px, calc(100vh - 110px), 660px);
+    display: flex; flex-direction: column; overflow: hidden; padding-block: clamp(1.5rem, 3vw, 2.25rem) 1.5rem;
 }
-.skills-stage { position: relative; height: clamp(190px, 28vh, 260px); min-width: 0; width: 100%; display: flex; align-items: center; overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-}
-.skills-track { display: flex; gap: var(--gap, 40px); will-change: transform; }
+.skills-sticky .section-head { margin: 0; }
+.skills-stage { position: relative; flex: 1; min-height: 0; }
+.skills-track { position: absolute; inset: 0; }
 .skill {
-    flex: 0 0 var(--size, 120px); height: var(--size, 120px); border-radius: 28px;
-    background: var(--chip); display: grid; place-items: center; padding: calc(var(--size, 120px) * 0.2);
-    transform: scale(var(--s, 0.6)); opacity: var(--o, 0.3);
-    box-shadow: 0 calc(var(--lift, 0) * 24px) calc(var(--lift, 0) * 50px) rgba(0, 0, 0, calc(var(--lift, 0) * 0.25));
+    position: absolute; left: 50%; top: 50%; width: var(--size, 56px); height: var(--size, 56px); margin: calc(var(--size, 56px) / -2);
+    display: grid; place-items: center; padding: calc(var(--size, 56px) * 0.2); border-radius: 28%; background: var(--chip);
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.3); will-change: transform;
 }
 .skill img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
-.skills-caption { display: flex; align-items: baseline; justify-content: center; gap: 1rem; text-align: center; margin-top: 0.5rem; }
-.skill-name { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; }
-.skill-kind, .skill-count { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); }
-.skill-name.swap { animation: swap 0.4s var(--ease); }
-@keyframes swap { from { opacity: 0; transform: translateY(10px); } }
-.skills-sticky .section-head { margin-bottom: 0.5rem; }
-.skills-bar { height: 4px; border-radius: 999px; background: var(--line); margin-top: 1.25rem; overflow: hidden; }
+.skills-caption { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.5rem; text-align: center; pointer-events: none; }
+.skill-name { font-size: clamp(1.5rem, 3.6vw, 2.6rem); font-weight: 900; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.03em; }
+.skill-kind, .skill-count { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.skill-name.swap { animation: swap 0.35s var(--ease); }
+@keyframes swap { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+.skills-bar { height: 4px; border-radius: 999px; background: var(--line); margin-top: 1rem; overflow: hidden; }
 .skills-bar span { display: block; height: 100%; background: var(--accent-ink); transform-origin: left; transform: scaleX(var(--sp, 0)); }
 
 /* ===== Extra interactions ===== */
@@ -538,8 +534,7 @@ a.project:hover .arrow { background: #1a2a3a; color: #fffaf0; transform: rotate(
 .no-js .skills, .calm .skills { height: auto; }
 .no-js .skills-sticky, .calm .skills-sticky { position: static; height: auto; }
 .no-js .skills-track, .calm .skills-track { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 1.5rem 1rem; padding-block: 2rem 0.5rem; }
-.no-js .skills-stage, .calm .skills-stage { display: block; height: auto; mask-image: none; -webkit-mask-image: none; }
-.no-js .skill, .calm .skill { position: relative; left: auto; top: auto; --s: 1; --o: 1; margin: 0 auto 1.4rem; width: 64px; height: 64px; padding: 13px; }
+.no-js .skill, .calm .skill { position: relative; left: auto; top: auto; margin: 0 auto 1.4rem; width: 64px; height: 64px; padding: 13px; }
 .no-js .skill::after, .calm .skill::after { content: attr(data-name); position: absolute; top: calc(100% + 0.4rem); font-size: 0.78rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .no-js .skills-caption, .calm .skills-caption, .no-js .skills-bar, .calm .skills-bar { display: none; }
 
@@ -565,6 +560,7 @@ a.project:hover .arrow { background: #1a2a3a; color: #fffaf0; transform: rotate(
     .hang { order: -1; }
     .hang-frame { width: min(72%, 270px); }
     .project, .project:nth-child(n + 3):nth-child(-n + 5) { grid-column: span 6; }
+    .skills-sticky { height: clamp(440px, calc(100vh - 110px), 560px); top: max(84px, calc(50vh - 260px)); }
 }
 
 @media (max-width: 768px) {

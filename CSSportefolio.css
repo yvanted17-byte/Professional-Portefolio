@@ -45,24 +45,24 @@
     color-scheme: light;
 }
 
-/* Dark mode: black + cream white */
+/* Dark mode: the same palette at night */
 [data-theme="dark"] {
-    --bg: #0b0b0b;
-    --surface: #151515;
-    --text: #f3ead6;
-    --muted: #b3a990;
-    --accent: #f0e6cf;
-    --accent-ink: #f0e6cf;
-    --on-accent: #0b0b0b;
-    --line: rgba(243, 234, 214, 0.12);
-    --chip: #f3ead6;            /* logos stay readable on a cream chip */
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     --swing-bg: #1d100a;        /* the same first page at night */
     --swing-ink: #e9693c;
     --swing-pop: #fff4ea;
     --swing-tag: #e9693c;
     --swing-tag-ink: #1d100a;
+    --bg: #1c1211;
+    --surface: #2e1f1e;
+    --text: var(--butter);
+    --muted: #cbb7a5;
+    --accent: var(--blue);
+    --accent-ink: var(--blue);
+    --on-accent: var(--choco);
     --tag: rgba(254, 239, 184, 0.13);
+    --line: rgba(254, 239, 184, 0.14);
+    --chip: #fffaea;            /* logos stay readable on a light chip */
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
 }
 

@@ -145,19 +145,12 @@ ul, ol { list-style: none; }
 .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
 .nav-links a.active { color: var(--accent-ink); }
 
-.theme-toggle, .menu-toggle {
+.menu-toggle {
     width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
     background: var(--surface); color: var(--text); cursor: pointer;
-    display: grid; place-items: center;
+    place-items: center;
     transition: transform 0.3s var(--ease);
 }
-.theme-toggle:hover { transform: rotate(20deg) scale(1.06); }
-.theme-toggle:active { transform: scale(0.92); }
-.theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; grid-area: 1 / 1; transition: transform 0.5s var(--ease), opacity 0.3s; }
-.theme-toggle .icon-moon { fill: currentColor; stroke: none; }
-.icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
-[data-theme="dark"] .icon-sun { opacity: 1; transform: none; }
-[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
 
 .menu-toggle { display: none; gap: 5px; align-content: center; }
 .menu-toggle span { width: 18px; height: 2px; background: currentColor; transition: transform 0.3s var(--ease); }
@@ -204,6 +197,11 @@ ul, ol { list-style: none; }
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), inset -1px -1.5px 1px rgba(255, 216, 176, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.2),
         inset 0 0 9px rgba(255, 255, 255, 0.14), 0 4px 12px -2px #000;
 }
+
+/* small outlines on the free side show where the switch can go */
+.dn-hint { position: absolute; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dn-hint-sun { left: 18px; stroke: #fff4ea; opacity: calc((var(--p) - 0.72) * 2.4); }
+.dn-hint-moon { right: 18px; stroke: #46342a; opacity: calc((0.28 - var(--p)) * 3); }
 .daynight:active .dn-knob { --knob: 51px; }
 
 /* ===== Cards ===== */

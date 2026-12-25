@@ -77,9 +77,9 @@
         "footer.top": "Nach oben ↑"
     };
     const UI = {
-        en: { lang: "Language", light: "Switch to light mode", dark: "Switch to dark mode", menu: "Open menu",
+        en: { lang: "Language", night: "Dark mode", menu: "Open menu",
               copied: "Email copied to clipboard", lang_label: "Language", kind: { lang: "Language", framework: "Framework", tool: "Tool" } },
-        de: { lang: "Sprache", light: "Zum hellen Modus wechseln", dark: "Zum dunklen Modus wechseln", menu: "Menü öffnen",
+        de: { lang: "Sprache", night: "Dunkelmodus", menu: "Menü öffnen",
               copied: "E-Mail in die Zwischenablage kopiert", lang_label: "Sprache", kind: { lang: "Sprache", framework: "Framework", tool: "Tool" } }
     };
 
@@ -102,8 +102,8 @@
         $$(".lang-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === next)));
         $(".lang-switch").setAttribute("aria-label", UI[next].lang_label);
         $(".menu-toggle").setAttribute("aria-label", UI[next].menu);
-        updateThemeLabel();
         if (typeof updateSkills === "function") updateSkills(true);
+        dn.setAttribute("aria-label", UI[next].night);
     };
 
     $$(".lang-switch button").forEach((btn) => {
@@ -114,15 +114,43 @@
             setTimeout(() => { applyLang(btn.dataset.lang); root.classList.remove("i18n-fade"); }, 250);
         });
     });
-    const themeBtn = $(".theme-toggle");
-    function updateThemeLabel() {
-        themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? UI[lang].light : UI[lang].dark);
+
+    /* Day / night switch */
+    const dn = $(".daynight");
+    let dnPos = root.dataset.theme === "dark" ? 1 : 0;
+    let dnGoal = dnPos;
+    let dnFrame = 0;
+
+    function drawSwitch(p) {                                          // 0 = day, 1 = night
+        dn.style.setProperty("--p", p.toFixed(4));
+        dn.style.setProperty("--k", Math.sin(Math.PI * p).toFixed(4));
     }
-    themeBtn.addEventListener("click", () => {
-        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-        localStorage.setItem("theme", root.dataset.theme);
-        updateThemeLabel();
+
+    function setTheme(name) {
+        if (root.dataset.theme !== name) {
+            root.dataset.theme = name;
+            localStorage.setItem("theme", name);
+        }
+        dn.setAttribute("aria-checked", String(name === "dark"));
+    }
+
+    dn.addEventListener("click", () => {
+        dnGoal = dnGoal ? 0 : 1;
+        const name = dnGoal ? "dark" : "light";
+        cancelAnimationFrame(dnFrame);
+        if (reducedMotion) { dnPos = dnGoal; drawSwitch(dnPos); setTheme(name); return; }
+        const start = performance.now(), from = dnPos, time = 1150 * Math.abs(dnGoal - from);
+        const step = (now) => {
+            const t = clamp((now - start) / time);
+            dnPos = mix(from, dnGoal, t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t));
+            drawSwitch(dnPos);
+            if (t > 0.3) setTheme(name);                               // the page follows a moment later
+            if (t < 1) dnFrame = requestAnimationFrame(step);
+        };
+        dnFrame = requestAnimationFrame(step);
     });
+    drawSwitch(dnPos);
+    setTheme(root.dataset.theme);
 
     const menuBtn = $(".menu-toggle");
     const navLinks = $(".nav-links");

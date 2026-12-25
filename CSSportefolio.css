@@ -377,8 +377,6 @@ blockquote {
 .lang-note { font-size: 0.85rem; margin: 1rem 0 0; opacity: 0.9; }
 
 /* ===== Projects ===== */
-.project:hover { border-color: var(--accent-ink); }
-.project:hover .arrow-lock { background: none; color: inherit; transform: none; }
 .project-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(1.25rem, 2.6vw, 2.25rem); }
 .project { position: relative; grid-column: span 3; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 .project:nth-child(n + 3):nth-child(-n + 5) { grid-column: span 2; }   /* two big, three small */
@@ -391,13 +389,15 @@ blockquote {
 /* The picture on top of the card */
 .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--accent); }
 .shot img { width: 100%; height: 100%; object-fit: cover; }
+a.project:hover { border-color: var(--accent-ink); }
 
 .project .arrow {
-    position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; border-radius: 50%;
-    display: grid; place-items: center; font-weight: 700; border: 1px solid var(--line);
+    position: absolute; top: 1rem; right: 1rem; width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; background: #fffaf0; color: #1a2a3a;
     transition: transform 0.35s var(--ease), background-color 0.25s, color 0.25s;
 }
-.project:hover .arrow { background: var(--text); color: var(--bg); transform: rotate(45deg); }
+a.project:hover .arrow { background: #1a2a3a; color: #fffaf0; transform: rotate(45deg); }
+.is-private .arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
 /* ===== Hackathon ===== */
 .hackathon { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2.5rem, 5vw, 4.5rem); position: relative; overflow: hidden; }

@@ -321,7 +321,7 @@
         if (!photo.frame) { photo.last = performance.now(); photo.frame = requestAnimationFrame(photoStep); }
     }
 
-    /* Skills: the logos start scattered, form a line, then a circle */
+    /* Skills: the logos start scattered, form a line, then a circle that turns, one logo at a time */
     const skillsSection = $(".skills");
     const stage = $(".skills-stage");
     const caption = $(".skills-caption");
@@ -346,19 +346,22 @@
 
     function drawSkills(force) {
         const p = morph.now, last = skills.length - 1;
-        const turn = p * last;                                         // which name is shown
+        const turn = clamp((p - 0.47) / 0.5) * last;                   // which logo is on top
         skills.forEach((el, i) => {
             const late = random(i) * 0.05;                              // they don't all leave at the same moment
             const line = smooth(clamp((p - 0.01 - late) / 0.15));
             const circle = smooth(clamp((p - 0.23 - late) / 0.16));
-            const angle = i / skills.length * 2 * Math.PI - Math.PI / 2;
+            const top = smooth(clamp(1 - Math.abs(i - turn))) * circle;
+            const angle = (i - turn) / skills.length * 2 * Math.PI - Math.PI / 2;
             const x = mix(mix((random(i + 40) - 0.5) * morph.w * 0.96, (i - last / 2) * morph.gap, line), Math.cos(angle) * morph.radius, circle);
             const y = mix(mix((random(i + 80) - 0.5) * morph.h * 0.86, 0, line), Math.sin(angle) * morph.radius, circle);
             const tilt = (random(i + 120) - 0.5) * 90 * (1 - line);
-            const scale = mix(mix(1.15, 0.86, line), 1, circle);
+            const scale = mix(mix(1.15, 0.86, line), 1, circle) + top * 0.5;
             el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
             el.style.opacity = mix(0.55, 1, line).toFixed(3);
+            el.style.zIndex = top > 0.3 ? 2 : 1;
         });
+        caption.style.setProperty("--cap", smooth(clamp((p - 0.4) / 0.06)).toFixed(3));
         barEl.style.setProperty("--sp", p.toFixed(4));
         const active = Math.round(turn);
         if (active !== morph.active || force) {

@@ -448,7 +448,7 @@ a.project:hover .arrow { background: #1a2a3a; color: #fffaf0; transform: rotate(
 }
 
 /* ===== Skills: the logos change formation while you scroll ===== */
-.skills { height: 300vh; position: relative; min-width: 0; }           /* scroll distance for the whole morph */
+.skills { height: 460vh; position: relative; min-width: 0; }           /* scroll distance for the whole morph */
 .skills-sticky {
     position: sticky; top: max(84px, calc(50vh - 300px)); height: clamp(480px, calc(100vh - 110px), 660px);
     display: flex; flex-direction: column; overflow: hidden; padding-block: clamp(1.5rem, 3vw, 2.25rem) 1.5rem;
@@ -462,7 +462,7 @@ a.project:hover .arrow { background: #1a2a3a; color: #fffaf0; transform: rotate(
     box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.3); will-change: transform;
 }
 .skill img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
-.skills-caption { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.5rem; text-align: center; pointer-events: none; }
+.skills-caption { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.5rem; text-align: center; opacity: var(--cap, 0); pointer-events: none; }
 .skill-name { font-size: clamp(1.5rem, 3.6vw, 2.6rem); font-weight: 900; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.03em; }
 .skill-kind, .skill-count { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
 .skill-name.swap { animation: swap 0.35s var(--ease); }
@@ -560,6 +560,7 @@ a.project:hover .arrow { background: #1a2a3a; color: #fffaf0; transform: rotate(
     .hang { order: -1; }
     .hang-frame { width: min(72%, 270px); }
     .project, .project:nth-child(n + 3):nth-child(-n + 5) { grid-column: span 6; }
+    .skills { height: 380vh; }
     .skills-sticky { height: clamp(440px, calc(100vh - 110px), 560px); top: max(84px, calc(50vh - 260px)); }
 }
 

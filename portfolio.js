@@ -510,7 +510,7 @@
         })
         .catch(() => {});
 
-    /* Opening: a counter, then the project pictures rise */
+    /* Opening: a counter, the project pictures rise, then zoom into the middle one */
     const intro = $(".intro");
     let opened = false;
 
@@ -535,10 +535,11 @@
             const col = document.createElement("div");
             col.className = "intro-col";
             for (let r = 0; r < rows; r++) {
+                const middle = c === midCol && r === midRow;
                 const img = new Image();
                 img.alt = "";
                 const pick = ((c - midCol) * 3 + (r - midRow) * 2 + 10 * pictures.length) % pictures.length;
-                img.src = resize(pictures[pick], 640, 400);
+                img.src = middle ? resize(pictures[0], 1920, 1200) : resize(pictures[pick], 640, 400);
                 col.append(img);
             }
             grid.append(col);
@@ -567,7 +568,10 @@
                 move(col, [{ transform: "translateY(calc(55vh + 50%))" }, { transform: "translateY(0)" }],
                     { duration: 1350, delay: 100 + Math.abs(c - midCol) * 110, easing: "cubic-bezier(0.16, 0.9, 0.24, 1)" });
             });
-            setTimeout(openPage, 1500);
+            const tile = grid.children[midCol].children[midRow];
+            const zoom = 1.03 * Math.max(innerWidth / tile.offsetWidth, innerHeight / tile.offsetHeight);
+            move(grid, [{ transform: "scale(1)" }, { transform: `scale(${zoom})` }], { duration: 1300, delay: 950, easing: "cubic-bezier(0.72, 0, 0.18, 1)" });
+            setTimeout(openPage, 2050);
         };
         requestAnimationFrame(load);
     }

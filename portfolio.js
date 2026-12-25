@@ -79,9 +79,9 @@
         "footer.top": "Nach oben ↑"
     };
     const UI = {
-        en: { lang: "Language", night: "Dark mode", menu: "Open menu",
+        en: { lang: "Language", night: "Dark mode", pause: "Pause the pendulum", menu: "Open menu",
               copied: "Email copied to clipboard", lang_label: "Language", kind: { lang: "Language", framework: "Framework", tool: "Tool" } },
-        de: { lang: "Sprache", night: "Dunkelmodus", menu: "Menü öffnen",
+        de: { lang: "Sprache", night: "Dunkelmodus", pause: "Pendel anhalten", menu: "Menü öffnen",
               copied: "E-Mail in die Zwischenablage kopiert", lang_label: "Sprache", kind: { lang: "Sprache", framework: "Framework", tool: "Tool" } }
     };
 
@@ -106,6 +106,7 @@
         $(".menu-toggle").setAttribute("aria-label", UI[next].menu);
         if (typeof updateSkills === "function") updateSkills(true);
         dn.setAttribute("aria-label", UI[next].night);
+        tag.setAttribute("aria-label", UI[next].pause);
         showQuestion();
         measureSwing();
     };
@@ -212,7 +213,7 @@
     const askEl = $(".swing-ask span");
     const answerEl = $(".swing-answer span");
     const OMEGA = 2 * Math.PI / 5.2;                                   // there and back in 5.2 seconds
-    const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, swapped: false, held: false, open: true, frame: 0, last: 0 };
+    const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, swapped: false, held: false, paused: false, open: true, frame: 0, last: 0 };
 
     function showQuestion() { askEl.textContent = QUESTIONS[lang][pend.question % QUESTIONS[lang].length]; }
 
@@ -257,7 +258,7 @@
     function swingStep(now) {
         const dt = Math.min((now - pend.last) / 1000, 0.05) / 4;
         pend.last = now;
-        if (pend.open && !pend.held) {
+        if (pend.open && !pend.held && !pend.paused) {
             for (let i = 0; i < 4; i++) {
                 const energy = (pend.speed ** 2 + (OMEGA * pend.angle) ** 2) / (OMEGA * pend.max) ** 2;
                 if (energy < 0.001) pend.speed = -0.2 * OMEGA * pend.max;
@@ -274,7 +275,7 @@
         pend.frame = requestAnimationFrame(swingStep);
     }
 
-    // pull the tag to swing it yourself
+    // pull the tag to swing it yourself, click it to stop it
     let pulled = 0, pulledAt = 0;
     tag.addEventListener("pointerdown", (e) => {
         pend.held = true; pulled = 0; pulledAt = e.timeStamp;
@@ -291,6 +292,11 @@
         pend.angle = angle; pulledAt = e.timeStamp;
     });
     ["pointerup", "pointercancel"].forEach((type) => tag.addEventListener(type, () => { pend.held = false; }));
+    tag.addEventListener("click", () => {
+        if (pulled >= 5) { pulled = 0; return; }
+        pend.paused = !pend.paused;
+        tag.setAttribute("aria-pressed", String(pend.paused));
+    });
 
     /* The photo hangs on a cord: scrolling gives it a push, then it calms down */
     const hang = $(".hang");

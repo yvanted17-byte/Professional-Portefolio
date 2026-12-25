@@ -1,5 +1,18 @@
 # Changelog
 
+## 25 December 2026 — CV after feedback
+
+- The studies come before the experience, in the CV and in the timeline of the page.
+- Languages in words with the level behind them, for example "Verhandlungssicher (C1)".
+- JustCode has its own part in the CV: volunteering.
+- The words "Lebenslauf" and "CV" on the pages are gone. The city and the kind of work stand under the photo.
+- Every public project in the CV has a link you can click.
+- There is a line to sign on at the end.
+- The page does not get too wide during the opening any more.
+- Commits: 258 (this repository 89, the others as below).
+
+---
+
 ## 25 December 2026 — Professional design, pop-ups and CV
 
 The page is built like a set of colour cards: small text on the left, a thin line, a big title on the right and data in columns. The effects stay: opening, pendulum, day / night switch, hanging photo and scroll morph.

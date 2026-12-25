@@ -119,8 +119,8 @@ strong { font-weight: 600; }
 /* Everything on the first page comes out of the blur at the same moment */
 @keyframes opening { from { opacity: 0; filter: blur(24px); scale: 1.08; } }
 @keyframes opening-arm { from { opacity: 0; filter: blur(24px); } }
-.navbar, .swing-line span, .first-foot .container { animation: opening 1.2s var(--ease) backwards; }
-.swing-arm { animation: opening-arm 1.2s var(--ease) backwards; }
+.swing-line span { animation: opening 1.2s var(--ease) backwards; }
+.navbar, .first-foot .container, .swing-arm { animation: opening-arm 1.2s var(--ease) backwards; }   /* these keep their size, or the page would get too wide */
 .is-loading .navbar, .is-loading .swing-line span, .is-loading .first-foot .container, .is-loading .swing-arm { animation-play-state: paused; }
 
 /* ===== Header ===== */

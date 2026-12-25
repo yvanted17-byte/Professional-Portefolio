@@ -73,7 +73,10 @@ body {
 
 .container { width: min(1200px, 100% - 3rem); margin-inline: auto; }
 
-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); padding-block: 2rem 5rem; }
+/* Slides over the first page, which stays in place behind it */
+.page { position: relative; z-index: 1; background: var(--bg); border-radius: 32px 32px 0 0; box-shadow: 0 -10px 40px -10px rgba(20, 8, 2, 0.22); }
+
+main { --top: clamp(3.5rem, 7vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); padding-block: var(--top) 5rem; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -244,7 +247,7 @@ ul, ol { list-style: none; }
 
 /* ===== First page ===== */
 .swing {
-    position: relative; overflow: hidden;
+    position: sticky; top: 0; z-index: 0; overflow: hidden;
     height: 100vh; height: 100svh; margin-top: -73px;
     background: radial-gradient(110% 85% at 50% 38%, color-mix(in srgb, var(--swing-bg) 90%, #ffc6a0), var(--swing-bg) 70%);
     color: var(--swing-ink);
@@ -464,6 +467,11 @@ blockquote {
     [lang="de"] .lang-pill { transform: translateX(36px); }
     .daynight { width: 88px; }
     .swing-foot p { font-size: 0.95rem; }
+}
+
+/* very low windows: let the first page scroll normally */
+@media (max-height: 560px) {
+    .swing { position: relative; height: 560px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

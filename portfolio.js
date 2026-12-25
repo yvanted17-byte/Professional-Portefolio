@@ -211,7 +211,8 @@
     const tag = $(".swing-tag");
     const askEl = $(".swing-ask span");
     const answerEl = $(".swing-answer span");
-    const pend = { angle: 0, max: 0.3, pivot: 500, question: 0 };
+    const OMEGA = 2 * Math.PI / 5.2;                                   // there and back in 5.2 seconds
+    const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, open: true, frame: 0, last: 0 };
 
     function showQuestion() { askEl.textContent = QUESTIONS[lang][pend.question % QUESTIONS[lang].length]; }
 
@@ -249,6 +250,26 @@
         swing.style.setProperty("--x0", middle + slope * pend.pivot + "px");
         swing.style.setProperty("--x1", middle + slope * (pend.pivot + swing.clientHeight) + "px");
         arm.style.transform = `rotate(${-pend.angle}rad)`;
+    }
+
+    function swingStep(now) {
+        const dt = Math.min((now - pend.last) / 1000, 0.05) / 4;
+        pend.last = now;
+        if (pend.open) {
+            for (let i = 0; i < 4; i++) {
+                const energy = (pend.speed ** 2 + (OMEGA * pend.angle) ** 2) / (OMEGA * pend.max) ** 2;
+                if (energy < 0.001) pend.speed = -0.2 * OMEGA * pend.max;
+                pend.speed += (-OMEGA * OMEGA * pend.angle + 1.4 * pend.speed * (1 - energy)) * dt;   // always finds back to its full swing
+                pend.angle += pend.speed * dt;
+            }
+        }
+        drawSwing();
+        pend.frame = scrollY < swing.offsetHeight ? requestAnimationFrame(swingStep) : 0;
+    }
+    function startSwing() {
+        if (reducedMotion || pend.frame || scrollY >= swing.offsetHeight) return;
+        pend.last = performance.now();
+        pend.frame = requestAnimationFrame(swingStep);
     }
 
     /* The photo hangs on a cord: scrolling gives it a push, then it calms down */
@@ -341,6 +362,7 @@
         header.classList.toggle("on-swing", scrollY < swing.offsetHeight - 60);
         updateSkills();
         pushPhoto();
+        startSwing();
         ticking = false;
     };
     addEventListener("scroll", () => {

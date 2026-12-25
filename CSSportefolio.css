@@ -273,7 +273,7 @@ ul, ol { list-style: none; }
 .about { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(2rem, 4vw, 3.5rem); }
 .about-exp { grid-column: 1 / -1; }
 
-/* The photo hangs from the edge of the first page */
+/* The photo hangs from the edge of the first page and swings a little when you scroll */
 .hang {
     --drop: calc(var(--top) + 2.5rem);
     display: grid; justify-items: center; align-content: start; margin-top: calc(var(--top) * -1);

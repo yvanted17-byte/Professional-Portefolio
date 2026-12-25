@@ -199,6 +199,25 @@
 
     const swing = $(".swing");
 
+    /* The photo hangs on a cord: scrolling gives it a push, then it calms down */
+    const hang = $(".hang");
+    const photo = { angle: 0, speed: 0, y: scrollY, frame: 0, last: 0 };
+    function photoStep(now) {
+        const dt = Math.min((now - photo.last) / 1000, 0.05);
+        photo.last = now;
+        photo.speed += (-26 * photo.angle - 1.9 * photo.speed) * dt;
+        photo.angle = clamp(photo.angle + photo.speed * dt, -6, 6);
+        hang.style.setProperty("--sway", photo.angle.toFixed(3) + "deg");
+        photo.frame = Math.abs(photo.angle) + Math.abs(photo.speed) > 0.05 ? requestAnimationFrame(photoStep) : 0;
+    }
+    function pushPhoto() {
+        const way = scrollY - photo.y;
+        photo.y = scrollY;
+        if (reducedMotion) return;
+        photo.speed = clamp(photo.speed + way * 0.06, -16, 16);
+        if (!photo.frame) { photo.last = performance.now(); photo.frame = requestAnimationFrame(photoStep); }
+    }
+
     const skillsSection = $(".skills");
     const track = $(".skills-track");
     const stage = $(".skills-stage");
@@ -267,6 +286,7 @@
         header.classList.toggle("scrolled", scrollY > 10);
         header.classList.toggle("on-swing", scrollY < swing.offsetHeight - 60);
         updateSkills();
+        pushPhoto();
         ticking = false;
     };
     addEventListener("scroll", () => {

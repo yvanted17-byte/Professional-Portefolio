@@ -297,6 +297,14 @@ ul, ol { list-style: none; }
 .swing .btn { border-color: var(--swing-ink); }
 .swing .btn-primary, .swing .btn-ghost:hover { background: var(--swing-ink); color: var(--swing-bg); }
 
+/* Without movement: question and answer stand below each other */
+.no-js .swing-line, .calm .swing-line { inset: auto 0 auto; clip-path: none; padding-block: 0; }
+.no-js .swing-ask, .calm .swing-ask { bottom: 54%; }
+.no-js .swing-answer, .calm .swing-answer { top: 48%; }
+.no-js .swing-arm, .calm .swing-arm { display: none; }
+.no-js .header { position: relative; }
+.no-js .nav-tools { visibility: hidden; }
+
 /* ===== About / timeline ===== */
 .about { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(2rem, 4vw, 3.5rem); }
 .about-exp { grid-column: 1 / -1; }

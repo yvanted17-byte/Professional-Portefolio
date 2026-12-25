@@ -422,13 +422,16 @@
     }, { passive: true });
 
     const links = $$(".nav-links a");
+    const page = $(".page");
+    const markLink = (id) => links.forEach((a) => a.classList.toggle("active", a.hash === "#" + id));
     const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            links.forEach((a) => a.classList.toggle("active", a.hash === "#" + entry.target.id));
+            if (entry.isIntersecting && entry.target !== page) markLink(entry.target.id);
+            if (!entry.isIntersecting && entry.target === page) markLink("");    // back on the first page
         });
     }, { rootMargin: "-45% 0px -50% 0px" });
     links.forEach((a) => { const s = $(a.hash); if (s) sectionObserver.observe(s); });
+    sectionObserver.observe(page);
 
 
     const revealObserver = new IntersectionObserver((entries, obs) => {

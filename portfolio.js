@@ -10,6 +10,7 @@
     const clamp = (v, min = 0, max = 1) => Math.min(Math.max(v, min), max);
     const mix = (a, b, t) => a + (b - a) * t;
     const smooth = (t) => t * t * (3 - 2 * t);
+    const random = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };   // the same places on every visit
 
     const DE = {
         "nav.about": "Über mich",
@@ -279,6 +280,13 @@
         pend.frame = requestAnimationFrame(swingStep);
     }
 
+    // some stars for the night: each one twinkles in its own rhythm
+    for (let i = 1; i <= 30; i++) {
+        const star = document.createElement("i");
+        star.style.cssText = `left:${random(i) * 100}%;top:${random(i + 200) * 68}%;--size:${6 + random(i + 400) ** 2 * 14}px;animation-delay:${-random(i + 600) * 6.4}s`;
+        $(".stars").append(star);
+    }
+
     // pull the tag to swing it yourself, click it to stop it
     let pulled = 0, pulledAt = 0;
     tag.addEventListener("pointerdown", (e) => {
@@ -330,7 +338,6 @@
     const kindEl = $(".skill-kind");
     const countEl = $(".skill-count");
     const barEl = $(".skills-bar");
-    const random = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };   // the same places on every visit
     const morph = { goal: 0, now: 0, frame: 0, last: 0, active: -1, w: 0, h: 0, size: 56, radius: 200, gap: 60 };
 
     function measureSkills() {

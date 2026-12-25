@@ -42,6 +42,7 @@
     --swing-pop: var(--butter);
     --swing-tag: var(--choco);
     --swing-tag-ink: var(--butter);
+    --night: 0;                 /* 1 = the stars are out */
     --mood: 0.9s cubic-bezier(0.4, 0, 0.2, 1);
     transition: --bg var(--mood), --surface var(--mood), --text var(--mood), --muted var(--mood),
         --accent var(--mood), --accent-ink var(--mood), --on-accent var(--mood),
@@ -70,6 +71,7 @@
     --swing-pop: var(--butter);
     --swing-tag: var(--butter);
     --swing-tag-ink: var(--choco);
+    --night: 1;
     color-scheme: dark;
 }
 
@@ -297,6 +299,21 @@ ul, ol { list-style: none; }
     background: linear-gradient(var(--swing-top), var(--swing-bg) 85%);
     color: var(--swing-ink);
 }
+/* Little stars, only at night: a quiet tile for the whole page, and some that twinkle on the first page */
+.swing::before, .page::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: url("Documents/stars.svg"); opacity: var(--night); transition: opacity 1.2s ease 0.2s;
+}
+.page::before { opacity: calc(var(--night) * 0.7); }
+.stars { position: absolute; inset: 0; pointer-events: none; opacity: var(--night); transition: opacity 1.2s ease 0.4s; }
+.stars i {
+    position: absolute; width: var(--size); height: var(--size); background: var(--butter);
+    clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+    animation: twinkle 3.2s ease-in-out infinite alternate paused;
+}
+[data-theme="dark"] .on-swing ~ .swing .stars i { animation-play-state: running; }
+@keyframes twinkle { from { opacity: 0.1; transform: scale(0.5); } }
+
 /* Two headlines lie on top of each other. The cord is the border: question on its right, answer on its left */
 .swing-line {
     position: absolute; inset: 0; max-width: none; margin: 0; padding: 72px 5vw 25vh;

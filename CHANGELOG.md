@@ -1,5 +1,54 @@
 # Changelog
 
+## 25 December 2026 — Professional design, pop-ups and CV
+
+The page is built like a set of colour cards: small text on the left, a thin line, a big title on the right and data in columns. The effects stay: opening, pendulum, day / night switch, hanging photo and scroll morph.
+
+### Files
+
+| File | Change |
+|---|---|
+| `CSSportefolio.css` | Rewritten for the new design |
+| `HTMLportefolio.html` | New structure, pop-up, CV section |
+| `portfolio.js` | Pop-up, CV in the language of the page, new German texts |
+| `cv/` | **New**: the CV as PDF in German and English, and the pages it is made from |
+| `Documents/stars.svg` | New colours |
+| `README.md` | How to change the CV, new sources |
+
+### 1. Colours and font
+- Bright mode has a white background, dark mode a black one.
+- Five colours for the cards, the same in both modes: Transparent Yellow `#f5efc6`, Sceptre Red `#4d0e12`, Cerulean Blue `#a5bcd6`, Potting Soil `#4a2e27` and Java Brown `#231815`.
+- The headings use Literata, a free serif font. The small texts use Inter.
+- They replace the palette Blue / Butter / Chocopie and the font Sansita.
+
+### 2. First page
+- The pendulum now changes the colour of the whole page: one side for the question, one for the answer.
+- Below it stands who I am and what I am looking for, with two buttons: my work and my CV.
+
+### 3. Projects
+- The cards only show a picture and a name. The arrows are gone.
+- A click opens a pop-up with the description, the type of project, my commits and the technologies. It grows out of the card.
+- A button in the pop-up opens the code on GitHub. Yamo Drive is private, so it has no button.
+- Escape, the close button or a click next to the pop-up closes it. Ctrl + click still opens GitHub in a new tab.
+
+### 4. CV
+- New section with the CV in German and English, two pages each.
+- The first button always has the language of the page.
+- For application software there is a simple version with one column and without a photo.
+- The PDFs contain real text and links, no pictures of text, so every program can read them.
+
+### 5. Statistics
+Measured on 25 December 2026.
+
+| Stat | Value | Source |
+|---|---|---|
+| Commits | 256 | Professional-Portefolio 87 + hand-signs 57 + Betze-Takt 30 + Rust-days 28 + Python 26 + Frontend-dev-Justcode 22 + Yamo Drive 6 |
+| Languages | Java 35.2%, TypeScript 32.7%, HTML 10.0%, Python 7.6%, CSS 5.2%, PLpgSQL 4.4%, JavaScript 3.7%, Other 1.2% | Size of the code in all 7 projects, the CV pages included |
+
+- The order of the page is now: About, CV, Projects, Hackathon, Stats, Skills, Contact.
+
+---
+
 ## 25 December 2026 — New colours, heading font and stars
 
 ### Files

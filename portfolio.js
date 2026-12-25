@@ -106,6 +106,7 @@
         $(".menu-toggle").setAttribute("aria-label", UI[next].menu);
         if (typeof updateSkills === "function") updateSkills(true);
         dn.setAttribute("aria-label", UI[next].night);
+        showQuestion();
     };
 
     $$(".lang-switch button").forEach((btn) => {
@@ -199,7 +200,16 @@
     navLinks.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
+    /* First page: a pendulum. Right of its cord you read the question, left of it the answer */
+    const QUESTIONS = {
+        en: ["Need a working student?", "Need a hand in your team?", "Need someone who learns fast?"],
+        de: ["Werkstudent gesucht?", "Verstärkung fürs Team?", "Jemand, der schnell lernt?"]
+    };
     const swing = $(".swing");
+    const askEl = $(".swing-ask span");
+    const pend = { question: 0 };
+
+    function showQuestion() { askEl.textContent = QUESTIONS[lang][pend.question % QUESTIONS[lang].length]; }
 
     /* The photo hangs on a cord: scrolling gives it a push, then it calms down */
     const hang = $(".hang");

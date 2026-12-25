@@ -212,7 +212,7 @@
     const askEl = $(".swing-ask span");
     const answerEl = $(".swing-answer span");
     const OMEGA = 2 * Math.PI / 5.2;                                   // there and back in 5.2 seconds
-    const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, swapped: false, open: true, frame: 0, last: 0 };
+    const pend = { angle: 0, speed: 0, max: 0.3, pivot: 500, question: 0, swapped: false, held: false, open: true, frame: 0, last: 0 };
 
     function showQuestion() { askEl.textContent = QUESTIONS[lang][pend.question % QUESTIONS[lang].length]; }
 
@@ -257,7 +257,7 @@
     function swingStep(now) {
         const dt = Math.min((now - pend.last) / 1000, 0.05) / 4;
         pend.last = now;
-        if (pend.open) {
+        if (pend.open && !pend.held) {
             for (let i = 0; i < 4; i++) {
                 const energy = (pend.speed ** 2 + (OMEGA * pend.angle) ** 2) / (OMEGA * pend.max) ** 2;
                 if (energy < 0.001) pend.speed = -0.2 * OMEGA * pend.max;
@@ -273,6 +273,24 @@
         pend.last = performance.now();
         pend.frame = requestAnimationFrame(swingStep);
     }
+
+    // pull the tag to swing it yourself
+    let pulled = 0, pulledAt = 0;
+    tag.addEventListener("pointerdown", (e) => {
+        pend.held = true; pulled = 0; pulledAt = e.timeStamp;
+        tag.setPointerCapture(e.pointerId);
+    });
+    tag.addEventListener("pointermove", (e) => {
+        if (!pend.held) return;
+        const box = swing.getBoundingClientRect();
+        const angle = clamp(Math.atan2(e.clientX - box.left - box.width / 2, e.clientY - box.top + pend.pivot), -1.15 * pend.max, 1.15 * pend.max);
+        const dt = Math.max((e.timeStamp - pulledAt) / 1000, 0.008);
+        pulled += Math.abs(e.movementX) + Math.abs(e.movementY);
+        if (pulled < 5) return;
+        pend.speed = clamp((angle - pend.angle) / dt, -OMEGA * pend.max, OMEGA * pend.max);
+        pend.angle = angle; pulledAt = e.timeStamp;
+    });
+    ["pointerup", "pointercancel"].forEach((type) => tag.addEventListener(type, () => { pend.held = false; }));
 
     /* The photo hangs on a cord: scrolling gives it a push, then it calms down */
     const hang = $(".hang");

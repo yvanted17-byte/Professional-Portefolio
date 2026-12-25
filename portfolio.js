@@ -331,7 +331,7 @@
     const countEl = $(".skill-count");
     const barEl = $(".skills-bar");
     const random = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };   // the same places on every visit
-    const morph = { now: 0, active: -1, w: 0, h: 0, size: 56, radius: 200, gap: 60 };
+    const morph = { goal: 0, now: 0, frame: 0, last: 0, active: -1, w: 0, h: 0, size: 56, radius: 200, gap: 60 };
 
     function measureSkills() {
         if (reducedMotion) return;
@@ -374,13 +374,23 @@
         }
     }
 
+    function skillsStep(now) {                                        // follows the scroll position softly
+        const dt = Math.min((now - morph.last) / 1000, 0.05);
+        morph.last = now;
+        morph.now += (morph.goal - morph.now) * (1 - Math.exp(-9 * dt));
+        if (Math.abs(morph.goal - morph.now) < 0.0004) morph.now = morph.goal;
+        drawSkills();
+        morph.frame = morph.now === morph.goal ? 0 : requestAnimationFrame(skillsStep);
+    }
+
     function updateSkills(force) {
         if (reducedMotion) return;
         const box = skillsSection.getBoundingClientRect();
         const sticky = skillsSection.firstElementChild;
         const stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
-        morph.now = clamp((stickyTop - box.top) / (box.height - sticky.offsetHeight));
-        drawSkills(force);
+        morph.goal = clamp((stickyTop - box.top) / (box.height - sticky.offsetHeight));
+        if (force) { morph.now = morph.goal; drawSkills(true); return; }
+        if (!morph.frame && morph.goal !== morph.now) { morph.last = performance.now(); morph.frame = requestAnimationFrame(skillsStep); }
     }
 
     measureSkills();

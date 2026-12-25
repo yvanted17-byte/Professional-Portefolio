@@ -307,6 +307,11 @@ ul, ol { list-style: none; }
 }
 .swing-ask { color: var(--swing-ask); clip-path: polygon(var(--x0, 0px) 0, 100% 0, 100% 100%, var(--x1, 0px) 100%); }
 .swing-answer { color: var(--swing-pop); clip-path: polygon(0 0, var(--x0, 0px) 0, var(--x1, 0px) 100%, 0 100%); }
+/* Butter on Blue is hard to read, so the letters get an edge in Chocopie */
+.swing-answer span {
+    -webkit-text-stroke: 0.05em var(--choco); paint-order: stroke fill;
+    text-shadow: 0.015em 0.015em var(--choco), 0.03em 0.03em var(--choco), 0.045em 0.045em var(--choco), 0.06em 0.06em var(--choco);
+}
 
 .swing-arm { position: absolute; left: 50%; top: var(--pivot, -60vh); width: 0; height: var(--cord, 120vh); transform-origin: 0 0; will-change: transform; }
 .swing-cord { position: absolute; left: -1px; top: 0; width: 2px; height: 100%; background: var(--swing-tag); }

@@ -574,6 +574,7 @@
             setTimeout(openPage, 2050);
         };
         requestAnimationFrame(load);
+        ["pointerdown", "keydown", "wheel", "touchmove"].forEach((type) => addEventListener(type, openPage, { once: true, passive: true }));
     }
 
     applyLang(lang);

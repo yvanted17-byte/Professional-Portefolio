@@ -380,10 +380,13 @@ blockquote {
 .project:hover { border-color: var(--accent-ink); }
 .project:hover .arrow-lock { background: none; color: inherit; transform: none; }
 .project-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(1.25rem, 2.6vw, 2.25rem); }
-.project { position: relative; grid-column: span 3; display: block; transform-style: preserve-3d; will-change: transform; }
+.project { position: relative; grid-column: span 3; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 .project:nth-child(n + 3):nth-child(-n + 5) { grid-column: span 2; }   /* two big, three small */
+.project-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.6rem 1.7rem; }
 .project-meta { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-.project h3 { font-size: 1.4rem; margin: 0.9rem 0 1rem; padding-right: 3rem; }
+.project h3 { font-size: 1.4rem; margin: 0.6rem 0 0.8rem; }
+.project p { font-size: 0.97rem; line-height: 1.65; margin-bottom: 0; }
+.project .tags { margin-top: auto; padding-top: 1.3rem; }
 .project .arrow {
     position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; border-radius: 50%;
     display: grid; place-items: center; font-weight: 700; border: 1px solid var(--line);

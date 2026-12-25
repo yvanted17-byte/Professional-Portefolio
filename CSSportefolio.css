@@ -304,6 +304,13 @@ blockquote {
     content: ""; position: absolute; left: calc(-1.5rem + 0px); top: 6px; width: 10px; height: 10px;
     border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--surface);
 }
+/* wide screens: the timeline lies down */
+@media (min-width: 901px) {
+    .about-exp .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; padding: 2rem 0 0; }
+    .about-exp .timeline::before { inset: 4px 0 auto; width: auto; height: 2px; }
+    .about-exp .timeline li { padding: 0; }
+    .about-exp .timeline li::before { left: 0; top: -2rem; }
+}
 .timeline .when { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.35rem; }
 
 /* ===== Tags ===== */

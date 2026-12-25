@@ -50,7 +50,10 @@
         "data.commits": "Meine Commits",
         "data.tech": "Gebaut mit",
         "proj.title": "Projekte",
-        "proj.sub": "Repositories, die ich gebaut oder mitentwickelt habe.",
+        "proj.sub": "Repositories, die ich gebaut oder mitentwickelt habe. Klick auf ein Bild, um mehr zu lesen.",
+        "proj.open": "Code auf GitHub ansehen",
+        "proj.private": "Der Code ist privat.",
+        "proj.close": "Schließen",
         "proj.0.type": "Team, privat",
         "proj.0.text": "Eine Plattform zur Fahrzeugvermietung für eine Vermietungsagentur in Kamerun, die Flottenverwaltung, Kundenbuchungen, Zahlungen und den Vermietungsbetrieb in einem System vereint. Kunden nutzen eine responsive Website und Android/iOS-Apps, das Personal der Agentur ein Admin-Dashboard.",
         "proj.1.type": "Team, Hackathon",
@@ -493,6 +496,43 @@
             card.addEventListener("pointerleave", () => { card.style.transform = ""; });
         });
     }
+
+    /* Projects: a click opens a pop-up. It grows out of the card, blurry at first */
+    const popup = $(".popup");
+    let popupFrom = null;
+    const popupStart = () => {                                         // where the card is, seen from the pop-up
+        const a = popupFrom.getBoundingClientRect(), b = popup.getBoundingClientRect();
+        const size = a.width / b.width;
+        return { transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${size})`, filter: "blur(14px)", opacity: 0 };
+    };
+    const openPopup = (card) => {
+        popupFrom = card;
+        popup.className = "popup " + [...card.classList].find((name) => name.startsWith("is-"));
+        const photo = $(".shot img", card), img = $(".popup-shot img", popup);
+        img.src = photo.currentSrc || photo.src;
+        $("#popup-name").textContent = $(".project-name", card).textContent;
+        $(".popup-details").innerHTML = $(".details", card).innerHTML;
+        $(".popup-link").hidden = !card.href;
+        if (card.href) $(".popup-link").href = card.href;
+        $(".popup-lock").hidden = Boolean(card.href);
+        root.style.setProperty("--bar", innerWidth - root.clientWidth + "px");   // the page does not jump when its scroll bar goes
+        root.classList.add("has-popup");
+        popup.showModal();
+        popup.scrollTop = 0;
+        if (!reducedMotion) popup.animate([popupStart(), { transform: "none", filter: "blur(0)", opacity: 1 }], { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    };
+    const closePopup = () => {
+        if (reducedMotion) return popup.close();
+        popup.animate([{ transform: "none", filter: "blur(0)", opacity: 1 }, popupStart()], { duration: 300, easing: "ease-in", fill: "forwards" }).onfinish = (e) => { popup.close(); e.target.cancel(); };
+    };
+    $$(".project").forEach((card) => card.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;              // "open in a new tab" still works
+        e.preventDefault();
+        openPopup(card);
+    }));
+    popup.addEventListener("cancel", (e) => { e.preventDefault(); closePopup(); });
+    popup.addEventListener("close", () => root.classList.remove("has-popup"));
+    popup.addEventListener("click", (e) => { if (e.target === popup || e.target.closest(".popup-close")) closePopup(); });   // next to the card, or the button
 
     $$(".ripple").forEach((btn) => {
         btn.addEventListener("pointerdown", (e) => {

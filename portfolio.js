@@ -78,7 +78,7 @@
         "hack.l3": "QR-Code-Ablauf und Admin-Login ergänzt",
         "hack.l4": "Der Jury die Fan-Seite der Live-Demo gezeigt",
         "skills.title": "Technische Skills",
-        "contact.title": "Lass uns zusammenarbeiten",
+        "contact.title": "Lass uns zusammen&shy;arbeiten",
         "contact.text": "Du suchst einen Werkstudenten oder Praktikanten, der schnell lernt? Ich bin nur eine Nachricht entfernt. Aktuell lerne ich die Grundlagen von AWS &amp; DevOps.",
         "footer.top": "Nach oben ↑"
     };

@@ -49,7 +49,7 @@
         "stats.lines": "Hinzugefügte Zeilen beim Hackathon",
         "stats.hack": "Hackathon",
         "stats.other": "Sonstige",
-        "stats.langnote": "Sprachen aller 5 Projekte, Team-Repositories eingeschlossen (Yamo Drive, Betze-Takt).",
+        "stats.langnote": "Sprachen aller 7 Projekte, Team-Repositories eingeschlossen (Yamo Drive, Betze-Takt).",
         "proj.title": "Projekte",
         "proj.sub": "Repositories, die ich gebaut oder mitentwickelt habe.",
         "proj.0.meta": "Team · 6 Commits · Privates Repository",

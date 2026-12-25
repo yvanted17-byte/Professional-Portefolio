@@ -27,6 +27,7 @@
         "about.p1": "Ich bin ein motivierter Lerner und verbessere mich Schritt für Schritt, jeden Tag. Dieses Portfolio ist Teil dieses Weges: Alles hier habe ich auf Basis eigener Recherche und der Fähigkeiten programmiert, die ich mir unterwegs angeeignet habe.",
         "about.p2": "Ich bin aktives Mitglied von JustCode Kaiserslautern und offen für Praktika und Werkstudentenstellen, um zu lernen, wie professionelle Teams Software entwickeln und ausliefern.",
         "about.quote": "„Schritt für Schritt entwickle ich mich weiter.“",
+        "tag.devops": "Angehender DevOps-Engineer",
         "tag.problem": "Problemlösung",
         "tag.clean": "Saubere Architektur",
         "tag.team": "Teamarbeit",

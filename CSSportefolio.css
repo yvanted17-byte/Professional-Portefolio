@@ -327,7 +327,6 @@ html:not(.no-js) .project:not(.in) .shot img { scale: 1.3; filter: blur(24px); }
 .popup h2 { font-size: clamp(2.3rem, 4vw, 3.4rem); overflow-wrap: anywhere; }
 .popup .text { display: block; }
 .popup .data { grid-template-columns: 1fr 1fr; padding-top: 1.25rem; margin-top: 1.5rem; border-top: 1px solid var(--line); }
-.popup .data > :last-child { grid-column: 1 / -1; }
 .popup .actions { align-items: center; margin-top: 2rem; }
 .popup-lock { margin: 0 1rem 0 0; }
 .popup [hidden] { display: none; }

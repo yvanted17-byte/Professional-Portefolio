@@ -50,7 +50,6 @@
         "cv.main": "Lebenslauf herunterladen",
         "cv.other": "Englische Version",
         "data.type": "Art",
-        "data.commits": "Meine Commits",
         "data.tech": "Gebaut mit",
         "proj.title": "Projekte",
         "proj.open": "Code auf GitHub ansehen",

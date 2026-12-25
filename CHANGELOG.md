@@ -8,7 +8,8 @@
 - The two waiting times in the hackathon card are gone.
 - The name in the header is gone. On phones the menu button stands on the left.
 - The code has no comments any more.
-- Commits: 262 (this repository 93, the others as below).
+- The pop-ups do not say any more how many commits each project has. The total stays in "GitHub in numbers".
+- Commits: 263 in all projects together.
 
 ---
 
@@ -24,7 +25,7 @@
 - The photo is painted once and then only turned. Before, the browser painted it again for every frame of the swing.
 - My name and the names of the projects are marked, so browsers do not translate them.
 - The page does not get too wide any more, not during the opening and not when the photo swings.
-- Commits: 259 (this repository 90, the others as below).
+- Commits: 259 in all projects together.
 
 ---
 
@@ -55,7 +56,7 @@ The page is built like a set of colour cards: small text on the left, a thin lin
 
 ### 3. Projects
 - The cards only show a picture and a name. The arrows are gone.
-- A click opens a pop-up with the description, the type of project, my commits and the technologies. It grows out of the card.
+- A click opens a pop-up with the description, the type of project and the technologies. It grows out of the card.
 - A button in the pop-up opens the code on GitHub. Yamo Drive is private, so it has no button.
 - Escape, the close button or a click next to the pop-up closes it. Ctrl + click still opens GitHub in a new tab.
 
@@ -70,7 +71,7 @@ Measured on 25 December 2026.
 
 | Stat | Value | Source |
 |---|---|---|
-| Commits | 256 | Professional-Portefolio 87 + hand-signs 57 + Betze-Takt 30 + Rust-days 28 + Python 26 + Frontend-dev-Justcode 22 + Yamo Drive 6 |
+| Commits | 256 | All 7 projects together |
 | Languages | Java 35.2%, TypeScript 32.7%, HTML 10.0%, Python 7.6%, CSS 5.2%, PLpgSQL 4.4%, JavaScript 3.7%, Other 1.2% | Size of the code in all 7 projects, the CV pages included |
 
 - The order of the page is now: About, CV, Projects, Hackathon, Stats, Skills, Contact.
@@ -107,7 +108,7 @@ Measured on 25 December 2026.
 ### 4. Small things
 - "About" is no longer underlined in the menu when you go back to the first page.
 - `index.html` opens the portfolio, so the link of the website can be short.
-- Commits: 252 (this repository 83, the others as below).
+- Commits: 252 in all projects together.
 
 ---
 
@@ -162,10 +163,10 @@ Measured on 25 December 2026.
 
 | Stat | Value | Source |
 |---|---|---|
-| Commits | 240 | Professional-Portefolio 71 + hand-signs 57 + Betze-Takt 30 + Rust-days 28 + Python 26 + Frontend-dev-Justcode 22 + Yamo Drive 6 |
+| Commits | 240 | All 7 projects together |
 | Projects | 7 | 5 own public repos with content + 2 team repos |
 
-- Commits are counted the same way everywhere: `git log --author`, merges included. That is why Betze-Takt went from 18 to 30.
+- Commits are counted the same way everywhere: `git log --author`, merges included.
 - The live number of projects now ignores empty repositories.
 - Language bar: all 7 projects, measured like on 2 December.
 
@@ -225,7 +226,7 @@ Measured on 2 December 2026 from github.com/yvanted17-byte and the two team repo
 
 | Stat | Value | Source |
 |---|---|---|
-| Commits | 79 | Python 25 + Frontend-dev-Justcode 22 + Professional-Portefolio 8 + Betze-Takt 18 + Yamo Drive 6 |
+| Commits | 79 | All 5 projects together |
 | Projects on GitHub | 5 | 3 own public repos + 2 team repos. Updated live from the GitHub API when the page loads |
 | Lines added at the hackathon | 3.8k | Your commits in Betze-Takt (3,804 lines added) |
 | Hackathon | 1 | 42-Hackathon Kaiserslautern |

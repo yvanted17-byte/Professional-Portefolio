@@ -72,7 +72,7 @@ body {
 .container { width: min(1240px, 100% - 4rem); margin-inline: auto; }
 
 /* Slides over the first page, which stays in place behind it */
-.page { position: relative; z-index: 1; background: var(--bg); border-top: 1px solid var(--line); }
+.page { position: relative; z-index: 1; overflow-x: clip; background: var(--bg); border-top: 1px solid var(--line); }
 
 main { --top: clamp(4rem, 9vw, 7.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(4rem, 8vw, 7rem); padding-block: var(--top) 5rem; }
 
@@ -310,12 +310,13 @@ strong { font-weight: 600; }
 blockquote { font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; color: var(--title); margin: 1.75rem 0 0; }
 
 /* The photo is a colour card too. It hangs from the edge of the first page and swings a little when you scroll */
-.hang { --drop: calc(var(--top) + 1.25rem); width: clamp(230px, 22vw, 290px); margin-top: calc(var(--top) * -1); transform-origin: 50% 0; rotate: var(--sway, 0deg); }
+.hang { --drop: calc(var(--top) + 1.25rem); width: clamp(230px, 22vw, 290px); margin-top: calc(var(--top) * -1); transform-origin: 50% 0; }
 .hang::before { content: ""; display: block; width: 1.5px; height: var(--drop); margin: 0 auto -13px; background: var(--text); }
-.hang-card { padding-top: 26px; background: radial-gradient(circle 6px at 50% 13px, transparent 5.5px, var(--blue) 6px); filter: drop-shadow(0 24px 22px rgba(35, 24, 21, 0.28)); }
+.hang-card { padding-top: 26px; background: radial-gradient(circle 6px at 50% 13px, transparent 5.5px, var(--blue) 6px); filter: drop-shadow(0 24px 22px rgba(35, 24, 21, 0.28)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hang-card:active { cursor: grabbing; }
 .hang-card img { width: 100%; height: auto; aspect-ratio: 5 / 5.8; object-fit: contain; object-position: 50% 100%; }
 .hang-card figcaption { padding: 0.9rem 1.1rem 1.1rem; font-size: 0.9rem; line-height: 1.5; background: var(--yellow); color: var(--java); }
-.hang-card strong { color: inherit; }
+.hang-card figcaption > * { display: block; color: var(--java); }
 
 /* ===== Experience ===== */
 .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }

@@ -17,6 +17,7 @@ Then open `HTMLportefolio.html` in your browser. The photos and the fonts need i
 - **Opening:** a counter runs to 100%, the pictures of my projects rise, the page zooms into one of them and then comes out of a blur.
 - **First page:** a pendulum. Right of its cord you read a question, left of it the answer. You can pull the tag to swing it yourself, or click it to stop it.
 - **Day / night switch:** the sun pulls in its rays, becomes an eclipse and comes out as a moon. The bright mode is white, the dark mode is black with little stars.
+- **Photo:** it hangs on a cord and swings when you scroll. You can pull it, too.
 - **CV:** two pages, to download in English or in German. The button follows the language of the page.
 - **Projects:** a picture and a name. A click opens a pop-up with the description and a button to the code. The code of private projects stays private.
 - **Technical skills:** the logos start scattered, form a line and then a circle that turns while you scroll.

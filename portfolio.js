@@ -35,7 +35,6 @@
         "about.good.v": "Problemlösung, saubere Architektur, Teamarbeit",
         "about.open": "Offen für",
         "about.open.v": "Werkstudentenstellen und Praktika",
-        "about.photo": "<strong>Yvan Tedongmo Nguimdo</strong><br>Kaiserslautern",
         "exp.side": "Alle Daten und Details stehen in <a href=\"#cv\">meinem Lebenslauf</a>.",
         "exp.title": "Studium und Erfahrung",
         "exp.1.when": "2025 bis 2028",
@@ -340,24 +339,65 @@
         tag.setAttribute("aria-pressed", String(pend.paused));
     });
 
-    /* The photo hangs on a cord: scrolling gives it a push, then it calms down */
+    /* The photo hangs on a cord: scrolling gives it a push, and you can pull it or tap it like the tag on the first page */
     const hang = $(".hang");
-    const photo = { angle: 0, speed: 0, y: scrollY, frame: 0, last: 0 };
-    function photoStep(now) {
+    const card = $(".hang-card");
+    const photo = { angle: 0, speed: 0, y: scrollY, frame: 0, last: 0, held: false, grip: 0, way: 0, at: 0 };
+
+    function movePhoto(now) {
         const dt = Math.min((now - photo.last) / 1000, 0.05);
         photo.last = now;
-        photo.speed += (-26 * photo.angle - 1.9 * photo.speed) * dt;
-        photo.angle = clamp(photo.angle + photo.speed * dt, -6, 6);
-        hang.style.setProperty("--sway", photo.angle.toFixed(3) + "deg");
-        photo.frame = Math.abs(photo.angle) + Math.abs(photo.speed) > 0.05 ? requestAnimationFrame(photoStep) : 0;
+        if (!photo.held) {
+            photo.speed += (-26 * photo.angle - 1.9 * photo.speed) * dt;
+            photo.angle = clamp(photo.angle + photo.speed * dt, -8, 8);
+        }
+        const moving = photo.held || Math.abs(photo.angle) + Math.abs(photo.speed) > 0.05;
+        hang.style.willChange = moving ? "transform" : "";                             // an own layer: painted once, then only turned
+        hang.style.transform = moving ? `rotate(${photo.angle.toFixed(3)}deg)` : "";   // at rest it is a normal, straight element
+        photo.frame = moving ? requestAnimationFrame(movePhoto) : 0;
+    }
+    function startPhoto() {
+        if (photo.frame) return;
+        photo.last = performance.now();
+        photo.frame = requestAnimationFrame(movePhoto);
     }
     function pushPhoto() {
         const way = scrollY - photo.y;
         photo.y = scrollY;
-        if (reducedMotion) return;
+        if (reducedMotion || photo.held) return;
         photo.speed = clamp(photo.speed + way * 0.06, -16, 16);
-        if (!photo.frame) { photo.last = performance.now(); photo.frame = requestAnimationFrame(photoStep); }
+        startPhoto();
     }
+    function gripAngle(e) {                                                            // in degrees, seen from the top end of the cord
+        const box = hang.offsetParent.getBoundingClientRect();
+        const x = e.clientX - box.left - hang.offsetLeft - hang.offsetWidth / 2;
+        const y = e.clientY - box.top - hang.offsetTop;
+        return Math.atan2(-x, y) * 180 / Math.PI;
+    }
+    card.addEventListener("pointerdown", (e) => {
+        if (reducedMotion || e.button) return;
+        photo.held = true;
+        photo.grip = gripAngle(e) - photo.angle;
+        photo.speed = photo.way = 0;
+        photo.at = e.timeStamp;
+        card.setPointerCapture(e.pointerId);
+        startPhoto();
+    });
+    card.addEventListener("pointermove", (e) => {
+        if (!photo.held) return;
+        const angle = clamp(gripAngle(e) - photo.grip, -8, 8);
+        const dt = Math.max((e.timeStamp - photo.at) / 1000, 0.008);
+        photo.way += Math.abs(e.movementX) + Math.abs(e.movementY);
+        photo.speed = clamp((angle - photo.angle) / dt, -30, 30);
+        photo.angle = angle;
+        photo.at = e.timeStamp;
+    });
+    ["pointerup", "pointercancel"].forEach((type) => card.addEventListener(type, (e) => {
+        if (!photo.held) return;
+        photo.held = false;
+        if (e.timeStamp - photo.at > 120) photo.speed = 0;                              // held still before letting go
+        if (type === "pointerup" && photo.way < 5) photo.speed = gripAngle(e) > photo.angle ? -15 : 15;   // a click or a tap pushes it away
+    }));
 
     /* Skills: the logos start scattered, form a line, then a circle that turns, one logo at a time */
     const skillsSection = $(".skills");

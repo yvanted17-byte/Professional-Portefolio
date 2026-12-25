@@ -8,8 +8,11 @@
 - The words "Lebenslauf" and "CV" on the pages are gone. The city and the kind of work stand under the photo.
 - Every public project in the CV has a link you can click.
 - There is a line to sign on at the end.
-- The page does not get too wide during the opening any more.
-- Commits: 258 (this repository 89, the others as below).
+- The hanging photo works like the tag on the first page: you can pull it, and a click or a tap pushes it.
+- The photo is painted once and then only turned. Before, the browser painted it again for every frame of the swing.
+- My name and the names of the projects are marked, so browsers do not translate them.
+- The page does not get too wide any more, not during the opening and not when the photo swings.
+- Commits: 259 (this repository 90, the others as below).
 
 ---
 

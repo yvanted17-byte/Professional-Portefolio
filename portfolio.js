@@ -19,6 +19,7 @@
         "nav.skills": "Skills",
         "nav.contact": "Kontakt",
         "swing.title": "Yvan Tedongmo Nguimdo, Informatikstudent auf der Suche nach einer Werkstudentenstelle",
+        "swing.answer": "Frag Yvan",
         "swing.lead": "Informatikstudent an der RPTU Kaiserslautern auf der Suche nach einer Werkstudentenstelle.",
         "hero.work": "Meine Arbeit ansehen",
         "hero.contact": "Kontakt aufnehmen",

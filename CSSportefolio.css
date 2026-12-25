@@ -262,6 +262,18 @@ ul, ol { list-style: none; }
     background: radial-gradient(110% 85% at 50% 38%, color-mix(in srgb, var(--swing-bg) 90%, #ffc6a0), var(--swing-bg) 70%);
     color: var(--swing-ink);
 }
+/* Two headlines lie on top of each other. The cord is the border: question on its right, answer on its left */
+.swing-line {
+    position: absolute; inset: 0; max-width: none; margin: 0; padding: 72px 5vw 25vh;
+    display: grid; place-items: center; text-align: center; color: inherit; pointer-events: none;
+}
+.swing-line span {
+    display: block; max-width: 9.2em; font-weight: 900; font-size: clamp(2.9rem, min(7.2vw, 15.5vh), 7rem);
+    line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase; text-wrap: balance;
+}
+.swing-ask { clip-path: polygon(var(--x0, 0px) 0, 100% 0, 100% 100%, var(--x1, 0px) 100%); }
+.swing-answer { color: var(--swing-pop); clip-path: polygon(0 0, var(--x0, 0px) 0, var(--x1, 0px) 100%, 0 100%); }
+
 .swing-foot { position: absolute; inset: auto 1.5rem clamp(1.5rem, 4.5vh, 3rem); text-align: center; }
 .swing-foot p { max-width: 46ch; margin: 0 auto 1.25rem; font-weight: 600; line-height: 1.45; color: inherit; text-wrap: balance; }
 [data-theme="dark"] .swing-foot p { color: var(--swing-pop); }
@@ -506,6 +518,7 @@ blockquote {
     .lang-switch button, .lang-pill { width: 36px; }
     [lang="de"] .lang-pill { transform: translateX(36px); }
     .daynight { width: 88px; }
+    .swing-line span { font-size: min(11.6vw, 15.5vh); }
     .swing-foot p { font-size: 0.95rem; }
 }
 

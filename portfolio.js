@@ -206,10 +206,18 @@
         de: ["Werkstudent gesucht?", "Verstärkung fürs Team?", "Jemand, der schnell lernt?"]
     };
     const swing = $(".swing");
+    const arm = $(".swing-arm");
     const askEl = $(".swing-ask span");
-    const pend = { question: 0 };
+    const pend = { angle: 0, max: 0.3, pivot: 500, question: 0 };
 
     function showQuestion() { askEl.textContent = QUESTIONS[lang][pend.question % QUESTIONS[lang].length]; }
+
+    function drawSwing() {
+        const slope = Math.tan(pend.angle), middle = swing.clientWidth / 2;
+        swing.style.setProperty("--x0", middle + slope * pend.pivot + "px");
+        swing.style.setProperty("--x1", middle + slope * (pend.pivot + swing.clientHeight) + "px");
+        arm.style.transform = `rotate(${-pend.angle}rad)`;
+    }
 
     /* The photo hangs on a cord: scrolling gives it a push, then it calms down */
     const hang = $(".hang");
@@ -417,5 +425,7 @@
         .catch(() => {});
 
     applyLang(lang);
+    pend.angle = -pend.max;                                           // starts on the left, with the question in full view
+    drawSwing();
     onScroll();
 })();

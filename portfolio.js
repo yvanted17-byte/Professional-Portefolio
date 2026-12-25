@@ -115,15 +115,16 @@
         });
     });
 
-    /* Day / night switch: the sun pulls in its rays */
+    /* Day / night switch: the sun pulls in its rays and turns into an eclipse */
     const dn = $(".daynight");
-    const [rays, disc] = ["rays", "disc"].map((name) => $(".dn-" + name, dn));
+    const [rays, disc, ring, flare] = ["rays", "disc", "ring", "flare"].map((name) => $(".dn-" + name, dn));
     let dnPos = root.dataset.theme === "dark" ? 1 : 0;
     let dnGoal = dnPos;
     let dnFrame = 0;
 
-    function drawSwitch(p) {                                          // 0 = day, 1 = night
+    function drawSwitch(p) {                                          // 0 = day, 0.5 = eclipse, 1 = night
         const dusk = smooth(clamp(p / 0.42));
+        const eclipse = smooth(clamp(1 - Math.abs(p - 0.5) / 0.18));
         dn.style.setProperty("--p", p.toFixed(4));
         dn.style.setProperty("--k", Math.sin(Math.PI * p).toFixed(4));
 
@@ -137,6 +138,12 @@
 
         disc.setAttribute("r", mix(6.9, 11, dusk));
         disc.style.fill = `color-mix(in srgb, #0d0806 ${dusk * 100}%, #2e1d14)`;
+
+        ring.setAttribute("r", 11.4);
+        ring.style.opacity = eclipse;
+        flare.setAttribute("cx", 11.4 * Math.cos((p - 0.5) * 5 - 0.8));
+        flare.setAttribute("cy", 11.4 * Math.sin((p - 0.5) * 5 - 0.8));
+        flare.style.opacity = eclipse;
     }
 
     function setTheme(name) {
@@ -157,7 +164,7 @@
             const t = clamp((now - start) / time);
             dnPos = mix(from, dnGoal, t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t));
             drawSwitch(dnPos);
-            if (t > 0.3) setTheme(name);                               // the page follows a moment later
+            if (t > 0.3) setTheme(name);                               // the page follows when the eclipse begins
             if (t < 1) dnFrame = requestAnimationFrame(step);
         };
         dnFrame = requestAnimationFrame(step);

@@ -1,5 +1,39 @@
 # Changelog
 
+## 25 December 2026 — New colours, heading font and stars
+
+### Files
+
+| File | Change |
+|---|---|
+| `CSSportefolio.css` | New palette for light and dark mode, heading font, stars |
+| `HTMLportefolio.html` | Loads the font Sansita, layer for the stars, number of commits |
+| `portfolio.js` | Twinkling stars, colours of the switch, menu fix |
+| `index.html` | **New**: start page for GitHub Pages |
+| `Documents/stars.svg` | **New**: the star sky |
+| `README.md` | Sources of the colours and of the heading font |
+
+### 1. Colours
+- The orange first page did not match the rest. Now the whole page uses one palette: Blue `#c4dae8`, Butter `#feefb8` and Chocopie `#432f2e`.
+- Light mode: a blue sky on the first page, a butter background, blue cards and chocolate text.
+- Dark mode: the same colours at night, with a dark chocolate background, blue headings and butter text.
+- The three colours are defined once, at the top of `CSSportefolio.css`.
+
+### 2. Headings
+- The headings use Sansita, a free retro font. It is close to TAN BUSTER, which is a paid font.
+- "Ask Yvan" has a chocolate edge, because butter on blue is hard to read.
+
+### 3. Stars
+- In dark mode little stars come out after the eclipse. 30 of them twinkle on the first page.
+- With reduced motion the stars stand still.
+
+### 4. Small things
+- "About" is no longer underlined in the menu when you go back to the first page.
+- `index.html` opens the portfolio, so the link of the website can be short.
+- Commits: 252 (this repository 83, the others as below).
+
+---
+
 ## 25 December 2026 — New first page, project photos and scroll morph
 
 The colours and texts of the page stay. The first page, the projects and the skills are new. The ideas come from four Instagram reels; they are listed in `README.md` with all other sources.

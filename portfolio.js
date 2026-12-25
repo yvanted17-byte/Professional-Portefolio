@@ -63,6 +63,8 @@
         "proj.4.meta": "Solo · diese Seite",
         "proj.4.name": "Professionelles Portfolio",
         "proj.4.text": "Die Seite, auf der du gerade bist: helles und dunkles Design, Deutsch und Englisch, Scroll-Animationen und Statistiken aus meinem GitHub.",
+        "proj.5.meta": "Solo · 57 Commits",
+        "proj.5.text": "Mach Handzeichen vor deiner Webcam und löse eine Technik mit Sound aus, wie ein Ninja in einem Anime. Das Programm kennt 8 Zeichen und 5 Techniken, mit einer oder beiden Händen.",
         "hack.eyebrow": "42-Hackathon Kaiserslautern · Track 3 · 28. Nov. 2026",
         "hack.lead": "Nach einem Spiel am Betze fahren rund 11.000 Fans gleichzeitig los und warten im Schnitt etwa 32 Minuten auf ein Shuttle. Wir haben eine App gebaut, die die Abfahrten entzerrt.",
         "hack.text": "Gleiche Shuttles, ein Drittel weniger Wartezeit, und Fans mit Vorrang fahren zuerst. Mit einer eigenen Shuttle-Spur sinkt die simulierte Wartezeit auf etwa 7 Minuten.",
